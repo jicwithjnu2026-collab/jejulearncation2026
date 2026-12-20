@@ -188,7 +188,7 @@ details.team > .cb { padding: var(--space-md); display: grid; gap: var(--space-x
 .badge.on { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
 
 /* 3일차 탭 */
-.part { margin: var(--space-md) 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.part { grid-column: 1 / -1; margin: var(--space-md) 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
 .part:first-child { margin-top: 0; }
 .lec-p { display: grid; gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
 .lec-p:first-child { border-top: 0; padding-top: 0; }
@@ -375,6 +375,12 @@ details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
 .sh-take { display: grid; gap: var(--space-3xs); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
 .sh-take .sh-dt { font-size: var(--text-xs); font-weight: 700; }
 .pick { display: flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-field); cursor: pointer; }
+.ab-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pk { display: grid; gap: 0; }
+.pk-h { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); margin: var(--space-sm) 0 var(--space-2xs); }
+.pk-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.pk-nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pk-row .btn { min-width: 3.25rem; justify-content: center; }
 .jo-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
 .pick:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
 .pair-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
@@ -511,15 +517,23 @@ var DAYS = [
         ["10:30~12:00","[탐방] 원도심 라운딩 투어","LPP 빈티지 팝업 포함 청년·로컬브랜드 공간 3~4곳 방문"],["12:00~13:00","점심 교류","제주소통협력센터, 도시락 네트워킹 점심"],
         ["13:00~15:00","[활동] 조별 워크숍","혼합 팀 워크숍"],["15:00~15:30","[활동] 조별 발표","조별 발표 및 피어 리뷰"],["15:30~16:00","마무리 회고","런케이션 회고, 만족도 설문"],["16:00~17:00","이동 및 탑승 수속","제주소통협력센터 → 제주공항"],["17:00~18:30","항공 이동 및 해산","제주 → 김포, 개별 귀가"]] }
 ];
+/* 데일리 회고: 날마다 질문이 달라요. id는 저장 칸이라 바꾸지 않습니다 */
+var SCENE_HINT = "어떤 장면이었는지, 왜 이 장면을 골랐는지 적어 주세요.";
 var RETRO = [
-  { id:"scene", photo:true, q:"오늘의 한 장면", q3:"이번 교류에서 가장 기억에 남는 장면" },
-  { id:"saw", q:"오늘 들은 말 중 가장 오래 남은 말", q3:"다른 지역 친구들과 이야기하며 새로 알게 된 것" },
-  { id:"take", q:"내일 확인해 보고 싶은 것", q3:"우리 프로젝트로 돌아가 가장 먼저 해 볼 것" }
+  { id:"scene", photo:true,
+    q:{ 1:"오늘의 한 장면", 2:"오늘의 한 장면", 3:"3일 동안 가장 기억에 남는 장면" },
+    hint:{ 1:SCENE_HINT, 2:SCENE_HINT, 3:SCENE_HINT } },
+  { id:"saw",
+    q:{ 1:"프로젝트를 마치고 제주에 와서 새롭게 보인 것", 2:"제주대 팀 발표에서 우리 프로젝트와 닮았다고 느낀 점", 3:"다른 지역 팀과 지역 문제를 이야기하며 달라진 생각" },
+    hint:{ 1:"안산에서 프로젝트를 할 때는 몰랐는데, 오늘 활동을 하며 다르게 보인 점을 적어 주세요.", 2:"문제를 찾은 과정이나 부딪힌 어려움처럼 우리도 겪었던 일이 있었다면 적어 주세요.", 3:"처음 생각과 바뀐 점이나 새로 알게 된 점을 적어 주세요." } },
+  { id:"take",
+    q:{ 1:"우리가 한 프로젝트를 돌아보며 아쉬운 점이나 다시 해 보고 싶은 것", 2:"제주대 팀 발표를 듣고 우리와 다르다고 느낀 점", 3:"우리 지역으로 돌아가 이어 가고 싶은 것" },
+    hint:{ 1:"오늘 본 방식과 견주어 보면 더 떠오르기 쉽습니다.", 2:"같은 문제를 다르게 푼 방식이나, 지역이 달라서 생긴 차이를 적어 주세요.", 3:"우리 프로젝트에서 해 보고 싶은 일, 오늘 만난 팀과 이어 가고 싶은 것 모두 괜찮습니다." } }
 ];
+function rq(f, n){ return f.q[n] || f.q[1]; }
 var D1_ACTS = [
   { id:"haenyeo", name:"해녀의부엌 '해녀이야기'" },
-  { id:"lecture", name:"헤삭이탐라 특강" },
-  { id:"tamtam", name:"탐탐판놀이 워크숍" }
+  { id:"lecture", name:"헤삭이탐라 특강과 탐탐판놀이 워크숍" }
 ];
 var D3_TABS = [
   { id:"tb", name:"팀빌딩", time:"09:30~10:00" },
@@ -622,10 +636,18 @@ var TB_MISSING = {
 
 /* ERICA 팀: 로그인할 때 드롭다운으로 골라요 */
 var ERICA_TEAMS = ["안산핫썸머","안샷","ANTON","어텐션"];
+/* 3일차 조: 팀마다 앞줄 두 명이 A, 뒷줄 두 명이 B. ERICA 반쪽 하나와 제주대 반쪽 하나가 한 조(모두 8개 조) */
+var HALVES = ["A","B"];
+var DAY3_JEJU = []; /* 3일차에 함께하는 제주대 팀. 비어 있으면 2일차 발표 팀 전체를 보여 줍니다 */
+function unitsOf(list){ var out = []; list.forEach(function(t){ HALVES.forEach(function(x){ out.push(t + " " + x); }); }); return out; }
+var E_UNITS = unitsOf(ERICA_TEAMS);
+function jTeams(){ return DAY3_JEJU.length ? DAY3_JEJU : TEAMS; }
+function jUnits(){ return unitsOf(jTeams()); }
+function baseTeam(u){ return String(u || "").replace(/ [AB]$/, ""); }
 /* 구글 시트 저장 주소: Apps Script 웹 앱을 배포하고 받은 주소(https://script.google.com/macros/s/.../exec)를 넣어 주세요 */
 var API_URL = "https://script.google.com/macros/s/AKfycby5Ah-lamuR9SVxlaTtm5zllrc4d3tedHdLMD9qlAgDDkfiqBIe_bKOaja1Sf7v-AO5/exec";
 /* book: 학생 워크북(index.html), team: 3일차 조 노트북(team.html), all: 한 파일에서 3일차까지(제주대도 같은 주소로 로그인). 빌드할 때 바뀌어요 */
-var MODE = "all";
+var MODE = "book";
 var JO = 0, JO_TEAM = "";
 /* ===== 여기까지 ===== */
 
@@ -663,8 +685,8 @@ function shapeTB(o){
   var b = tbBlank();
   if (!o || typeof o !== "object") return b;
   if (typeof o.name === "string") b.name = o.name.slice(0, 40);
-  if (TEAMS.indexOf(o.jeju) >= 0) b.jeju = o.jeju;
-  if (ERICA_TEAMS.indexOf(o.erica) >= 0) b.erica = o.erica;
+  if (TEAMS.indexOf(baseTeam(o.jeju)) >= 0) b.jeju = o.jeju;
+  if (ERICA_TEAMS.indexOf(baseTeam(o.erica)) >= 0) b.erica = o.erica;
   if (Array.isArray(o.members)) b.members.forEach(function(m, i){ var v = o.members[i]; if (v && typeof v.name === "string") m.name = v.name.slice(0, 20); });
   var okIdx = function(v, n){ v = Number(v); return v === Math.floor(v) && v >= 0 && v < n ? v : -1; };
   if (o.proj && typeof o.proj === "object") TB_PROJ.forEach(function(q){ ["j","e"].forEach(function(sd){ var v = okIdx(o.proj[q.id + "_" + sd], q.opts.length); if (v >= 0) b.proj[q.id + "_" + sd] = v; }); });
@@ -947,7 +969,7 @@ function viewDay2(){
   var d = DAYS[1], h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-xl)">';
   h += '<section aria-labelledby="h-prob"><h2 id="h-prob" class="vh">우리 팀 문제</h2><div class="panel">' + ta("d2.problem", "", "", "우리 팀이 안산에서 다루는 문제", "problem") + '</div></section>';
   h += '<section aria-labelledby="h-teams"><div class="sec-h"><h2 id="h-teams">성장공유회 발표별 메모</h2><span class="count" id="d2count">' + d2Done() + '/' + TEAMS.length + '팀</span></div>' +
-    '<p class="hint">발표를 들으며 칸을 채우고, 함께해 보고 싶은 팀에 하트를 눌러 주세요. 팀 수 제한은 없고, 하트는 운영진만 볼 수 있습니다. <span id="heartcount">' + heartCount() + '</span></p><div class="teams">';
+    '<p class="hint">발표를 들으며 칸을 채우고, 내일 함께 팀을 이루고 싶은 프로젝트에 하트를 눌러 주세요. 팀 수 제한은 없습니다. <span id="heartcount">' + heartCount() + '</span></p><div class="teams">';
   TEAMS.forEach(function(t, i){
     var p = "d2.teams.t" + i, v = state.d2.teams["t" + i] || {};
     TEAM_PARTS.forEach(function(pt){ if (pt.at === i) h += '<p class="part">' + esc(pt.name) + '</p>'; });
@@ -968,20 +990,32 @@ function field(path, q, one, id, hl){
   return ta(path, "", hl ? "hl" : "", q, id);
 }
 function viewBookDay3(){
-  var d = DAYS[2], et = isJeju() ? G("tb.erica") : state.team, ready = !!grp.key && filled(G("tb.jeju")) && joOf(et) > 0;
+  var d = DAYS[2], mine = ERICA_TEAMS.indexOf(state.team) >= 0;
   var h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-lg)"><section class="panel stack" aria-labelledby="h-jo"><h2 id="h-jo">우리 조 노트북</h2>';
-  if (ready) h += '<p>' + esc(G("tb.erica")) + ' 팀과 ' + esc(G("tb.jeju")) + ' 팀이 한 조입니다. 팀빌딩부터 발표까지는 조 노트북에서 네 명이 함께 씁니다.</p><div><a class="btn" href="' + teamUrl(et) + '">우리 조 노트북 열기</a></div>';
-  else h += '<p class="hint">3일차 조는 운영진이 2일차 밤에 정합니다. 정해지면 이 자리에 우리 조 노트북으로 가는 버튼이 열립니다.</p><div><button class="btn" type="button" disabled>우리 조 노트북 열기</button></div>';
+  if (mine) h += '<p>3일차는 ERICA 두 명과 제주대 두 명이 한 조가 되어 조 노트북을 함께 씁니다. ' + esc(state.team) + ' 팀은 앞줄 두 명이 A, 뒷줄 두 명이 B입니다. 내 자리를 눌러 주세요.</p>' +
+    '<div class="ab-pick">' + HALVES.map(function(x){ var u = state.team + " " + x; return '<a class="btn" href="' + teamUrl(u) + '">' + esc(u) + '</a>'; }).join("") + '</div>';
+  else h += '<p>3일차 조 노트북에서 함께할 조를 고를 수 있습니다.</p><div><a class="btn" href="team.html">조 노트북 열기</a></div>';
   return h + '</section><section class="d3retro">' + retroLink(3) + '</section></div>' + schedule(d) + '</div></main>';
+}
+var REPICK = ' <button type="button" class="textbtn" data-repick>다른 팀이나 자리 고르기</button>';
+/* 범용 조 노트북 입구: 팀 이름 옆 A, B를 눌러 들어와요 */
+function viewPick(){
+  var row = function(t, jeju){ return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + HALVES.map(function(x){ var u = t + " " + x;
+    return jeju ? '<button type="button" class="btn quiet" data-jpick="' + esc(u) + '">' + x + '</button>' : '<button type="button" class="btn quiet" data-jo="' + (E_UNITS.indexOf(u) + 1) + '">' + x + '</button>'; }).join("") + '</span></div>'; };
+  var h = head(PROGRAM, '우리 조 노트북', "") + '<main class="wrap"><section aria-labelledby="h-pk"><h2 id="h-pk">우리 팀과 자리를 골라 주세요</h2><div class="panel stack">' +
+    '<p class="hint">팀마다 앞줄 두 명이 A, 뒷줄 두 명이 B입니다. 운영진과 교직원은 함께할 조의 팀과 자리를 눌러 주세요.</p>' +
+    '<div class="pk"><h3 class="pk-h">ERICA</h3>' + ERICA_TEAMS.map(function(t){ return row(t, false); }).join("") + '</div>' +
+    '<div class="pk"><h3 class="pk-h jj">제주대학교</h3>' + jTeams().map(function(t){ return row(t, true); }).join("") + '</div></div></section></main>';
+  return h;
 }
 function viewWho(){
   var et = JO_TEAM, jt = G("tb.jeju"), cur = state ? state.name : (lsGet(LS_LAST) || "");
   var h = head(PROGRAM, '우리 조 노트북', esc(et) + ' × ' + esc(jt)) + '<main class="wrap"><section aria-labelledby="h-who"><h2 id="h-who">나는 누구인가요</h2><div class="panel">' +
     '<form id="whoform" class="stack" novalidate><label for="w-name">이름</label><input type="text" id="w-name" maxlength="20" autocomplete="name" value="' + esc(cur) + '">' +
-    '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + (state && state.team === t ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") +
+    '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ var as = lsGet("fieldnote:as"); return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + ((as ? as === t : state && state.team === baseTeam(t)) ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") +
     '<label class="pick"><input type="radio" name="w-team" value="' + TEAM_ETC + '"' + (state && isGuestTeam(state.team) ? ' checked' : '') + '> 운영진, 교직원</label></div>' +
     '<label for="w-etc">팀 이름 <span class="hint">운영진, 교직원만</span></label><input type="text" id="w-etc" maxlength="20" autocomplete="off" value="' + esc(state && isGuestTeam(state.team) ? state.team : "") + '"></fieldset>' +
-    '<div><button class="btn" type="submit">들어가기</button></div><p class="hint">ERICA 학생은 필드노트에 쓰던 이름을 그대로 넣어 주세요. 그러면 전에 쓴 기록을 여기서도 꺼내 볼 수 있습니다.</p></form></div></section></main>';
+    '<div><button class="btn" type="submit">들어가기</button></div><p class="hint">ERICA 학생은 필드노트에 쓰던 이름을 그대로 넣어 주세요. 그러면 전에 쓴 기록을 여기서도 꺼내 볼 수 있습니다.' + REPICK + '</p></form></div></section></main>';
   return h;
 }
 function viewTeamGate(msg){ return head(PROGRAM, '우리 조 노트북', "") + '<main class="wrap"><section><div class="panel stack"><p>' + msg + '</p></div></section></main>'; }
@@ -992,7 +1026,7 @@ function viewDay3(){
   h += '<div class="tabs" role="tablist" aria-label="3일차 활동">';
   tabList().forEach(function(t){ var on = t.id === d3tab; h += '<button type="button" class="tab" role="tab" id="tab-' + t.id + '" aria-controls="pane-' + t.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-d3tab="' + t.id + '">' + esc(t.name) + '</button>'; });
   h += '</div>';
-  var tail = '<section class="d3retro">' + retroLink(3) + (MODE === "team" && state ? '<p class="hint">' + esc(state.name) + '(으)로 쓰는 중입니다. <button class="textbtn" type="button" id="logout">다른 이름으로 접속</button></p>' : '') + '</section></div>' + (d3tab === "show" ? '' : schedule(d)) + '</div></main>';
+  var tail = '<section class="d3retro">' + retroLink(3) + (MODE === "team" && state ? '<p class="hint">' + esc(state.name) + '(으)로 ' + esc(JO_TEAM) + ' 조에서 쓰는 중입니다. <button class="textbtn" type="button" id="logout">다른 이름으로 접속</button>' + REPICK + '</p>' : '') + '</section></div>' + (d3tab === "show" ? '' : schedule(d)) + '</div></main>';
   if (d3tab === "mates") return h + viewMates() + tail;
   var t = D3_TABS.filter(function(x){ return x.id === d3tab; })[0];
   h += '<section role="tabpanel" id="pane-' + t.id + '" aria-labelledby="tab-' + t.id + '"><div class="tabhead"><h2>' + esc(t.id === "tb" ? "우리 조 궁합 테스트" : t.name) + '</h2><span class="count">' + esc(t.time) + '</span></div>';
@@ -1004,9 +1038,10 @@ function viewRetro(n){
   var d = DAYS[n - 1];
   var h = head(n + '일차 ' + d.date, n + '일차 회고', "") + '<main class="wrap"><section><div class="grid3">';
   RETRO.forEach(function(f){
-    var q = n === 3 && f.q3 ? f.q3 : f.q, id = "r" + n + f.id;
+    var q = rq(f, n), id = "r" + n + f.id, hn = f.hint && f.hint[n];
     h += '<article class="card"><h2 class="ch">' + esc(q) + '</h2><div class="cb">' + (f.photo ? photoBox("r" + n, q) : '') +
-      '<label class="vh" for="' + id + '">' + esc(q) + '</label><textarea id="' + id + '" data-path="retro.r' + n + '.' + f.id + '">' + esc(getPath("retro.r" + n + "." + f.id)) + '</textarea></div></article>';
+      '<label class="vh" for="' + id + '">' + esc(q) + '</label>' + (hn ? '<p class="hint" id="' + id + 'h">' + esc(hn) + '</p>' : '') +
+      '<textarea id="' + id + '"' + (hn ? ' aria-describedby="' + id + 'h"' : '') + ' data-path="retro.r' + n + '.' + f.id + '">' + esc(getPath("retro.r" + n + "." + f.id)) + '</textarea></div></article>';
   });
   h += '</div></section><section><div class="retro-list"><a class="daylink" href="#day' + n + '"><span class="idx">' + n + '</span><span class="t">' + n + '일차 일정과 기록 보기</span><span class="prog">' + esc(d.theme) + '</span></a></div></section></main>';
   return h;
@@ -1117,16 +1152,14 @@ function gseed(){
   var me = myPid();
   if (G("u." + me + ".nm") !== state.name) gset("u." + me + ".nm", state.name);
   if (G("u." + me + ".sc") !== (isJeju() ? "j" : "e")) gset("u." + me + ".sc", isJeju() ? "j" : "e");
-  if (isJeju()){
-    if (G("tb.jeju") !== state.team) gset("tb.jeju", state.team);
-    if (!filled(G("tb.m2")) && !filled(G("tb.m3"))) gset("tb.m2", state.name);
-  } else {
-    if (G("tb.erica") !== state.team) gset("tb.erica", state.team);
-    if (!filled(G("tb.m0")) && !filled(G("tb.m1"))) gset("tb.m0", state.name);
-  }
+  if (isGuest()) return;
+  /* 조 이름표(tb.erica, tb.jeju)는 "안샷 A"처럼 자리까지 붙어 있어요. 팀이 같으면 건드리지 않습니다 */
+  var sd = isJeju() ? "jeju" : "erica", slots = isJeju() ? ["tb.m2","tb.m3"] : ["tb.m0","tb.m1"];
+  if (baseTeam(G("tb." + sd)) !== state.team) gset("tb." + sd, state.team);
+  if (slots.every(function(k){ return G(k) !== state.name; })){ var free = slots.filter(function(k){ return !filled(G(k)); })[0]; if (free) gset(free, state.name); }
 }
 function ginit(){
-  if (!state || MODE === "team") return;
+  if (!state || MODE === "team" || MODE === "book") return;
   if (isGuest()){ var gm = lsGet("fieldnote:gof:" + key); if (gm && !grp.key) glink(gm).then(function(){ if (route() === "day3") safeRender(); }); return; }
   if (!isJeju()){ glink(gOf(state.team)).then(function(){ gseed(); if (route() === "day3") safeRender(); }); return; }
   var mine = lsGet("fieldnote:gof:" + key);
@@ -1224,17 +1257,17 @@ function josaRo(w){ var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00;
 function josaGa(w){ var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return (c >= 0 && c <= 11171 && c % 28) ? "이" : "가"; }
 function gapIdx(sd, get){ get = get || G; var v = String(get("hw." + sd + ".kind")); if (/^[0-4]$/.test(v)) return Number(v); var st = tbFromGet(get).proj["stuck_" + sd]; return st >= 0 && st < 4 ? st : -1; }
 function gapOf(sd, get){ var n = gapIdx(sd, get); return n >= 0 ? GAPS[n] : null; }
-function joOf(et){ return ERICA_TEAMS.indexOf(et) + 1; }
-function teamUrl(et){ return "team.html?jo=" + joOf(et); }
+function joOf(u){ return E_UNITS.indexOf(u) + 1; }
+function teamUrl(u){ return "team.html?jo=" + joOf(u); }
 function parseJo(){
   var m = /[?&]jo=([1-9])/.exec(location.search) || /^#jo([1-9])$/.exec(location.hash);
-  var n = m ? Number(m[1]) : Number(lsGet("fieldnote:jo")) || (remote ? 0 : 1);
-  if (n >= 1 && n <= ERICA_TEAMS.length){ lsSet("fieldnote:jo", String(n)); return n; }
+  var n = m ? Number(m[1]) : Number(lsGet("fieldnote:jo")) || 0;
+  if (n >= 1 && n <= E_UNITS.length){ lsSet("fieldnote:jo", String(n)); return n; }
   return 0;
 }
 function startTeam(n){
-  JO = n; JO_TEAM = n ? ERICA_TEAMS[n - 1] : "";
-  if (n) lsSet("fieldnote:jo", String(n));
+  JO = n; JO_TEAM = n ? E_UNITS[n - 1] : "";
+  if (n) lsSet("fieldnote:jo", String(n)); else lsDel("fieldnote:jo");
   greset(); grp.pulled = false;
   if (JO) glink(gOf(JO_TEAM)).then(function(){ assumePair(); if (memberOK()) gseed(); render(); });
   render();
@@ -1243,10 +1276,21 @@ function startTeam(n){
 function assumePair(){
   if (remote || !JO || filled(G("tb.jeju"))) return;
   var t = Date.now();
-  ["erica","jeju"].forEach(function(k, n){ var x = { v:n ? TEAMS[(JO - 1) % TEAMS.length] : JO_TEAM, t:t, by:"운영진" }; grp.f["tb." + k] = x; grp.pend["tb." + k] = x; });
+  ["erica","jeju"].forEach(function(k, n){ var x = { v:n ? jUnits()[(JO - 1) % jUnits().length] : JO_TEAM, t:t, by:"운영진" }; grp.f["tb." + k] = x; grp.pend["tb." + k] = x; });
   gsave();
 }
-function memberOK(){ return !!state && (state.team === JO_TEAM || (filled(G("tb.jeju")) && state.team === G("tb.jeju")) || isGuestTeam(state.team)); }
+function memberOK(){ return !!state && (state.team === baseTeam(JO_TEAM) || (filled(G("tb.jeju")) && state.team === baseTeam(G("tb.jeju"))) || isGuestTeam(state.team)); }
+/* 제주대 자리를 누르면 운영진이 정한 짝을 찾아 그 조로 들어가요 */
+function pickJeju(u){
+  lsSet("fieldnote:as", u);
+  if (!remote){ startTeam(jUnits().indexOf(u) % E_UNITS.length + 1); return; }
+  toast("우리 조를 찾는 중");
+  api("gFind", { jeju:u }).then(function(j){
+    var n = 0; E_UNITS.forEach(function(e, i){ if (j.key && gOf(e) === j.key) n = i + 1; });
+    if (!n){ toast(u + " 자리의 조가 아직 정해지지 않았어요. 운영진이 정한 뒤 다시 눌러 주세요", true); return; }
+    toast(""); startTeam(n);
+  }).catch(function(){ toast("서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요", true); });
+}
 function wayLine(sd, get){
   var P = tbFromGet(get || G).proj, f = P["find_" + sd], w = P["how_" + sd];
   if (!(f >= 0 && w >= 0)) return "";
@@ -1301,7 +1345,7 @@ function viewTB(){
   var tb = tbNow(), h = "", me = isJeju() ? "j" : "e";
   var inp = function(i, label){ return '<div class="stack">' + gin("tb.m" + i, label, "tb-m" + i, true, 20) + '</div>'; };
   var side = function(sd){
-    var cur = sd === "e" ? tb.erica : tb.jeju, list = sd === "e" ? ERICA_TEAMS : TEAMS;
+    var cur = sd === "e" ? tb.erica : tb.jeju, list = sd === "e" ? E_UNITS : jUnits();
     if (sd === me || filled(cur)) return '<div class="stack"><span class="lbl">' + (sd === "e" ? "ERICA" : "제주대") + '</span><p class="fixed">' + esc(cur || state.team) + '</p></div>';
     var x = '<div class="stack"><label for="tb-' + sd + '">' + (sd === "e" ? "ERICA" : "제주대") + '</label><select id="tb-' + sd + '" data-g="tb.' + (sd === "e" ? "erica" : "jeju") + '"><option value="">팀 고르기</option>';
     list.forEach(function(t){ x += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
@@ -1500,7 +1544,7 @@ function missionList(f, gk, ids){
 }
 function myDay2(){
   if (!state || isJeju()) return "";
-  var ji = TEAMS.indexOf(G("tb.jeju")), v = ji >= 0 ? state.d2.teams["t" + ji] : null, q = function(k, x){ return filled(x) ? '<div class="qa"><span class="q">' + esc(k) + '</span><p>' + esc(x) + '</p></div>' : ''; };
+  var ji = TEAMS.indexOf(baseTeam(G("tb.jeju"))), v = ji >= 0 ? state.d2.teams["t" + ji] : null, q = function(k, x){ return filled(x) ? '<div class="qa"><span class="q">' + esc(k) + '</span><p>' + esc(x) + '</p></div>' : ''; };
   var inner = q("우리 팀 문제", state.d2.problem) + (v ? q(G("tb.jeju") + " 발표에서 본 문제", v.prob) + q("그때 남긴 메모", v.take) : "") + q("발표 중 우리 팀에 가장 도움 될 한 가지", state.d2.one);
   return inner ? '<details class="team"><summary><span class="nm">2일차에 내가 적은 것 다시 보기</span></summary><div class="cb">' + inner + '</div></details>' : "";
 }
@@ -1625,7 +1669,7 @@ function viewShowTab(){
 /* 피어리뷰: 다른 조 발표에 한 줄씩. 칸은 우리 조 기록에 pr.<ERICA 팀 번호>로 남아요 */
 function viewPeer(){
   var mine = G("tb.erica"), h = '<details class="team sh-pr"><summary><span class="nm">다른 조 발표 피어리뷰</span></summary><div class="cb"><p class="hint">다른 조 발표를 듣고 좋았던 점이나 묻고 싶은 것을 한 줄씩 남겨 주세요. 운영진이 모아서 각 조에 전합니다.</p>';
-  ERICA_TEAMS.forEach(function(et, i){ if (et !== mine) h += gin("pr." + i, et + " 조에게", "pr" + i, true, 120); });
+  E_UNITS.forEach(function(et, i){ if (et !== mine) h += gin("pr." + i, et + " 조에게", "pr" + i, true, 120); });
   return h + '</div></details>';
 }
 
@@ -1671,7 +1715,7 @@ function recView(d, k){
   part = "";
   [1,2,3].forEach(function(n){
     var v = d.retro["r" + n] || {}, x = rph(k, d, "r" + n);
-    RETRO.forEach(function(f){ x += qa(n === 3 && f.q3 ? f.q3 : f.q, v[f.id]); });
+    RETRO.forEach(function(f){ x += qa(rq(f, n), v[f.id]); });
     if (x) part += '<h4>' + n + '일차 회고</h4>' + x;
   });
   if (part) out += '<h3>회고</h3>' + part;
@@ -1710,12 +1754,13 @@ function viewAdmin(){
   var gmap = {}; (admin.groups || []).forEach(function(g){ gmap[g.key] = g; });
   var base = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
   h += '<section aria-labelledby="h-pair"><h2 id="h-pair">3일차 짝 정하기</h2><div class="panel">';
-  ERICA_TEAMS.forEach(function(et, i){
+  if (MODE !== "all") h += '<p>모두가 쓰는 조 노트북 주소 <code>' + esc(base + "team.html") + '</code> <button type="button" class="textbtn" data-copy="' + esc(base + "team.html") + '">주소 복사</button></p>';
+  E_UNITS.forEach(function(et, i){
     var cur = (gmap[gOf(et)] || {}).jeju || "", url = base + "team.html?jo=" + (i + 1);
-    h += '<div class="pair-row"><b>' + esc(et) + '</b><select data-pair="' + i + '" aria-label="' + esc(et) + ' 짝 제주대 팀"><option value="">아직 안 정함</option>' + TEAMS.map(function(t){ return '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>' +
+    h += '<div class="pair-row"><b>' + esc(et) + '</b><select data-pair="' + i + '" aria-label="' + esc(et) + ' 짝 제주대 자리"><option value="">아직 안 정함</option>' + jUnits().map(function(t){ return '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>' +
       (MODE === "all" ? '' : '<span><code>' + esc(url) + '</code> <button type="button" class="textbtn" data-copy="' + esc(url) + '">주소 복사</button></span>') + '</div>';
   });
-  h += '<p class="hint">' + (MODE === "all" ? '짝을 고르면 바로 저장됩니다. 제주대 학생은 같은 필드노트 주소에서 자기 팀으로 들어오면 짝꿍 ERICA 팀의 3일차 화면과 자동으로 이어집니다.' : '짝을 고르면 바로 저장되고, 그 ERICA 팀의 3일차 화면에 조 노트북 버튼이 열립니다. 주소는 조별로 QR을 만들어 제주대 학생에게 나눠 주세요.') + '</p></div></section>';
+  h += '<p class="hint">' + (MODE === "all" ? '짝을 고르면 바로 저장됩니다. 제주대 학생은 같은 필드노트 주소에서 자기 팀으로 들어오면 짝꿍 ERICA 팀의 3일차 화면과 자동으로 이어집니다.' : '짝을 고르면 바로 저장됩니다. 학생들은 모두 같은 조 노트북 주소로 들어와 자기 팀 이름 옆 A나 B를 누르면, 여기서 정한 짝과 한 화면으로 이어집니다. ERICA 학생은 필드노트 3일차에서 A나 B만 누르면 됩니다.') + '</p></div></section>';
   /* 하트 */
   var e2j = {}, e2jNames = {}, j2e = {};
   ERICA_TEAMS.forEach(function(et){ e2j[et] = TEAMS.map(function(){ return 0; }); e2jNames[et] = TEAMS.map(function(){ return []; }); j2e[et] = TEAMS.map(function(){ return 0; }); });
@@ -1750,7 +1795,7 @@ function viewAdmin(){
   if (!groups.length) h += '<p class="hint">아직 3일차 조 기록이 없어요.</p>';
   groups.forEach(function(g){
     var f = g.fields || {}, get = function(p){ var x = f[p]; return x && x.v != null ? x.v : ""; };
-    var gi = ERICA_TEAMS.indexOf(g.erica), recv = groups.filter(function(o){ return o !== g; }).map(function(o){ var x = (o.fields || {})["pr." + gi]; return x && filled(x.v) ? { from:o.erica, v:x.v } : null; }).filter(Boolean);
+    var gi = E_UNITS.indexOf(g.erica), recv = groups.filter(function(o){ return o !== g; }).map(function(o){ var x = (o.fields || {})["pr." + gi]; return x && filled(x.v) ? { from:o.erica, v:x.v } : null; }).filter(Boolean);
     h += '<details class="team"><summary><span class="nm">' + esc(get("tb.name") || "이름 없는 조") + '</span><span class="badge">' + esc([g.erica, g.jeju].filter(filled).join(" × ")) + '</span></summary><div class="cb">' + viewShow(get, g.key, f) +
       (recv.length ? '<h3>받은 피어리뷰</h3>' + recv.map(function(r){ return qa(r.from + " 조", r.v); }).join("") : '') + '</div></details>';
   });
@@ -1776,8 +1821,8 @@ function render(){
   if (MODE === "team"){
     var app0 = document.getElementById("app"), nav0 = document.getElementById("daynav"); nav0.hidden = true;
     if (r !== "day3") document.body.classList.remove("present");
-    app0.innerHTML = !JO ? viewTeamGate("어느 조 노트북을 열까요? 운영진이 보낸 링크로 들어오면 바로 열립니다.<span class=\"jo-pick\">" + ERICA_TEAMS.map(function(t, i){ return '<button type="button" class="btn quiet" data-jo="' + (i + 1) + '">' + esc(t) + ' 조</button>'; }).join("") + "</span>")
-      : !filled(G("tb.jeju")) ? viewTeamGate(remote && !grp.pulled ? "불러오는 중입니다." : esc(JO_TEAM) + " 팀의 3일차 짝이 아직 정해지지 않았습니다. 운영진이 정하면 이 화면이 열립니다.")
+    app0.innerHTML = !JO ? viewPick()
+      : !filled(G("tb.jeju")) ? viewTeamGate(remote && !grp.pulled ? "불러오는 중입니다." : esc(JO_TEAM) + " 자리의 3일차 짝이 아직 정해지지 않았습니다. 운영진이 정하면 이 화면이 열립니다." + REPICK)
       : !memberOK() ? viewWho()
       : r === "retro3" ? viewRetro(3) : viewDay3();
     if (r === "day3") gloadPhotos(app0);
@@ -1913,8 +1958,8 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape" && docu
 document.addEventListener("change", function(e){
   var pi = e.target.getAttribute && e.target.getAttribute("data-pair");
   if (pi == null || !admin) return;
-  var et = ERICA_TEAMS[Number(pi)], jt = e.target.value, now = Date.now();
-  if (!et || (jt && TEAMS.indexOf(jt) < 0)) return;
+  var et = E_UNITS[Number(pi)], jt = e.target.value, now = Date.now();
+  if (!et || (jt && jUnits().indexOf(jt) < 0)) return;
   toast("짝 저장 중");
   api("gSet", { key:gOf(et), changes:{ "tb.erica":{ v:et, t:now, by:"운영진" }, "tb.jeju":{ v:jt, t:now, by:"운영진" } } })
     .then(function(){ var g = (admin.groups || []).filter(function(x){ return x.key === gOf(et); })[0]; if (g) g.jeju = jt; else (admin.groups = admin.groups || []).push({ key:gOf(et), erica:et, jeju:jt, fields:{} }); toast(jt ? et + " 짝을 " + jt + "(으)로 저장했어요" : et + " 짝을 비웠어요"); })
@@ -1922,7 +1967,10 @@ document.addEventListener("change", function(e){
 });
 document.addEventListener("click", function(e){
   var jb = e.target.closest && e.target.closest("[data-jo]");
-  if (jb && MODE === "team"){ startTeam(Number(jb.getAttribute("data-jo"))); return; }
+  if (jb && MODE === "team"){ lsDel("fieldnote:as"); startTeam(Number(jb.getAttribute("data-jo"))); return; }
+  var jp = e.target.closest && e.target.closest("[data-jpick]");
+  if (jp && MODE === "team"){ pickJeju(jp.getAttribute("data-jpick")); return; }
+  if (e.target.closest && e.target.closest("[data-repick]")){ lsDel("fieldnote:as"); startTeam(0); return; }
   var c = e.target.closest && e.target.closest("[data-copy]");
   if (!c) return;
   try { navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function(){ toast("주소를 복사했어요"); }, function(){ toast("복사하지 못했어요. 주소를 길게 눌러 복사해 주세요", true); }); }
@@ -1951,7 +1999,7 @@ document.addEventListener("submit", function(e){
     if (!wt){ toast("우리 팀을 골라 주세요", true); return; }
     var wv = wt.value;
     if (wv === TEAM_ETC){ wv = String(document.getElementById("w-etc").value || "").trim().slice(0, 20); if (!wv || wv === TEAM_ETC){ document.getElementById("w-etc").focus(); toast("팀 이름을 적어 주세요", true); return; } }
-    var hadW = login(wn, wv); gseed(); render();
+    var hadW = login(wn, wv === TEAM_ETC || isGuestTeam(baseTeam(wv)) ? wv : baseTeam(wv)); gseed(); render();
     toast(hadW ? "이전 기록을 불러왔어요" : "조 노트북을 시작해요");
     return;
   }
