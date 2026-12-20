@@ -623,7 +623,7 @@ var TB_MISSING = {
 /* ERICA 팀: 로그인할 때 드롭다운으로 골라요 */
 var ERICA_TEAMS = ["안산핫썸머","안샷","ANTON","어텐션"];
 /* 구글 시트 저장 주소: Apps Script 웹 앱을 배포하고 받은 주소(https://script.google.com/macros/s/.../exec)를 넣어 주세요 */
-var API_URL = "https://script.google.com/macros/s/AKfycbzD3V4nQu8WZxf901QYy8pm0FXazutW0EETbjD8znysD4CEo8a4-p1ERHpB_FcS0JyO/exec";
+var API_URL = "";
 /* book: 학생 워크북(index.html), team: 3일차 조 노트북(team.html), all: 한 파일에서 3일차까지(제주대도 같은 주소로 로그인). 빌드할 때 바뀌어요 */
 var MODE = "all";
 var JO = 0, JO_TEAM = "";
@@ -855,12 +855,24 @@ function rail(d){
   d.route.forEach(function(r){ h += '<li>' + esc(r) + '</li>'; });
   return h + '</ol>';
 }
-function teamOpts(cur){
-  var ok = ERICA_TEAMS.indexOf(cur) >= 0 || TEAMS.indexOf(cur) >= 0;
+/* ERICA, 제주대 목록에 없는 팀: 운영진이나 교직원이 직접 적은 이름 */
+var TEAM_ETC = "__etc";
+function isGuestTeam(t){ return filled(t) && ERICA_TEAMS.indexOf(t) < 0 && TEAMS.indexOf(t) < 0; }
+function isGuest(){ return !!state && isGuestTeam(state.team); }
+function teamOpts(cur, login){
+  var ok = ERICA_TEAMS.indexOf(cur) >= 0 || TEAMS.indexOf(cur) >= 0 || isGuestTeam(cur);
   var h = '<option value=""' + (ok ? '' : ' selected') + '>팀을 골라 주세요</option><optgroup label="ERICA">';
   ERICA_TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
-  h += '</optgroup><optgroup label="제주대학교 (3일차만)">';
-  TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
+  h += '</optgroup>';
+  /* 개인 워크북(book)에서는 제주대 팀을 보이지 않아요. 제주대는 3일차 조 노트북으로 들어옵니다 */
+  if (MODE !== "book" || TEAMS.indexOf(cur) >= 0){
+    h += '<optgroup label="제주대학교 (3일차)">';
+    TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
+    h += '</optgroup>';
+  }
+  h += '<optgroup label="운영진, 교직원">';
+  if (isGuestTeam(cur)) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+  if (login) h += '<option value="' + TEAM_ETC + '">직접 입력</option>';
   return h + '</optgroup>';
 }
 function viewHome(){
@@ -868,7 +880,8 @@ function viewHome(){
   h += '<section aria-labelledby="h-me"><h2 id="h-me">내 정보</h2><div class="panel">';
   if (!state){
     h += '<form id="login" class="stack" novalidate><div class="row2"><div class="stack"><label for="f-name">이름</label><input type="text" id="f-name" name="name" maxlength="20" autocomplete="name" value="' + esc(lsGet(LS_LAST) || "") + '"></div>' +
-      '<div class="stack"><label for="f-team">팀</label><select id="f-team" name="team">' + teamOpts("") + '</select></div></div>' +
+      '<div class="stack"><label for="f-team">팀</label><select id="f-team" name="team">' + teamOpts("", true) + '</select>' +
+      '<div class="stack" id="f-etc-wrap" hidden><label for="f-etc">팀 이름</label><input type="text" id="f-etc" maxlength="20" autocomplete="off" aria-describedby="f-etc-h"><p class="hint" id="f-etc-h">운영진, 교직원처럼 소속을 적어 주세요.</p></div></div></div>' +
       '<div><button class="btn" type="submit">시작하기</button></div><p class="hint">전에 쓴 이름을 그대로 입력하면 그때 기록을 이어서 쓸 수 있습니다.</p></form>';
   } else {
     h += '<div class="who"><span class="name">' + esc(state.name) + '</span><button class="textbtn" type="button" id="logout">다른 이름으로 접속</button></div>' +
@@ -965,7 +978,9 @@ function viewWho(){
   var et = JO_TEAM, jt = G("tb.jeju"), cur = state ? state.name : (lsGet(LS_LAST) || "");
   var h = head(PROGRAM, '우리 조 노트북', esc(et) + ' × ' + esc(jt)) + '<main class="wrap"><section aria-labelledby="h-who"><h2 id="h-who">나는 누구인가요</h2><div class="panel">' +
     '<form id="whoform" class="stack" novalidate><label for="w-name">이름</label><input type="text" id="w-name" maxlength="20" autocomplete="name" value="' + esc(cur) + '">' +
-    '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + (state && state.team === t ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") + '</div></fieldset>' +
+    '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + (state && state.team === t ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") +
+    '<label class="pick"><input type="radio" name="w-team" value="' + TEAM_ETC + '"' + (state && isGuestTeam(state.team) ? ' checked' : '') + '> 운영진, 교직원</label></div>' +
+    '<label for="w-etc">팀 이름 <span class="hint">운영진, 교직원만</span></label><input type="text" id="w-etc" maxlength="20" autocomplete="off" value="' + esc(state && isGuestTeam(state.team) ? state.team : "") + '"></fieldset>' +
     '<div><button class="btn" type="submit">들어가기</button></div><p class="hint">ERICA 학생은 필드노트에 쓰던 이름을 그대로 넣어 주세요. 그러면 전에 쓴 기록을 여기서도 꺼내 볼 수 있습니다.</p></form></div></section></main>';
   return h;
 }
@@ -1112,6 +1127,7 @@ function gseed(){
 }
 function ginit(){
   if (!state || MODE === "team") return;
+  if (isGuest()){ var gm = lsGet("fieldnote:gof:" + key); if (gm && !grp.key) glink(gm).then(function(){ if (route() === "day3") safeRender(); }); return; }
   if (!isJeju()){ glink(gOf(state.team)).then(function(){ gseed(); if (route() === "day3") safeRender(); }); return; }
   var mine = lsGet("fieldnote:gof:" + key);
   if (mine && !grp.key) glink(mine).then(function(){ if (route() === "day3") safeRender(); });
@@ -1230,7 +1246,7 @@ function assumePair(){
   ["erica","jeju"].forEach(function(k, n){ var x = { v:n ? TEAMS[(JO - 1) % TEAMS.length] : JO_TEAM, t:t, by:"운영진" }; grp.f["tb." + k] = x; grp.pend["tb." + k] = x; });
   gsave();
 }
-function memberOK(){ return !!state && (state.team === JO_TEAM || (filled(G("tb.jeju")) && state.team === G("tb.jeju"))); }
+function memberOK(){ return !!state && (state.team === JO_TEAM || (filled(G("tb.jeju")) && state.team === G("tb.jeju")) || isGuestTeam(state.team)); }
 function wayLine(sd, get){
   var P = tbFromGet(get || G).proj, f = P["find_" + sd], w = P["how_" + sd];
   if (!(f >= 0 && w >= 0)) return "";
@@ -1274,8 +1290,8 @@ function gin(p, label, id, one, max){
 
 /* 아직 조가 안 이어진 제주대 학생 */
 function viewLink(){
-  var h = '<div class="panel stack"><p><b>아직 우리 조가 연결되지 않았어요.</b></p><p class="hint">ERICA 짝꿍 팀 기기에서 팀빌딩 탭의 제주대 팀을 ' + esc(state.team) + '(으)로 고르면 자동으로 이어집니다. 바로 잇고 싶으면 짝꿍 ERICA 팀을 골라 주세요.</p>' +
-    '<label for="lk-erica">짝꿍 ERICA 팀</label><select id="lk-erica"><option value="">팀 고르기</option>';
+  var h = '<div class="panel stack"><p><b>아직 우리 조가 연결되지 않았어요.</b></p>' + (isGuest() ? '<p class="hint">함께할 조의 ERICA 팀을 고르면 그 조 화면으로 들어갑니다.</p><label for="lk-erica">함께할 조</label>' :
+    '<p class="hint">ERICA 짝꿍 팀 기기에서 팀빌딩 탭의 제주대 팀을 ' + esc(state.team) + '(으)로 고르면 자동으로 이어집니다. 바로 잇고 싶으면 짝꿍 ERICA 팀을 골라 주세요.</p><label for="lk-erica">짝꿍 ERICA 팀</label>') + '<select id="lk-erica"><option value="">팀 고르기</option>';
   ERICA_TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '">' + esc(t) + '</option>'; });
   return h + '</select><div><button type="button" class="btn" data-glink>우리 조 열기</button></div></div>';
 }
@@ -1912,6 +1928,11 @@ document.addEventListener("click", function(e){
   try { navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function(){ toast("주소를 복사했어요"); }, function(){ toast("복사하지 못했어요. 주소를 길게 눌러 복사해 주세요", true); }); }
   catch(err){ toast("복사하지 못했어요. 주소를 길게 눌러 복사해 주세요", true); }
 });
+document.addEventListener("change", function(e){
+  if (e.target.id !== "f-team") return;
+  var w = document.getElementById("f-etc-wrap"), on = e.target.value === TEAM_ETC;
+  if (w){ w.hidden = !on; if (on) document.getElementById("f-etc").focus(); }
+});
 document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement) document.body.classList.remove("present"); });
 document.addEventListener("toggle", function(e){ var d = e.target; if (!d.classList || !d.classList.contains("team")) return; if (d.hasAttribute("data-team")) openTeams[d.getAttribute("data-team")] = d.open; if (d.open){ loadRecPhotos(d); gloadPhotos(d); } }, true);
 document.addEventListener("submit", function(e){
@@ -1928,7 +1949,9 @@ document.addEventListener("submit", function(e){
     var wn = document.getElementById("w-name").value, wt = document.querySelector('input[name="w-team"]:checked');
     if (!String(wn).trim()){ document.getElementById("w-name").focus(); toast("이름을 입력해 주세요", true); return; }
     if (!wt){ toast("우리 팀을 골라 주세요", true); return; }
-    var hadW = login(wn, wt.value); gseed(); render();
+    var wv = wt.value;
+    if (wv === TEAM_ETC){ wv = String(document.getElementById("w-etc").value || "").trim().slice(0, 20); if (!wv || wv === TEAM_ETC){ document.getElementById("w-etc").focus(); toast("팀 이름을 적어 주세요", true); return; } }
+    var hadW = login(wn, wv); gseed(); render();
     toast(hadW ? "이전 기록을 불러왔어요" : "조 노트북을 시작해요");
     return;
   }
@@ -1936,7 +1959,11 @@ document.addEventListener("submit", function(e){
   e.preventDefault();
   var name = document.getElementById("f-name").value, team = document.getElementById("f-team").value;
   if (!String(name).trim()){ document.getElementById("f-name").focus(); toast("이름을 입력해 주세요", true); return; }
-  if (ERICA_TEAMS.indexOf(team) < 0 && TEAMS.indexOf(team) < 0){ document.getElementById("f-team").focus(); toast("팀을 골라 주세요", true); return; }
+  if (team === TEAM_ETC){
+    team = String(document.getElementById("f-etc").value || "").trim().slice(0, 20);
+    if (!team || team === TEAM_ETC){ document.getElementById("f-etc").focus(); toast("팀 이름을 적어 주세요", true); return; }
+  }
+  if (ERICA_TEAMS.indexOf(team) < 0 && TEAMS.indexOf(team) < 0 && !isGuestTeam(team)){ document.getElementById("f-team").focus(); toast("팀을 골라 주세요", true); return; }
   var had = login(name, team);
   greset(); ginit();
   if (isJeju()) location.hash = "day3";
