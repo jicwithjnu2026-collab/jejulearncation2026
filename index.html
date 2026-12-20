@@ -375,6 +375,7 @@ details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
 .sh-take { display: grid; gap: var(--space-3xs); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
 .sh-take .sh-dt { font-size: var(--text-xs); font-weight: 700; }
 .pick { display: flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-field); cursor: pointer; }
+.ab-pick .btn.on { background: var(--color-ink); color: var(--color-paper); }
 .ab-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .pk { display: grid; gap: 0; }
 .pk-h { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); margin: var(--space-sm) 0 var(--space-2xs); }
@@ -1023,6 +1024,9 @@ function viewDay3(){
   if (MODE === "book") return viewBookDay3();
   var d = DAYS[2], h = dayHead(d) + '<main class="wrap"><div class="two' + (d3tab === "show" ? ' wide' : '') + '"><div class="stack" style="gap:var(--space-lg)">';
   if (d3tab === "mates" && !teamOpen) d3tab = "tb";
+  /* 운영진, 교직원은 8개 조를 오가며 볼 수 있어요 */
+  if (MODE === "team" && isGuest()) h += '<nav class="panel stack" aria-label="다른 조 보기"><span class="lbl">운영진, 교직원은 다른 조로 바로 옮겨 볼 수 있습니다</span><div class="ab-pick">' +
+    E_UNITS.map(function(u, i){ return '<button type="button" class="btn quiet' + (i + 1 === JO ? ' on' : '') + '" data-jo="' + (i + 1) + '"' + (i + 1 === JO ? ' aria-current="true"' : '') + '>' + esc(u) + '</button>'; }).join("") + '</div></nav>';
   h += '<div class="tabs" role="tablist" aria-label="3일차 활동">';
   tabList().forEach(function(t){ var on = t.id === d3tab; h += '<button type="button" class="tab" role="tab" id="tab-' + t.id + '" aria-controls="pane-' + t.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-d3tab="' + t.id + '">' + esc(t.name) + '</button>'; });
   h += '</div>';
@@ -2027,6 +2031,7 @@ try { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = 
 /* ----- 시작 ----- */
 (function(){
   if (MODE === "team"){
+    var ml = document.querySelector(".mark-link"); if (ml){ ml.href = "index.html"; ml.setAttribute("aria-label", "제주 필드노트로 가기"); }
     var lt = lsGet(LS_LAST);
     if (lt && lsGet(LS_PREFIX + keyOf(lt))) login(lt, "");
     if (location.hash !== "#retro3") location.hash = "day3";
