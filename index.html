@@ -1739,13 +1739,23 @@ function loadRecPhotos(root){
 }
 
 /* ----- 관리자 ----- */
+/* 비밀번호가 맞으면 이 기기에 기억해 두고, 다음부터는 묻지 않아요. '이 기기에서 나가기'로 지웁니다 */
+var ADMIN_LS = "fieldnote:adminpw";
 function adminLoad(pw){
-  return api("admin", { pw:pw }).then(function(j){ admin = j; adminPw = pw; render(); });
+  return api("admin", { pw:pw }).then(function(j){ admin = j; adminPw = pw; lsSet(ADMIN_LS, pw); render(); });
+}
+function adminAuto(){
+  var pw = lsGet(ADMIN_LS);
+  if (!pw || admin || adminAuto.busy || !remote) return false;
+  adminAuto.busy = true;
+  adminLoad(pw).catch(function(){ lsDel(ADMIN_LS); render(); }).then(function(){ adminAuto.busy = false; });
+  return true;
 }
 function cnt(n){ return n ? '<b>' + n + '</b>' : '<span class="z">·</span>'; }
 function viewAdmin(){
   var h = head("운영진 전용", "관리자", "") + '<main class="wrap">';
   if (!remote) return h + '<p class="soon">API_URL이 비어 있어요. 구글 시트 웹 앱 주소를 먼저 넣어 주세요.</p></main>';
+  if (!admin && adminAuto()) return h + '<p class="soon">불러오는 중입니다.</p></main>';
   if (!admin){
     return h + '<section><form id="adminlogin" class="panel stack" novalidate><label for="f-pw">관리자 비밀번호</label><input type="password" id="f-pw" autocomplete="current-password"><div><button class="btn" type="submit">들어가기</button></div><p class="hint">비밀번호는 구글 시트 설정 탭에 적어 둔 값이에요.</p></form></section></main>';
   }
@@ -1753,7 +1763,7 @@ function viewAdmin(){
   /* 팀 공유 */
   h += '<section aria-labelledby="h-share"><h2 id="h-share">3일차 팀 공유</h2><div class="panel"><div class="who"><span class="name">' + (admin.teamShare ? "켜짐" : "꺼짐") + '</span>' +
     '<button type="button" class="btn' + (admin.teamShare ? ' quiet' : '') + '" data-share="' + (admin.teamShare ? "off" : "on") + '">' + (admin.teamShare ? "공유 끄기" : "공유 켜기") + '</button>' +
-    '<button type="button" class="textbtn" data-adminreload>새로 불러오기</button></div><p class="hint">켜면 학생 3일차 화면에 우리 팀 기록 탭이 생기고, 같은 팀 사람들 기록을 볼 수 있어요. 하트는 공유되지 않아요.</p></div></section>';
+    '<button type="button" class="textbtn" data-adminreload>새로 불러오기</button> <button type="button" class="textbtn" data-adminout>이 기기에서 나가기</button></div><p class="hint">켜면 학생 3일차 화면에 우리 팀 기록 탭이 생기고, 같은 팀 사람들 기록을 볼 수 있어요. 하트는 공유되지 않아요.</p></div></section>';
   /* 3일차 짝 */
   var gmap = {}; (admin.groups || []).forEach(function(g){ gmap[g.key] = g; });
   var base = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
@@ -1863,6 +1873,7 @@ document.addEventListener("click", function(e){
   var t = e.target.closest ? e.target.closest("button, a.daylink, a.daylink-card") : null;
   if (!t) return;
   if (t.id === "logout"){ logout(); render(); return; }
+  if (t.hasAttribute("data-adminout")){ lsDel(ADMIN_LS); admin = null; adminPw = ""; render(); toast("이 기기에서 관리자 화면을 닫았어요"); return; }
   if (t.hasAttribute("data-adminreload")){ adminLoad(adminPw).then(function(){ toast("새로 불러왔어요"); }).catch(function(){ toast("불러오지 못했어요", true); }); return; }
   if (t.hasAttribute("data-share")){
     var on = t.getAttribute("data-share") === "on"; t.disabled = true;
