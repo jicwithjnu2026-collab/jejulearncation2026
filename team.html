@@ -716,7 +716,7 @@ function setPath(p, v){ var o = state, parts = p.split("."); for (var i = 0; i <
 /* ----- 저장 ----- */
 function toast(msg, err){ var el = document.getElementById("save"); el.textContent = msg; el.classList.toggle("err", !!err); }
 function hhmm(){ var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
-function touch(){ state.updatedAt = Date.now(); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 700); }
+function touch(){ state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 700); }
 function persist(){
   if (!state) return;
   var ok = lsSet(LS_PREFIX + key, JSON.stringify(state));
@@ -735,6 +735,16 @@ function pushRemote(keepalive){
     .catch(function(){ remoteOk = false; toast("이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요", true); })
     .then(function(){ pushing = false; if (pushAgain){ pushAgain = false; pushRemote(); } });
 }
+/* 두 기록을 합쳐요: 한쪽에만 적힌 칸은 지우지 않고 살려 둡니다 */
+var MERGE_SKIP = { name:1, team:1, updatedAt:1 };
+function fillEmpty(dst, src, top){
+  Object.keys(src || {}).forEach(function(k){
+    if (top && MERGE_SKIP[k]) return;
+    var a = dst[k], b = src[k];
+    if (b && typeof b === "object" && !Array.isArray(b)){ if (!a || typeof a !== "object") dst[k] = {}; fillEmpty(dst[k], b, false); }
+    else if ((a === undefined || a === null || a === "" || a === 0) && b !== undefined && b !== null && b !== "" && b !== 0 && b !== false) dst[k] = b;
+  });
+}
 function pullRemote(){
   if (!remote || !state) return;
   var k = key;
@@ -743,6 +753,9 @@ function pullRemote(){
     if (j.data){
       var r = shape(j.data, state.name), rp = r.photos, changed = false;
       if (r.updatedAt > state.updatedAt){
+        var before = JSON.stringify(r);
+        fillEmpty(r, state, true);
+        if (JSON.stringify(r) !== before) changed = true;
         state = r;
         Object.keys(photos).forEach(function(sl){
           if (state.photos[sl]) return;
@@ -752,12 +765,18 @@ function pullRemote(){
         lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); toast("이전 기록을 불러왔어요");
         if (changed) touch();
       }
-      else if (state.updatedAt > r.updatedAt) pushRemote();
+      else {
+        var mine = JSON.stringify(state);
+        fillEmpty(state, r, true);
+        if (JSON.stringify(state) !== mine){ lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); touch(); }
+        else if (state.updatedAt > r.updatedAt) pushRemote();
+      }
       Object.keys(photos).forEach(function(sl){ if (!((rp[sl] || 0) >= photos[sl].ts)) pushPhoto(sl); });
       syncPhotos();
-    } else { if (state.updatedAt) pushRemote(); Object.keys(photos).forEach(pushPhoto); }
+    } else { if (state.updatedAt || hasText(state)) pushRemote(); Object.keys(photos).forEach(pushPhoto); }
   }).catch(function(){});
 }
+function hasText(o){ return Object.keys(o || {}).some(function(k){ var v = o[k]; return v && typeof v === "object" ? hasText(v) : (typeof v === "string" && k !== "name" && k !== "team" && v.trim() !== ""); }); }
 function login(name, team){
   name = String(name).trim().replace(/\s+/g, " ").slice(0, 20);
   if (!name) return false;
@@ -767,7 +786,8 @@ function login(name, team){
   state = shape(found, name);
   state.name = name;
   team = String(team || "").trim().slice(0, 30);
-  if (team && team !== state.team){ state.team = team; state.updatedAt = Date.now(); }
+  /* 이 기기에 기록이 없을 때는 시각을 올리지 않아요. 올리면 빈 기록이 서버 기록을 덮어씁니다 */
+  if (team && team !== state.team){ state.team = team; if (found) state.updatedAt = Date.now(); }
   lsSet(LS_LAST, name);
   lsSet(LS_PREFIX + key, JSON.stringify(state));
   loadPhotos();
