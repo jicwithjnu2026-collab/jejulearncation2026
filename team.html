@@ -375,6 +375,7 @@ details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
 .sh-take { display: grid; gap: var(--space-3xs); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
 .sh-take .sh-dt { font-size: var(--text-xs); font-weight: 700; }
 .pick { display: flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-field); cursor: pointer; }
+.clash { border: var(--rule-hair) solid var(--color-error); color: var(--color-error); border-radius: var(--radius-field); padding: var(--space-xs) var(--space-sm); margin-bottom: var(--space-sm); }
 .ab-pick .btn.on { background: var(--color-ink); color: var(--color-paper); }
 .ab-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .pk { display: grid; gap: 0; }
@@ -672,14 +673,27 @@ function api(action, payload, keepalive){
 function heartsOf(d){ var out = []; TEAMS.forEach(function(t, i){ var v = d.d2.teams["t" + i]; if (v && v.heart) out.push(t); }); return out; }
 
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function norm(name){ return String(name).trim().replace(/\s+/g, " ").toLowerCase(); }
+/* 이름 비교: 띄어쓰기는 무시해요 ("김 민지" = "김민지") */
+function norm(name){ return String(name).replace(/\s+/g, "").toLowerCase(); }
 function keyOf(name){
   var bytes = new TextEncoder().encode(norm(name)), h = "n";
   for (var i = 0; i < bytes.length; i++) h += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
   return h;
 }
 function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
-function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); return true; } catch(e){}
+  /* 저장 공간이 꽉 찼으면, 서버에 이미 올라간 사진 사본부터 비우고 한 번 더 저장해요 */
+  try {
+    Object.keys(localStorage).forEach(function(x){
+      var m = x.match(/^fieldnote:photo:([^:]+):(.+)$/);
+      if (m){ var o = null; try { o = JSON.parse(localStorage.getItem(x)); } catch(e2){} if (o && Number(localStorage.getItem("fieldnote:phok:" + m[1] + ":" + m[2])) === Number(o.ts)) localStorage.removeItem(x); return; }
+      var g = x.match(/^fieldnote:gphoto:(.+):([^:]+)$/);
+      if (g && g[1] !== (typeof grp !== "undefined" && grp.key)) localStorage.removeItem(x);
+    });
+    localStorage.setItem(k, v); return true;
+  } catch(e3){ return false; }
+}
 function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
 function tbBlank(){ return { name:"", erica:"", jeju:"", members:[{ name:"", school:"erica" },{ name:"", school:"erica" },{ name:"", school:"jeju" },{ name:"", school:"jeju" }], proj:{}, pers:{ m0:{}, m1:{}, m2:{}, m3:{} }, shown:false }; }
 function shapeTB(o){
@@ -727,14 +741,19 @@ function persist(){
 function pushRemote(keepalive){
   clearTimeout(pushTimer); pushTimer = null;
   if (!remote || !state) return;
+  if (freshKey && freshKey === key){ pushFailed = true; return; } /* 이름 확인이 끝난 뒤에 올려요 */
   if (pushing){ pushAgain = true; return; }
   pushing = true;
   var body = JSON.parse(JSON.stringify(state));
   api("set", { key:key, data:body, hearts:heartsOf(state) }, keepalive)
-    .then(function(){ if (!remoteOk){ remoteOk = true; toast("자동 저장됨 " + hhmm()); } })
-    .catch(function(){ remoteOk = false; toast("이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요", true); })
+    .then(function(){ pushFailed = false; if (!remoteOk){ remoteOk = true; toast("자동 저장됨 " + hhmm()); } })
+    .catch(function(){ pushFailed = true; remoteOk = false; toast("이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요", true); })
     .then(function(){ pushing = false; if (pushAgain){ pushAgain = false; pushRemote(); } });
 }
+/* 서버에 못 올린 기록은 30초마다, 다시 연결되면 바로 다시 올려요 */
+var pushFailed = false;
+setInterval(function(){ if (pushFailed && !pushing && state && !document.hidden) pushRemote(); }, 30000);
+window.addEventListener("online", function(){ if (pushFailed && state) pushRemote(); if (grp.key && Object.keys(grp.pend).length) gpush(); });
 /* 두 기록을 합쳐요: 한쪽에만 적힌 칸은 지우지 않고 살려 둡니다 */
 var MERGE_SKIP = { name:1, team:1, updatedAt:1 };
 function fillEmpty(dst, src, top){
@@ -745,11 +764,28 @@ function fillEmpty(dst, src, top){
     else if ((a === undefined || a === null || a === "" || a === 0) && b !== undefined && b !== null && b !== "" && b !== 0 && b !== false) dst[k] = b;
   });
 }
+/* 같은 이름 다른 사람 막기: 이 기기에서 처음 쓰는 이름인데, 서버에 다른 학교(또는 운영진) 팀 기록이 있으면 들어가지 않아요 */
+var freshKey = null, loginNote = "";
+function noteBox(){ return loginNote ? '<p class="clash" role="alert">' + esc(loginNote) + '</p>' : ''; }
+function schoolOf(t){ t = baseTeam(t); return ERICA_TEAMS.indexOf(t) >= 0 ? "e" : TEAMS.indexOf(t) >= 0 ? "j" : t ? "g" : ""; }
+function nameClash(a, b){ var x = schoolOf(a), y = schoolOf(b); return !!x && !!y && x !== y; }
 function pullRemote(){
   if (!remote || !state) return;
   var k = key;
   api("get", { key:k }).then(function(j){
     if (k !== key || !state) return;
+    if (freshKey === k && j.data && nameClash(j.data.team, state.team)){
+      var nm = state.name, tm = baseTeam(j.data.team);
+      clearTimeout(saveTimer); clearTimeout(pushTimer); saveTimer = pushTimer = null;
+      lsDel(LS_PREFIX + k); lsDel(LS_LAST); freshKey = null;
+      state = null; key = null; photos = {};
+      if (MODE === "team") lsDel("fieldnote:as");
+      render();
+      loginNote = "'" + nm + "' 이름으로 이미 " + tm + " 팀 기록이 있어요. 본인이 아니면 이름 뒤에 숫자나 학교를 붙여 다시 들어와 주세요. (예: " + nm + "2)";
+      toast(loginNote, true); render();
+      return;
+    }
+    freshKey = null;
     if (j.data){
       var r = shape(j.data, state.name), rp = r.photos, changed = false;
       if (r.updatedAt > state.updatedAt){
@@ -757,10 +793,10 @@ function pullRemote(){
         fillEmpty(r, state, true);
         if (JSON.stringify(r) !== before) changed = true;
         state = r;
+        /* 기기에만 있는 사진은 지우지 않고 기록에 다시 붙여요 (서버에 못 올라간 사진일 수 있어요) */
         Object.keys(photos).forEach(function(sl){
           if (state.photos[sl]) return;
-          if (photos[sl].ts > r.updatedAt){ state.photos[sl] = photos[sl].ts; changed = true; }
-          else { delete photos[sl]; lsDel(photoKey(sl)); }
+          state.photos[sl] = photos[sl].ts; changed = true;
         });
         lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); toast("이전 기록을 불러왔어요");
         if (changed) touch();
@@ -771,10 +807,9 @@ function pullRemote(){
         if (JSON.stringify(state) !== mine){ lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); touch(); }
         else if (state.updatedAt > r.updatedAt) pushRemote();
       }
-      Object.keys(photos).forEach(function(sl){ if (!((rp[sl] || 0) >= photos[sl].ts)) pushPhoto(sl); });
-      syncPhotos();
-    } else { if (state.updatedAt || hasText(state)) pushRemote(); Object.keys(photos).forEach(pushPhoto); }
-  }).catch(function(){});
+      syncPhotos(); photoSweep();
+    } else { if (state.updatedAt || hasText(state)) pushRemote(); photoSweep(); }
+  }).catch(function(){ if (freshKey === k) freshKey = null; });
 }
 function hasText(o){ return Object.keys(o || {}).some(function(k){ var v = o[k]; return v && typeof v === "object" ? hasText(v) : (typeof v === "string" && k !== "name" && k !== "team" && v.trim() !== ""); }); }
 function login(name, team){
@@ -790,6 +825,7 @@ function login(name, team){
   if (team && team !== state.team){ state.team = team; if (found) state.updatedAt = Date.now(); }
   lsSet(LS_LAST, name);
   lsSet(LS_PREFIX + key, JSON.stringify(state));
+  freshKey = found ? null : key; loginNote = "";
   loadPhotos();
   Object.keys(photos).forEach(function(sl){ if (!state.photos[sl]) state.photos[sl] = photos[sl].ts; });
   pullRemote();
@@ -825,10 +861,49 @@ function compress(file){
     img.src = u;
   });
 }
+/* 사진 올리기 대기열: 서버가 받았다고 답할 때까지 30초마다 다시 올려요. 사진은 기기에 먼저 저장돼 있어요 */
+var PHQ = "fieldnote:phq", phqBusy = false, phqWarned = false;
+function phqGet(){ try { return JSON.parse(lsGet(PHQ) || "[]") || []; } catch(e){ return []; } }
+function phqDrop(x){ lsSet(PHQ, JSON.stringify(phqGet().filter(function(y){ return !(y.k === x.k && y.s === x.s && y.t === x.t); }))); }
+function phqAdd(k, sl, ts, lsk){
+  var q = phqGet().filter(function(x){ return !(x.k === k && x.s === sl); });
+  q.push({ k:k, s:sl, t:ts, l:lsk }); lsSet(PHQ, JSON.stringify(q)); phqRun();
+}
+function phqRun(){
+  if (phqBusy || !remote) return;
+  var q = phqGet(); if (!q.length) return;
+  var x = q[0], o = null; try { o = JSON.parse(lsGet(x.l) || "null"); } catch(e){}
+  if (!o || !PHOTO_RE.test(o.url || "") || Number(o.ts) !== x.t){ phqDrop(x); setTimeout(phqRun, 0); return; }
+  phqBusy = true;
+  api("photoSet", { key:x.k, slot:x.s, ts:x.t, url:o.url }).then(function(){
+    phqDrop(x); lsSet("fieldnote:phok:" + x.k + ":" + x.s, String(x.t)); phqBusy = false;
+    if (!phqGet().length && phqWarned){ phqWarned = false; toast("사진을 모두 서버에 올렸어요"); }
+    setTimeout(phqRun, 800);
+  }).catch(function(){
+    phqBusy = false;
+    if (!phqWarned){ phqWarned = true; toast("사진을 아직 서버에 못 올렸어요. 이 기기에 남아 있고, 연결되면 알아서 다시 올려요", true); }
+  });
+}
+setInterval(function(){ if (!document.hidden) phqRun(); }, 30000);
+window.addEventListener("online", function(){ phqRun(); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) phqRun(); });
 function pushPhoto(sl){
   var p = photos[sl];
   if (!remote || !p || !key) return;
-  api("photoSet", { key:key, slot:sl, ts:p.ts, url:p.url }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 이 기기에는 남아 있어요", true); });
+  if (lsGet(photoKey(sl))) { phqAdd(key, sl, p.ts, photoKey(sl)); return; }
+  api("photoSet", { key:key, slot:sl, ts:p.ts, url:p.url }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 다시 넣어 주세요", true); });
+}
+/* 예전에 올리지 못한 채 이 기기에만 남은 사진을 찾아 대기열에 넣어요 */
+function photoSweep(){
+  if (!remote || !state || !key) return;
+  var ch = false;
+  Object.keys(photos).forEach(function(sl){
+    var p = photos[sl];
+    if (Number(lsGet("fieldnote:phok:" + key + ":" + sl)) === p.ts) return;
+    if (!state.photos[sl] || state.photos[sl] < p.ts){ state.photos[sl] = p.ts; ch = true; }
+    phqAdd(key, sl, p.ts, photoKey(sl));
+  });
+  if (ch) touch();
 }
 function syncPhotos(){
   if (!remote || !state) return;
@@ -838,7 +913,7 @@ function syncPhotos(){
     api("photoGet", { key:k, slot:sl }).then(function(d){
       if (k !== key || !PHOTO_RE.test(d.url || "")) return;
       photos[sl] = { ts:Number(d.ts) || 0, url:d.url };
-      lsSet(photoKey(sl), JSON.stringify(photos[sl]));
+      lsSet(photoKey(sl), JSON.stringify(photos[sl])); lsSet("fieldnote:phok:" + k + ":" + sl, String(photos[sl].ts));
       render();
     }).catch(function(){});
   });
@@ -922,7 +997,7 @@ function viewHome(){
   var h = head(PROGRAM, '제주 필드노트', "") + '<main class="wrap">';
   h += '<section aria-labelledby="h-me"><h2 id="h-me">내 정보</h2><div class="panel">';
   if (!state){
-    h += '<form id="login" class="stack" novalidate><div class="row2"><div class="stack"><label for="f-name">이름</label><input type="text" id="f-name" name="name" maxlength="20" autocomplete="name" value="' + esc(lsGet(LS_LAST) || "") + '"></div>' +
+    h += noteBox() + '<form id="login" class="stack" novalidate><div class="row2"><div class="stack"><label for="f-name">이름</label><input type="text" id="f-name" name="name" maxlength="20" autocomplete="name" value="' + esc(lsGet(LS_LAST) || "") + '"></div>' +
       '<div class="stack"><label for="f-team">팀</label><select id="f-team" name="team">' + teamOpts("", true) + '</select>' +
       '<div class="stack" id="f-etc-wrap" hidden><label for="f-etc">팀 이름</label><input type="text" id="f-etc" maxlength="20" autocomplete="off" aria-describedby="f-etc-h"><p class="hint" id="f-etc-h">운영진, 교직원처럼 소속을 적어 주세요.</p></div></div></div>' +
       '<div><button class="btn" type="submit">시작하기</button></div><p class="hint">전에 쓴 이름을 그대로 입력하면 그때 기록을 이어서 쓸 수 있습니다.</p></form>';
@@ -1032,7 +1107,7 @@ function viewPick(){
 function viewWho(){
   var et = JO_TEAM, jt = G("tb.jeju"), cur = state ? state.name : (lsGet(LS_LAST) || "");
   var h = head(PROGRAM, '우리 조 노트북', esc(et) + ' × ' + esc(jt)) + '<main class="wrap"><section aria-labelledby="h-who"><h2 id="h-who">나는 누구인가요</h2><div class="panel">' +
-    '<form id="whoform" class="stack" novalidate><label for="w-name">이름</label><input type="text" id="w-name" maxlength="20" autocomplete="name" value="' + esc(cur) + '">' +
+    noteBox() + '<form id="whoform" class="stack" novalidate><label for="w-name">이름</label><input type="text" id="w-name" maxlength="20" autocomplete="name" value="' + esc(cur) + '">' +
     '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ var as = lsGet("fieldnote:as"); return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + ((as ? as === t : state && state.team === baseTeam(t)) ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") +
     '<label class="pick"><input type="radio" name="w-team" value="' + TEAM_ETC + '"' + (state && isGuestTeam(state.team) ? ' checked' : '') + '> 운영진, 교직원</label></div>' +
     '<label for="w-etc">팀 이름 <span class="hint">운영진, 교직원만</span></label><input type="text" id="w-etc" maxlength="20" autocomplete="off" value="' + esc(state && isGuestTeam(state.team) ? state.team : "") + '"></fieldset>' +
@@ -1173,6 +1248,7 @@ function glink(k){
 }
 function gseed(){
   if (!grp.key || !state) return;
+  if (freshKey && freshKey === key){ setTimeout(function(){ gseed(); if (route() === "day3") safeRender(); }, 1200); return; } /* 이름 확인이 끝난 뒤에 조에 이름을 올려요 */
   var me = myPid();
   if (G("u." + me + ".nm") !== state.name) gset("u." + me + ".nm", state.name);
   if (G("u." + me + ".sc") !== (isJeju() ? "j" : "e")) gset("u." + me + ".sc", isJeju() ? "j" : "e");
@@ -1255,7 +1331,7 @@ function gPutPhoto(sl, path, file){
     gph[gk + "|" + sl] = o; lsSet(gphCacheKey(gk, sl), JSON.stringify(o));
     gset(path, o.ts);
     keepScroll();
-    if (remote) api("photoSet", { key:gk, slot:sl, ts:o.ts, url:url }).then(function(){ toast("사진 올림 " + hhmm()); }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 이 기기에는 남아 있어요", true); });
+    if (remote){ if (lsGet(gphCacheKey(gk, sl))) phqAdd(gk, sl, o.ts, gphCacheKey(gk, sl)); else api("photoSet", { key:gk, slot:sl, ts:o.ts, url:url }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 다시 넣어 주세요", true); }); }
   }).catch(function(){ toast("이 사진은 넣을 수 없어요. 다른 사진으로 해 주세요", true); });
 }
 function gDelPhoto(i){ gDropPhoto("u" + myPid() + "-" + i, "u." + myPid() + "." + i + ".ph"); }
@@ -2016,7 +2092,20 @@ document.addEventListener("change", function(e){
   var w = document.getElementById("f-etc-wrap"), on = e.target.value === TEAM_ETC;
   if (w){ w.hidden = !on; if (on) document.getElementById("f-etc").focus(); }
 });
-document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement) document.body.classList.remove("present"); });
+document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement) document.body.classList.remove("present"); fitPresent(); });
+/* 발표 모드: 글이 길어 한 화면을 넘으면 화면 전체를 조금씩 줄여 한 화면에 맞춰요 (최소 60%) */
+function fitPresent(){
+  var b = document.body;
+  b.style.zoom = "";
+  if (!b.classList.contains("present")) return;
+  requestAnimationFrame(function(){
+    var h = document.documentElement.scrollHeight, v = window.innerHeight;
+    if (h > v + 2) b.style.zoom = String(Math.max(0.6, Math.floor(v / h * 100) / 100));
+  });
+}
+window.addEventListener("resize", function(){ fitPresent(); });
+new MutationObserver(function(){ fitPresent(); }).observe(document.body, { attributes:true, attributeFilter:["class"] });
+(function(){ var ap = document.getElementById("app"); if (ap) new MutationObserver(function(){ if (document.body.classList.contains("present")) fitPresent(); }).observe(ap, { childList:true }); })();
 document.addEventListener("toggle", function(e){ var d = e.target; if (!d.classList || !d.classList.contains("team")) return; if (d.hasAttribute("data-team")) openTeams[d.getAttribute("data-team")] = d.open; if (d.open){ loadRecPhotos(d); gloadPhotos(d); } }, true);
 document.addEventListener("submit", function(e){
   if (e.target.id === "adminlogin"){
