@@ -428,7 +428,8 @@ details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
 .sh-dl.how dd { font-weight: 700; }
 .sh-dl.stack-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
 @media (max-width: 40rem) { .sh-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); } .tile { padding: var(--space-md); } }
-.sh-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.sh-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); max-width: 26rem; }
+.sh-photos.n1 { grid-template-columns: minmax(0, 1fr); max-width: 18rem; }
 .sh-photos figure { margin: 0; display: grid; gap: var(--space-3xs); min-width: 0; }
 .sh-photos img, .sh-photos .gph-wait { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-field); }
 .sh-photos figcaption { font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -436,7 +437,7 @@ details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
   .dash { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .t-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); }
   .t-wide { grid-column: span 8; order: 1; } .t-side { grid-column: span 4; order: 2; }
-  .t-hw { grid-column: span 4; order: 3; } .t-co { grid-column: span 4; order: 4; }
+  .t-hw { grid-column: span 6; order: 3; } .t-co { grid-column: span 4; order: 4; }
   .t-hw .sh-dl > div, .t-co .sh-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
 }
 
@@ -542,8 +543,8 @@ var D3_TABS = [
   { id:"res", name:"우리 조 결과", time:"09:30~10:00" },
   { id:"lec", name:"특강", time:"10:00~10:30" },
   { id:"tour", name:"라운딩 투어", time:"10:30~12:00" },
-  { id:"ws", name:"워크숍", time:"13:00~15:00" },
-  { id:"show", name:"발표 보기", time:"15:00~15:30" }
+  { id:"ws", name:"워크숍", time:"13:00~14:00" },
+  { id:"show", name:"발표 보기", time:"14:00~14:30" }
 ];
 var CLUE_MAX = 40;
 /* 3일차 특강 메모: 각자 적고 조원끼리 같이 봐요. 워크숍 2단계에서 다시 보입니다 */
@@ -576,14 +577,11 @@ var GAPS = [
   { name:"그 밖의 질문", desc:"네 가지에 꼭 맞지 않는 질문", ex:"" }
 ];
 var REGION = { e:"안산", j:"제주" };
-var SHOW_PHOTO_MAX = 2;
+var SHOW_PHOTO_MAX = 4;
 /* 라운딩 투어 미션: 각자 자기 폰으로 남기고, 조원끼리 같이 봐요. 이름과 안내 문구는 여기서 고쳐요 */
 var MISSION_MAX = 20;
 var MISSIONS = [
-  { id:"a", name:"우리 동네가 떠오른 장면", ask:"비슷해서든 달라서든, 우리 지역이 떠오른 장면을 사진으로 남겨 주세요.", line:"무엇이 떠올랐는지 한 줄" },
-  { id:"b", name:"발견한 시행착오", ask:"운영자의 이야기나 공간에 남은 흔적에서 잘 안 됐던 일이나 처음과 달라진 점을 찾아 주세요. 우리 팀이 답을 못 찾은 지점과 같은 곳에서 겪은 일이면 더 좋습니다.", line:"어떤 지점에서 무엇이 잘 안 됐고, 어떻게 넘었는지" },
-  { id:"c", name:"우리에게 필요한 방법", ask:"우리 팀이나 짝꿍 팀이 아직 답을 못 찾은 질문을 떠올려 보세요. 그 질문에 단서가 될 만한 방법이나 장치를 찾아 주세요.", line:"무엇을, 어느 팀 질문에 쓰고 싶은지" },
-  { id:"d", name:"내가 발견한 문제", ask:"평소 내가 문제를 찾던 방식으로 원도심의 문제를 하나 찾아 주세요.", line:"어떤 문제이고, 어떻게 알아챘는지" }
+  { id:"t", name:"투어 기록", ask:"", line:"본 것과 들은 것" }
 ];
 /* 성장공유회 발표 팀: 발표 순서가 확정되면 순서대로 바꿔 주세요 */
 var TEAMS = ["분노의 제주","리턴포귤","제주가카","망사리지마","비행청년","손주세요","가치귤래","혼디모영","잇:제주","최강이김즈"];
@@ -638,14 +636,22 @@ var TB_MISSING = {
 
 /* ERICA 팀: 로그인할 때 드롭다운으로 골라요 */
 var ERICA_TEAMS = ["안산핫썸머","안샷","ANTON","어텐션"];
-/* 3일차 조: 팀마다 앞줄 두 명이 A, 뒷줄 두 명이 B. ERICA 반쪽 하나와 제주대 반쪽 하나가 한 조(모두 8개 조) */
-var HALVES = ["A","B"];
-var DAY3_JEJU = []; /* 3일차에 함께하는 제주대 팀. 비어 있으면 2일차 발표 팀 전체를 보여 줍니다 */
-function unitsOf(list){ var out = []; list.forEach(function(t){ HALVES.forEach(function(x){ out.push(t + " " + x); }); }); return out; }
+/* 3일차 조: 팀마다 지금 앞줄에 앉은 두 명이 1, 뒷줄 두 명이 2 (안샷1, 안샷2). 모두 8개 조 */
+var HALVES = ["1","2"];
+var DAY3_JEJU = ["비행청년","리턴포귤","손주세요"]; /* 3일차에 함께하는 제주대 팀 */
+/* 3일차 조 편성: ERICA 자리마다 함께할 제주대 팀과 사람. 비워 두면 운영진이 관리자 화면에서 짝을 정해요 */
+var DAY3_PAIR = {
+  "안샷1":["비행청년","이치언"], "안샷2":["리턴포귤","윤조현"],
+  "ANTON1":["손주세요","김별, 양서연"], "ANTON2":["리턴포귤","강지혜"],
+  "안산핫썸머1":["비행청년","최성재"], "안산핫썸머2":["리턴포귤","고유진"],
+  "어텐션1":["비행청년","김은규"], "어텐션2":["리턴포귤","김승현"]
+};
+function hasPair(){ for (var k in DAY3_PAIR) return true; return false; }
+function unitsOf(list){ var out = []; list.forEach(function(t){ HALVES.forEach(function(x){ out.push(t + x); }); }); return out; }
 var E_UNITS = unitsOf(ERICA_TEAMS);
 function jTeams(){ return DAY3_JEJU.length ? DAY3_JEJU : TEAMS; }
-function jUnits(){ return unitsOf(jTeams()); }
-function baseTeam(u){ return String(u || "").replace(/ [AB]$/, ""); }
+function jUnits(){ return hasPair() ? jTeams() : unitsOf(jTeams()); }
+function baseTeam(u){ return String(u || "").replace(/ ?[12AB]$/, ""); }
 /* 구글 시트 저장 주소: Apps Script 웹 앱을 배포하고 받은 주소(https://script.google.com/macros/s/.../exec)를 넣어 주세요 */
 var API_URL = "https://script.google.com/macros/s/AKfycby5Ah-lamuR9SVxlaTtm5zllrc4d3tedHdLMD9qlAgDDkfiqBIe_bKOaja1Sf7v-AO5/exec";
 /* book: 학생 워크북(index.html), team: 3일차 조 노트북(team.html), all: 한 파일에서 3일차까지(제주대도 같은 주소로 로그인). 빌드할 때 바뀌어요 */
@@ -1089,19 +1095,22 @@ function viewBookDay3(){
   var d = DAYS[2], mine = ERICA_TEAMS.indexOf(state.team) >= 0;
   var h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-lg)"><section class="panel stack" aria-labelledby="h-jo"><h2 id="h-jo">우리 조 노트북</h2>';
   if (mine) h += '<p>3일차는 ERICA 두 명과 제주대 두 명이 한 조가 되어 조 노트북을 함께 씁니다. ' + esc(state.team) + ' 팀은 앞줄 두 명이 A, 뒷줄 두 명이 B입니다. 내 자리를 눌러 주세요.</p>' +
-    '<div class="ab-pick">' + HALVES.map(function(x){ var u = state.team + " " + x; return '<a class="btn" href="' + teamUrl(u) + '">' + esc(u) + '</a>'; }).join("") + '</div>';
+    '<div class="ab-pick">' + HALVES.map(function(x){ var u = state.team + x; return '<a class="btn" href="' + teamUrl(u) + '">' + esc(u) + '</a>'; }).join("") + '</div>';
   else h += '<p>3일차 조 노트북에서 함께할 조를 고를 수 있습니다.</p><div><a class="btn" href="team.html">조 노트북 열기</a></div>';
   return h + '</section><section class="d3retro">' + retroLink(3) + '</section></div>' + schedule(d) + '</div></main>';
 }
 var REPICK = ' <button type="button" class="textbtn" data-repick>다른 팀이나 자리 고르기</button>';
 /* 범용 조 노트북 입구: 팀 이름 옆 A, B를 눌러 들어와요 */
 function viewPick(){
-  var row = function(t, jeju){ return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + HALVES.map(function(x){ var u = t + " " + x;
+  var row = function(t, jeju){ return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + HALVES.map(function(x){ var u = t + x;
     return jeju ? '<button type="button" class="btn quiet" data-jpick="' + esc(u) + '">' + x + '</button>' : '<button type="button" class="btn quiet" data-jo="' + (E_UNITS.indexOf(u) + 1) + '">' + x + '</button>'; }).join("") + '</span></div>'; };
   var h = head(PROGRAM, '우리 조 노트북', "") + '<main class="wrap"><section aria-labelledby="h-pk"><h2 id="h-pk">우리 팀과 자리를 골라 주세요</h2><div class="panel stack">' +
-    '<p class="hint">팀마다 앞줄 두 명이 A, 뒷줄 두 명이 B입니다. 운영진과 교직원은 함께할 조의 팀과 자리를 눌러 주세요.</p>' +
+    '<p class="hint">ERICA는 팀 이름 옆 1(지금 앞줄), 2(지금 뒷줄)를, 제주대는 자기 이름을 눌러 주세요. 운영진과 교직원은 함께할 조를 눌러 주세요.</p>' +
     '<div class="pk"><h3 class="pk-h">ERICA</h3>' + ERICA_TEAMS.map(function(t){ return row(t, false); }).join("") + '</div>' +
-    '<div class="pk"><h3 class="pk-h jj">제주대학교</h3>' + jTeams().map(function(t){ return row(t, true); }).join("") + '</div></div></section></main>';
+    '<div class="pk"><h3 class="pk-h jj">제주대학교</h3>' + (hasPair() ? jTeams().map(function(t){
+      return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + E_UNITS.filter(function(u){ return DAY3_PAIR[u] && DAY3_PAIR[u][0] === t; }).map(function(u){
+        return '<button type="button" class="btn quiet" data-jo="' + joOf(u) + '" data-as="' + esc(t) + '">' + esc(DAY3_PAIR[u][1]) + '</button>'; }).join("") + '</span></div>'; }).join("")
+      : jTeams().map(function(t){ return row(t, true); }).join("")) + '</div></div></section></main>';
   return h;
 }
 function viewWho(){
@@ -1160,7 +1169,6 @@ function tbCharOf(tb, i){
 function tbMissing(tb){
   var miss = [];
   TB_PROJ.forEach(function(q, qi){ if (!(tb.proj[q.id + "_j"] >= 0) || !(tb.proj[q.id + "_e"] >= 0)) miss.push("프로젝트 " + (qi + 1) + "번"); });
-  TB_PERS.forEach(function(q, qi){ if ([0,1,2,3].some(function(i){ return !(tb.pers["m" + i][q.id] >= 0); })) miss.push("성격 " + (qi + 1) + "번"); });
   return miss;
 }
 function tbResult(tb){
@@ -1374,7 +1382,15 @@ function startTeam(n){
 }
 /* 서버 주소(API_URL)가 비어 있을 때는 짝이 정해졌다고 보고 바로 열어요. 서버를 연결하면 운영진이 정한 짝을 따릅니다 */
 function assumePair(){
-  if (remote || !JO || filled(G("tb.jeju"))) return;
+  if (!JO) return;
+  var pr = DAY3_PAIR[JO_TEAM];
+  if (pr){
+    if (G("tb.jeju") === pr[0] && G("tb.erica") === JO_TEAM) return;
+    var tt = Date.now();
+    [["tb.erica", JO_TEAM], ["tb.jeju", pr[0]]].forEach(function(kv){ var x = { v:kv[1], t:tt, by:"운영진" }; grp.f[kv[0]] = x; grp.pend[kv[0]] = x; });
+    gsave(); return;
+  }
+  if (remote || filled(G("tb.jeju"))) return;
   var t = Date.now();
   ["erica","jeju"].forEach(function(k, n){ var x = { v:n ? jUnits()[(JO - 1) % jUnits().length] : JO_TEAM, t:t, by:"운영진" }; grp.f["tb." + k] = x; grp.pend["tb." + k] = x; });
   gsave();
@@ -1413,11 +1429,11 @@ function entriesOf(f, p, withGone){
   for (var i = 1; i <= n; i++){
     var b = "u." + p + "." + i + ".", gone = fval(f, b + "x") === 1;
     if (gone && !withGone) continue;
-    out.push({ p:p, i:i, gone:gone, k:String(fval(f, b + "k")), tx:String(fval(f, b + "tx")), pl:String(fval(f, b + "pl")), ph:Number(fval(f, b + "ph")) || 0 });
+    out.push({ p:p, i:i, gone:gone, k:String(fval(f, b + "k")), tx:String(fval(f, b + "tx")), pl:String(fval(f, b + "pl")), inn:String(fval(f, b + "in")), ph:Number(fval(f, b + "ph")) || 0 });
   }
   return out;
 }
-function entryDone(e){ return filled(e.tx) || e.ph > 0; }
+function entryDone(e){ return filled(e.tx) || filled(e.inn) || e.ph > 0; }
 function allEntries(f){ var out = []; people(f).forEach(function(pp){ entriesOf(f, pp.id).forEach(function(e){ if (entryDone(e)){ e.name = pp.name; e.jeju = pp.jeju; out.push(e); } }); }); return out; }
 function bingo(f){
   var ps = people(f), g = ps.map(function(pp){ var es = entriesOf(f, pp.id).filter(entryDone); return MISSIONS.map(function(m){ return es.some(function(e){ return e.k === m.id; }); }); });
@@ -1451,7 +1467,7 @@ function viewTB(){
     list.forEach(function(t){ x += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
     return x + '</select></div>';
   };
-  h += '<p class="hint">시작하기 전에 팀마다 2~3분씩 프로젝트를 말로 소개해 주세요. 어느 지역에서 누구의 문제를 다뤘고, 무엇을 해 봤는지 이야기하면 됩니다.</p>';
+  h += '<p class="hint">시작하기 전에 팀마다 1분씩 프로젝트를 말로 소개해 주세요. 어느 지역에서 누구의 문제를 다뤘고, 무엇을 해 봤는지 이야기하면 됩니다.</p>';
   h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 조</h3><div class="cb">' +
     gin("tb.name", "새 팀명", "tb-name", true, 40) +
     '<p class="hint">두 팀 이름을 섞거나 제주어와 안산의 단어를 하나씩 붙여 보세요. 결과를 본 뒤에 정해도 괜찮습니다.</p>' +
@@ -1475,24 +1491,9 @@ function viewTB(){
     h += '</div></fieldset>';
   });
   h += '</div></article>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>나는 어떤 사람</h3><div class="cb"><p class="hint">문항마다 네 명이 각자 자기 이름을 눌러 주세요. 다른 선택지를 누르면 그쪽으로 옮겨집니다.</p>';
-  TB_PERS.forEach(function(q, qi){
-    var done = [0,1,2,3].filter(function(i){ return tb.pers["m" + i][q.id] >= 0; }).length;
-    h += '<fieldset class="tbq"><legend>' + (qi + 1) + '. ' + esc(q.q) + ' <span class="dn">' + done + '/4명</span></legend><div class="tbrows">';
-    q.opts.forEach(function(o, k){
-      var any = false, chips = "";
-      [0,1,2,3].forEach(function(i){
-        var on = tb.pers["m" + i][q.id] === k; if (on) any = true;
-        chips += '<button type="button" class="mk ' + (i > 1 ? "mj" : "me") + '" data-tbs="' + q.id + '|' + k + '|' + i + '" aria-pressed="' + on + '" aria-label="' + esc(tbMemberName(tb, i) + ": " + o) + '">' + esc(tbMemberName(tb, i)) + '</button>';
-      });
-      h += '<div class="tbrow col' + (any ? ' on' : '') + '"><span class="tbt">' + esc(o) + '</span><span class="tbmk">' + chips + '</span></div>';
-    });
-    h += '</div></fieldset>';
-  });
-  h += '</div></article>';
   var miss = tbMissing(tb), r = tbResult(tb);
-  h += '<div class="panel stack">' + (miss.length ? '<p class="hint">아직 남은 문항: ' + esc(miss.join(", ")) + '</p>' : '<p class="hint">모든 문항을 골랐습니다. 네 명이 함께 보면서 결과를 열어 주세요.</p>') +
-    (r && miss.length ? '<p class="hint">프로젝트 1번과 3번만으로도 결과를 볼 수 있지만, 모두 채우면 더 정확합니다.</p>' : '') +
+  h += '<div class="panel stack">' + (miss.length ? '<p class="hint">아직 남은 문항: ' + esc(miss.join(", ")) + '</p>' : '<p class="hint">모든 문항을 골랐습니다. 다 같이 보면서 결과를 열어 주세요.</p>') +
+    (r && miss.length ? '<p class="hint">1번과 3번만으로도 결과를 볼 수 있습니다.</p>' : '') +
     '<div><button type="button" class="btn" data-tbshow' + (r ? '' : ' disabled') + '>결과 보기</button></div></div>';
   return h;
 }
@@ -1516,22 +1517,20 @@ function viewRes(){
   else h += '<p class="hint">팀빌딩 탭에서 문항을 고르고 결과 보기를 누르면 여기에 결과가 나타납니다.</p><div><button type="button" class="btn quiet" data-d3tab="tb">팀빌딩 탭으로</button></div>';
   h += '</div></article>';
   h += '<article class="card"><h3 class="ch"><span class="idx">2</span>우리 방식에서 아직 못 찾은 답</h3><div class="cb">' +
-    '<p class="hint">팀마다 지역 문제를 풀어 온 방식을 돌아보고, 아직 답을 못 찾은 것을 적어 주세요. 오늘 원도심에서 단서를 찾아볼 수 있는 질문이면 좋습니다. 특강이 끝나고 투어를 나가기 전까지 다듬어도 괜찮습니다.</p>';
+    '<p class="hint">팀마다 한 줄씩만 적어 주세요. 워크숍에서 처방을 받을 질문이 됩니다.</p>';
   ["e","j"].forEach(function(sd){
-    var way = wayLine(sd), cur = String(gapIdx(sd)), gp = gapOf(sd);
+    var way = wayLine(sd);
     h += '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '"><span class="lbl">' + esc(sideName(sd)) + '</span>' +
-      '<p class="qq">' + (way ? esc(sideName(sd) + " 팀은 " + way) + ' 이 방식에서 아직 답을 못 찾은 지점은 어디일까요?' : '<span class="hint">팀빌딩 문항을 고르면 여기에 우리 팀이 문제를 찾고 푼 방식이 들어갑니다.</span>') + '</p>' +
-      '<label for="hw-' + sd + '-k">어느 지점인가요</label><select id="hw-' + sd + '-k" data-g="hw.' + sd + '.kind"><option value="">고르기</option>' +
-      GAPS.map(function(g, n){ return '<option value="' + n + '"' + (cur === String(n) ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join("") + '</select>' +
-      (gp ? '<p class="hint">' + esc(gp.desc) + (gp.ex ? '<br>예) ' + esc(gp.ex) : '') + '</p>' : '<p class="hint">팀빌딩에서 고른 지점이 미리 선택됩니다. 바꿔도 괜찮습니다.</p>') +
-      gin("hw." + sd + ".q", "아직 답을 못 찾은 것", "hw-" + sd + "-q") + '</div>';
+      (way ? '<p class="hint">' + esc(sideName(sd) + " 팀은 " + way) + '</p>' : '') +
+      gin("hw." + sd + ".q", "아직 답을 못 찾은 것 한 줄", "hw-" + sd + "-q", true, 80) + '</div>';
   });
   h += '</div></article>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>우리 두 팀의 공통점</h3><div class="cb">' +
-    '<p class="hint">지역도 문제도 다르지만 겹치는 점을 하나 찾아 주세요. 지금은 초안이어도 괜찮고, 워크숍에서 다시 다듬습니다.</p>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>우리 두 팀의 공통점 <span class="dn">선택</span></h3><div class="cb">' +
+    '<p class="hint">시간이 남으면 적어 주세요. 모자라면 투어를 마치고 점심 먹으면서 이야기해 봐도 괜찮습니다.</p>';
   if (r && r.badges.length) h += '<div class="rbadges"><span class="hint">힌트</span>' + r.badges.map(function(b){ return '<span class="badge on">' + esc(b) + '</span>'; }).join("") + '</div>';
-  h += gin("cm.point", "우리의 공통점", "cm-p") + gin("cm.want", "우리 두 팀이 오늘 함께 확인해 보고 싶은 것", "cm-w") + '</div></article>';
-  h += '<div><button type="button" class="btn" data-d3tab="lec">특강으로</button></div>';
+  h += gin("cm.point", "우리의 공통점", "cm-p") + '</div></article>';
+  h += '<div class="panel stack"><p><b>투어 나가기 전에</b></p><p class="hint">원도심 투어에서는 1, 2일차 필드노트처럼 들으면서 라운딩 투어 탭에 간단히 적어 주세요. 한 곳에서 한 줄, 사진 한 장이면 충분합니다. 조원이 남긴 기록은 워크숍에서 서로 볼 수 있습니다.</p>' +
+    '<div class="ab-pick"><button type="button" class="btn" data-d3tab="lec">특강으로</button><button type="button" class="btn quiet" data-d3tab="tour">라운딩 투어로</button></div></div>';
   return h;
 }
 
@@ -1575,7 +1574,7 @@ function qBar(){
 function entrySlot(e){ return "u" + e.p + "-" + e.i; }
 function entryRead(e, gk){
   return '<li>' + (e.ph ? '<div class="cth">' + gphImg(gk, entrySlot(e), e.ph, e.pl || "미션 사진") + '</div>' : '') +
-    '<div class="ctx"><b class="tn ' + (e.jeju ? "mj" : "me") + '">' + esc(e.name || "") + '</b>' + (filled(e.pl) ? '<span class="hint">' + esc(e.pl) + '</span>' : '') + (filled(e.tx) ? '<p>' + esc(e.tx) + '</p>' : '') + '</div></li>';
+    '<div class="ctx"><b class="tn ' + (e.jeju ? "mj" : "me") + '">' + esc(e.name || "") + '</b>' + (filled(e.pl) ? '<span class="hint">' + esc(e.pl) + '</span>' : '') + (filled(e.tx) ? '<p>' + esc(e.tx) + '</p>' : '') + (filled(e.inn) ? '<p class="hint">우리 프로젝트에 비춰 보면: ' + esc(e.inn) + '</p>' : '') + '</div></li>';
 }
 function boardHTML(f, bg){
   bg = bg || bingo(f);
@@ -1598,37 +1597,23 @@ function spotSelect(id, path, cur){
 
 /* 탭 3. 라운딩 투어: 각자 미션 4개, 조 도장판 16칸 */
 function viewTour(){
-  var me = myPid(), mine = entriesOf(grp.f, me, true), h = qBar(), n = 1;
-  if (TOUR_PLACES.length){
-    h += '<section class="card" aria-labelledby="h-places"><h3 class="ch" id="h-places"><span class="idx">' + (n++) + '</span>거점별 질문</h3><div class="cb"><ol class="places">';
-    TOUR_PLACES.forEach(function(pl){
-      h += '<li class="place"><p class="pl-h"><span class="ft">' + esc(pl.step || "") + '</span><span class="hint">' + esc(pl.place) + '</span></p>' + (pl.q ? '<p class="pl-q">' + esc(pl.q) + '</p>' : '') +
-        '<ul class="pq">' + (pl.qs || []).map(function(q){ return '<li>' + esc(q) + '</li>'; }).join("") + '</ul></li>';
-    });
-    h += '</ol></div></section>';
-  }
-  h += '<section class="card" aria-labelledby="h-mine"><h3 class="ch" id="h-mine"><span class="idx">' + (n++) + '</span>내 미션</h3><div class="cb"><p class="hint">투어를 다니며 각자 자기 폰에 남겨 주세요. 사진 한 장이나 짧은 한 줄이어도 괜찮습니다. 한 사람이 두 개 이상 남기고, 조 전체로 네 가지 미션이 한 번씩은 채워지면 좋습니다. <button type="button" class="textbtn" data-gpull>새로 불러오기</button></p>';
-  MISSIONS.forEach(function(m, k){
-    var es = mine.filter(function(e){ return e.k === m.id && !e.gone; });
-    h += '<div class="mis"><p class="mis-h"><span class="pn">' + (k + 1) + '</span><b>' + esc(m.name) + '</b>' + (es.filter(entryDone).length ? '<span class="dn">' + es.filter(entryDone).length + '개 남김</span>' : '') + '</p><p class="mis-ask">' + esc(m.ask) + '</p>';
-    if (es.length) h += '<ol class="clues-in">' + es.map(function(e){
-      var b = "u." + me + "." + e.i + ".";
-      return '<li class="clue"><div class="clue-ph"><input class="vh" type="file" accept="image/*" id="ep' + e.i + '" data-gphoto="' + e.i + '">' +
-        (e.ph ? gphImg(grp.key, entrySlot(e), e.ph, m.name + " 사진") + '<div class="clue-phact"><label class="textbtn" for="ep' + e.i + '">바꾸기</label><button type="button" class="textbtn" data-gdelphoto="' + e.i + '">사진 빼기</button></div>' : '<label class="ph-empty sm" for="ep' + e.i + '">사진</label>') + '</div>' +
-        '<div class="clue-body">' + gin(b + "tx", m.line, "e" + e.i + "tx", true, 140) +
-        '<label for="e' + e.i + 'pl">장소</label>' + spotSelect("e" + e.i + "pl", b + "pl", e.pl) +
-        '<div><button type="button" class="textbtn" data-delme="' + e.i + '">지우기</button></div></div></li>';
-    }).join("") + '</ol>';
-    if (mine.length < MISSION_MAX) h += '<div><button type="button" class="btn' + (es.length ? ' quiet' : '') + '" data-addm="' + m.id + '">' + (es.length ? '하나 더 남기기' : '남기기') + '</button></div>';
-    h += '</div>';
-  });
+  var me = myPid(), mine = entriesOf(grp.f, me, true), h = qBar(), live = mine.filter(function(e){ return !e.gone; });
+  h += '<section class="card" aria-labelledby="h-mine"><h3 class="ch" id="h-mine"><span class="idx">1</span>내 투어 기록</h3><div class="cb"><p class="hint">1, 2일차 필드노트처럼 투어를 들으며 간단히 적어 주세요. 들른 곳마다 한 줄이면 충분하고, 사진을 남기면 발표 화면에 넣을 수 있습니다. <button type="button" class="textbtn" data-gpull>새로 불러오기</button></p>';
+  if (live.length) h += '<ol class="clues-in">' + live.map(function(e){
+    var b = "u." + me + "." + e.i + ".";
+    return '<li class="clue"><div class="clue-ph"><input class="vh" type="file" accept="image/*" id="ep' + e.i + '" data-gphoto="' + e.i + '">' +
+      (e.ph ? gphImg(grp.key, entrySlot(e), e.ph, "투어 사진") + '<div class="clue-phact"><label class="textbtn" for="ep' + e.i + '">바꾸기</label><button type="button" class="textbtn" data-gdelphoto="' + e.i + '">사진 빼기</button></div>' : '<label class="ph-empty sm" for="ep' + e.i + '">사진</label>') + '</div>' +
+      '<div class="clue-body"><label for="e' + e.i + 'pl">장소</label>' + spotSelect("e" + e.i + "pl", b + "pl", e.pl) +
+      gin(b + "tx", "본 것과 들은 것", "e" + e.i + "tx", true, 140) + gin(b + "in", "우리 프로젝트에 비춰 본 것 (선택)", "e" + e.i + "in", true, 140) +
+      '<div><button type="button" class="textbtn" data-delme="' + e.i + '">지우기</button></div></div></li>';
+  }).join("") + '</ol>';
+  if (mine.length < MISSION_MAX) h += '<div><button type="button" class="btn' + (live.length ? ' quiet' : '') + '" data-addm="t">' + (live.length ? '한 곳 더 적기' : '기록 시작하기') + '</button></div>';
   var gone = mine.filter(function(e){ return e.gone; });
   if (gone.length) h += '<p class="hint">지운 기록 ' + gone.length + '개 ' + gone.map(function(e){ return '<button type="button" class="textbtn" data-restoreme="' + e.i + '">' + esc(e.tx || "기록 " + e.i) + ' 되살리기</button>'; }).join(" ") + '</p>';
   h += '</div></section>';
   var others = allEntries(grp.f).filter(function(e){ return e.p !== me; });
-  h += '<section class="card" aria-labelledby="h-others"><h3 class="ch" id="h-others"><span class="idx">' + n + '</span>조원들이 남긴 것 <span class="dn">' + others.length + '개</span></h3><div class="cb">';
-  if (!others.length) h += '<p class="hint">아직 다른 조원이 남긴 게 없어요.</p>';
-  else MISSIONS.forEach(function(m){ var es = others.filter(function(e){ return e.k === m.id; }); if (es.length) h += '<p class="ql">' + esc(m.name) + '</p><ul class="clues">' + es.map(function(e){ return entryRead(e, grp.key); }).join("") + '</ul>'; });
+  h += '<section class="card" aria-labelledby="h-others"><h3 class="ch" id="h-others"><span class="idx">2</span>조원들이 남긴 것 <span class="dn">' + others.length + '개</span></h3><div class="cb">';
+  h += others.length ? '<ul class="clues">' + others.map(function(e){ return entryRead(e, grp.key); }).join("") + '</ul>' : '<p class="hint">아직 다른 조원이 남긴 게 없어요.</p>';
   h += '</div></section><div><button type="button" class="btn quiet" data-d3tab="ws">워크숍으로</button></div>';
   return h;
 }
@@ -1653,42 +1638,33 @@ function lecFold(){
   return all.length ? '<details class="team"><summary><span class="nm">특강 메모 다시 보기</span></summary><div class="cb">' + all.join("") + '</div></details>' : '';
 }
 function viewWS(){
-  var h = "", fold = function(title, ids){ return '<details class="team"><summary><span class="nm">' + esc(title) + '</span></summary><div class="cb">' + missionList(grp.f, grp.key, ids) + '</div></details>'; };
-  var ref = function(k, v){ return filled(v) ? '<div class="qa"><span class="q">' + esc(k) + '</span><p>' + esc(v) + '</p></div>' : ''; };
-  var box = function(sd, inner){ return '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '">' + inner + '</div>'; };
+  var h = "", box = function(sd, inner){ return '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '">' + inner + '</div>'; };
   var other = function(sd){ return sd === "e" ? "j" : "e"; };
-  var short = '<p class="hint">발표 화면에는 두세 줄만 보입니다. 핵심만 짧게 적어 주세요.</p>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 동네 소개하기 <span class="dn">10분</span></h3><div class="cb">' +
-    '<p class="hint">아침에 말로 소개한 내용을 짧게 적어 두는 단계입니다. 우리 동네는 어떤 곳인지, 거기서 어떤 문제를 발견했고 무엇을 해 봤는지 적어 주세요.</p>' + myDay2() + '<div class="pair2">' +
-    ["e","j"].map(function(sd){ return box(sd, gin("ws." + sd + ".intro", sideName(sd) + "의 동네와 해 본 것", "ws-" + sd + "-in")); }).join("") + '</div></div></article>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">2</span>원도심을 두 시선으로 다시 보기 <span class="dn">20분</span></h3><div class="cb">' +
-    '<p class="hint">투어에서 네 명이 남긴 기록을 펼쳐 놓고, 한 사람씩 하나를 골라 소개해 주세요. 같은 장면을 두 팀이 어떻게 다르게 봤는지가 이 단계의 핵심입니다.</p>' +
-    fold("네 명이 남긴 미션 기록 보기", ["a","b","c","d"]) + lecFold() +
-    gin("ws.o.problem", "원도심이 안고 있는 어려움", "ws-o-p") + gin("ws.o.how", "이곳 운영자들이 풀고 있는 방식", "ws-o-h") + gin("ws.o.eye", "같은 장면을 두 팀이 다르게 본 점", "ws-o-e") + '</div></article>';
+  var proj = function(sd){ var v = G(sd === "e" ? "tb.pe" : "tb.pj"); return filled(v) ? esc(v) : '<span class="hint">팀빌딩에서 프로젝트 한 줄을 아직 안 적었어요.</span>'; };
+  var tour = allEntries(grp.f);
+  h += '<p class="hint">워크숍은 60분 안에 마칩니다. 짧게 적어도 괜찮습니다. 발표 화면에는 여기서 적은 내용이 그대로 나옵니다.</p>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 동네 소개하기 <span class="dn">5분</span></h3><div class="cb">' +
+    '<p class="hint">팀빌딩에서 적은 프로젝트 한 줄을 보며 우리 팀이 발견한 문제를 서로 짧게 설명해 주세요. 따로 적지 않아도 됩니다.</p><div class="pair2">' +
+    ["e","j"].map(function(sd){ return box(sd, '<span class="lbl">' + esc(sideName(sd)) + '</span><p class="qq">' + proj(sd) + '</p>'); }).join("") + '</div>' +
+    '<details class="team"><summary><span class="nm">조원들이 남긴 투어 기록 보기</span><span class="dn">' + tour.length + '개</span></summary><div class="cb">' + (tour.length ? '<ul class="clues">' + tour.map(function(e){ return entryRead(e, grp.key); }).join("") + '</ul>' : '<p class="hint">아직 남긴 기록이 없어요.</p>') + '</div></details>' + lecFold() + '</div></article>';
   var cols = [["o","오늘 걸은 원도심"],["e",sideName("e") + " 현장 (" + REGION.e + ")"],["j",sideName("j") + " 현장 (" + REGION.j + ")"]], rows = [["hard","어떤 어려움을 겪나"],["solve","어떻게 풀고 있나"],["with","누구와 함께하나"]];
-  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>세 현장 나란히 놓기 <span class="dn">15분</span></h3><div class="cb">' +
-    '<p class="hint">오늘 함께 걸은 원도심과 두 팀의 프로젝트 현장을 나란히 놓고 칸을 채워 주세요. 짧게 적어도 괜찮습니다.</p>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">2</span>세 현장 나란히 놓기 <span class="dn">20분</span></h3><div class="cb">' +
+    '<p class="hint">오늘 걸은 원도심과 두 팀의 프로젝트 현장을 나란히 놓고 칸을 채워 주세요. 투어 기록과 특강 메모를 펼쳐 놓고 이야기하면 빨라요.</p>';
   rows.forEach(function(rw){
     h += '<fieldset class="cmp"><legend>' + esc(rw[1]) + '</legend><div class="trio">' + cols.map(function(cl){ return '<div class="stack">' + gin("ws.t." + rw[0] + "." + cl[0], cl[1], "wt-" + rw[0] + "-" + cl[0], true, 60) + '</div>'; }).join("") + '</div></fieldset>';
   });
-  h += ref("팀빌딩 때 적은 공통점", G("cm.point")) + gin("ws.one", "세 현장을 보며 발견한 공통점이나 차이 한 문장", "ws-one", true, 140) +
-    '<p class="hint">같은 점이 없어도 괜찮습니다. 겉은 같은데 원인이 다르거나, 문제는 다른데 푸는 방법이 비슷한 것도 좋은 발견입니다.</p></div></article>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">4</span>서로의 지역에 처방하기 <span class="dn">45분</span></h3><div class="cb">' +
-    '<p class="hint">상대 팀에 정답을 내려 주는 시간이 아닙니다. 함께 보고 들은 것을 바탕으로, 상대 팀이 아직 생각해 보지 못한 가능성을 제안해 주세요.</p>' +
-    '<p class="hint">진행 순서: 서로의 못 찾은 답에 질문하기 10분, ' + esc(sideName("j")) + ' 팀이 ' + REGION.e + '에 처방 15분, ' + esc(sideName("e")) + ' 팀이 ' + REGION.j + '에 처방 15분, 네 명이 함께 점검 5분.</p>' +
-    fold("시행착오와 우리에게 필요한 방법 다시 보기", ["b","c"]) + '<div class="pair2">' +
+  h += gin("ws.one", "세 현장을 보며 발견한 공통점이나 차이 한 문장", "ws-one", true, 140) +
+    '<p class="hint">겉은 같은데 원인이 다르거나, 문제는 다른데 푸는 방법이 비슷한 것도 좋은 발견입니다.</p></div></article>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>서로의 지역에 처방하기 <span class="dn">20분</span></h3><div class="cb">' +
+    '<p class="hint">팀빌딩에서 적은 한 줄을 놓고, 특강이나 원도심 투어에서 이어 볼 만한 것이 있는지 같이 찾아 주세요. 그걸 바탕으로 상대 팀이 처방을 줍니다. 팀마다 10분씩입니다.</p><div class="pair2">' +
     ["e","j"].map(function(sd){
-      var b = "ws." + sd + ".", gp = gapOf(sd), pr = G(sd === "e" ? "tb.pe" : "tb.pj");
-      return box(sd, '<span class="lbl">' + esc(REGION[sd]) + ' 현장에 주는 처방</span>' + (filled(pr) ? '<p class="hint">' + esc(sideName(sd)) + ' 프로젝트: ' + esc(pr) + '</p>' : '') +
-        '<p class="qq">' + (filled(G("hw." + sd + ".q")) ? esc(G("hw." + sd + ".q")) : '<span class="hint">' + esc(sideName(sd) + josaGa(sideName(sd))) + ' 못 찾은 답이 아직 비어 있습니다. 결과 탭에서 적어 주세요.</span>') + '</p>' + (gp ? '<p class="hint">' + esc(gp.name) + '</p>' : '') +
-        gin(b + "clue", "오늘 본 장면이나 운영자 이야기 중 빌려올 것", "ws-" + sd + "-c", true, 100) +
-        gin(b + "rx", sideName(other(sd)) + " 팀이 주는 처방", "ws-" + sd + "-rx", false, 140) +
-        gin(b + "need", REGION[sd] + "에서 되려면 필요한 것", "ws-" + sd + "-n", false, 120) + gin(b + "take", sideName(sd) + " 팀이 돌아가서 가장 먼저 해 볼 일", "ws-" + sd + "-t", true, 80));
-    }).join("") + '</div>' + short + '</div></article>';
-  h += '<article class="card"><h3 class="ch"><span class="idx">5</span>두 지역을 잇는 다음 한 걸음 <span class="dn">15분</span></h3><div class="cb">' +
-    '<p class="hint">부담 없이 그려 보는 단계입니다. 오늘 만난 두 지역이 앞으로 어떻게 이어질 수 있을지 적어 주세요.</p>' +
-    gin("ws.c.together", "두 지역이 같이 해 보면 좋을 것", "wc-t", false, 140) + gin("ws.c.see", "다음에 만나면 서로의 동네에서 같이 보고 싶은 것", "wc-s", false, 120) + short + '</div></article>';
-  h += '<p class="hint">남은 10분에는 발표 보기 탭에서 사진을 고르고, 화면에 빠진 칸이 없는지 함께 확인해 주세요.</p><div><button type="button" class="btn" data-d3tab="show">발표 보기</button></div>';
+      var b = "ws." + sd + ".", q = G("hw." + sd + ".q");
+      return box(sd, '<span class="lbl">' + esc(REGION[sd]) + ' 현장에 주는 처방</span><p class="hint">' + esc(sideName(sd)) + ' 프로젝트: ' + proj(sd) + '</p>' +
+        (filled(q) ? '<p class="qq">' + esc(q) + '</p>' : '') +
+        gin(b + "clue", "특강이나 투어에서 이어 볼 만한 것", "ws-" + sd + "-c", true, 100) +
+        gin(b + "rx", sideName(other(sd)) + " 팀이 주는 처방", "ws-" + sd + "-rx", false, 140));
+    }).join("") + '</div></div></article>';
+  h += '<div class="panel stack"><p><b>처방까지 마친 조는</b></p><p class="hint">두 지역이 앞으로 어떻게 이어질 수 있을지 자유롭게 이야기해 주세요. 따로 적지 않아도 됩니다. 발표 보기 탭에서 사진을 고르고 빠진 칸이 없는지도 함께 확인해 주세요.</p><div><button type="button" class="btn" data-d3tab="show">발표 보기</button></div></div>';
   return h;
 }
 function showPhotos(get){
@@ -1705,12 +1681,12 @@ function viewShow(get, gk, f){
   /* 조 소개: 이름과 멤버, 결과와 이유, 공통점 */
   h += '<section class="tile t-head"><div class="sh-id"><p class="sh-pair"><span class="mk me on sm">' + esc(tb.erica || "ERICA") + '</span><span class="mk mj on sm">' + esc(tb.jeju || "제주대") + '</span></p>' +
     '<h3 class="sh-name">' + esc(tb.name || "우리 조") + '</h3>' +
-    '<ul class="sh-mem">' + [0,1,2,3].map(function(i){
+    '<ul class="sh-mem">' + [0,1,2,3].filter(function(i){ return filled(get("tb.m" + i)); }).map(function(i){
       var c = r ? r.members.filter(function(m){ return m.name === tbMemberName(tb, i); })[0] : null;
       return '<li><b class="tn ' + (i > 1 ? "mj" : "me") + '">' + esc(tbMemberName(tb, i)) + '</b>' + (c ? ' ' + esc(c.ch.name) : '') + '</li>';
     }).join("") + '</ul></div>' +
     '<div class="sh-blk"><p class="sh-k">우리 조 결과</p>' + (r ? '<p class="sh-type">' + esc(r.type.name) + '</p><p class="sh-p">' + esc(r.type.line.split(". ")[0].replace(/\.?$/, ".")) + '</p>' : none("결과를 아직 열지 않았어요")) + '</div>' +
-    '<div class="sh-blk"><p class="sh-k">팀빌딩 때 찾은 공통점</p><p class="sh-p">' + (filled(get("cm.point")) ? esc(get("cm.point")) : none("빈칸")) + '</p></div></section>';
+    (filled(get("cm.point")) ? '<div class="sh-blk"><p class="sh-k">우리 두 팀의 공통점</p><p class="sh-p">' + esc(get("cm.point")) + '</p></div>' : '') + '</section>';
   var tm = function(sd){ return '<b class="tn ' + (sd === "j" ? "mj" : "me") + '">' + esc(sideName(sd, get)) + '</b>'; };
   var row = function(k, v){ return filled(v) ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
   var cols = [["o","원도심"],["e",sideName("e", get) + " 현장"],["j",sideName("j", get) + " 현장"]], rows = [["hard","어떤 어려움"],["solve","푸는 방식"],["with","함께하는 사람"]];
@@ -1724,19 +1700,14 @@ function viewShow(get, gk, f){
   ["e","j"].forEach(function(sd){
     var b = "ws." + sd + ".", gp = gapOf(sd, get), ot = sd === "e" ? "j" : "e";
     h += '<section class="tile t-hw"><h4 class="tl">' + tm(ot) + josaGa(sideName(ot, get)) + ' ' + esc(REGION[sd]) + '에 준 처방</h4>' +
-      (filled(get("hw." + sd + ".q")) ? '<p class="sh-p"><span class="sh-dt">' + esc(gp ? gp.name : "못 찾은 답") + '</span> ' + esc(get("hw." + sd + ".q")) + '</p>' : '') +
-      '<p class="sh-q">' + (filled(get(b + "rx")) ? esc(get(b + "rx")) : none("처방을 아직 안 적었어요")) + '</p><dl class="sh-dl">' +
-      row("빌려온 것", get(b + "clue")) + row("되려면 필요한 것", get(b + "need")) + '</dl>' +
-      '<p class="sh-take"><span class="sh-dt">' + tm(sd) + ' 팀이 돌아가서 해 볼 일</span>' + (filled(get(b + "take")) ? '<span class="mark">' + esc(get(b + "take")) + '</span>' : none("아직 안 적었어요")) + '</p></section>';
+      (filled(get("hw." + sd + ".q")) ? '<p class="sh-p"><span class="sh-dt">못 찾은 답</span> ' + esc(get("hw." + sd + ".q")) + '</p>' : '') +
+      '<p class="sh-q">' + (filled(get(b + "rx")) ? '<span class="mark">' + esc(get(b + "rx")) + '</span>' : none("처방을 아직 안 적었어요")) + '</p><dl class="sh-dl">' +
+      row("특강과 투어에서 이어 본 것", get(b + "clue")) + '</dl></section>';
   });
-  /* 다음 한 걸음 */
-  h += '<section class="tile t-co"><h4 class="tl">두 지역을 잇는 다음 한 걸음</h4>' +
-    '<p class="sh-q">' + (filled(get("ws.c.together")) ? esc(get("ws.c.together")) : none("아직 안 적었어요")) + '</p>' +
-    '<dl class="sh-dl">' + row("다음에 같이 보고 싶은 것", get("ws.c.see")) + '</dl></section>';
   /* 사진: 작게 */
-  h += '<section class="tile t-side"><h4 class="tl">사진</h4>' + (np ? '<div class="sh-photos">' +
+  h += '<section class="tile t-side"><h4 class="tl">사진</h4>' + (np ? '<div class="sh-photos n' + Math.min(np, 4) + '">' +
       own.map(function(o){ return '<figure>' + gphImg(gk, "sh" + o.n, o.ts, o.cap || "발표 사진") + '<figcaption>' + esc(o.cap || "") + '</figcaption></figure>'; }).join("") +
-      pics.map(function(e){ return '<figure>' + gphImg(gk, entrySlot(e), e.ph, e.pl || "미션 사진") + '<figcaption>' + esc(e.pl || e.name) + '</figcaption></figure>'; }).join("") + '</div>' : '<p>' + none("발표에 넣을 사진을 아직 고르지 않았어요") + '</p>') + '</section>';
+      pics.map(function(e){ return '<figure>' + gphImg(gk, entrySlot(e), e.ph, e.pl || "미션 사진") + '<figcaption>' + esc(e.pl || e.name) + '</figcaption></figure>'; }).join("") + '</div>' : '<p>' + none("투어 사진을 고르면 여기에 나옵니다") + '</p>') + '</section>';
   return h + '</article>';
 }
 var shOpen = null;
@@ -1746,18 +1717,18 @@ function viewShowPhotos(){
   own.forEach(function(o){ used[o.n] = o; });
   var free = 0; for (var n = 1; n <= SHOW_PHOTO_MAX; n++) if (!used[n]){ free = n; break; }
   var h = '<details class="team sh-up"' + ((shOpen === null ? !total : shOpen) ? ' open' : '') + '><summary><span class="nm">발표에 넣을 사진</span><span class="dn">' + total + ' / ' + SHOW_PHOTO_MAX + '</span></summary><div class="cb">' +
-    '<p class="hint">대시보드에는 여기서 고른 사진만 나옵니다. 조 사진이나 워크숍 판 사진을 올리거나, 투어 때 남긴 사진 중에서 골라 주세요. 모두 ' + SHOW_PHOTO_MAX + '장까지 넣을 수 있습니다.</p><ul class="up-grid">';
+    '<p class="hint">조원들이 투어 때 남긴 사진 중에서 ' + SHOW_PHOTO_MAX + '장까지 고를 수 있습니다. 대시보드에는 작게 나옵니다.</p><ul class="up-grid">';
   own.forEach(function(o){
     h += '<li><input class="vh" type="file" accept="image/*" id="shp' + o.n + '" data-shphoto="' + o.n + '">' + gphImg(grp.key, "sh" + o.n, o.ts, o.cap || "발표 사진") +
       '<div class="clue-phact"><label class="textbtn" for="shp' + o.n + '">바꾸기</label><button type="button" class="textbtn" data-shdel="' + o.n + '">빼기</button></div>' + gin("sh." + o.n + ".cap", "사진 설명 (선택)", "shc" + o.n, true, 40) + '</li>';
   });
-  if (!full && free) h += '<li><input class="vh" type="file" accept="image/*" id="shp' + free + '" data-shphoto="' + free + '"><label class="ph-empty sm" for="shp' + free + '">사진 올리기</label></li>';
   h += '</ul>';
   var mp = allEntries(grp.f).filter(function(e){ return e.ph; });
+  if (!mp.length) h += '<p class="hint">아직 투어 사진이 없어요. 라운딩 투어 탭에서 사진을 남기면 여기서 고를 수 있습니다.</p>';
   if (mp.length){
     h += '<span class="lbl">투어 사진에서 고르기</span><ul class="up-grid pick">' + mp.map(function(e){
       var m = MISSIONS.filter(function(x){ return x.id === e.k; })[0], on = Number(G("sp." + e.p + "." + e.i)) === 1;
-      return '<li>' + gphImg(grp.key, entrySlot(e), e.ph, e.pl || "미션 사진") + '<p class="hint">' + esc(e.name + (filled(e.pl) ? ", " + e.pl : "") + (m ? " · " + m.name : "")) + '</p>' +
+      return '<li>' + gphImg(grp.key, entrySlot(e), e.ph, e.pl || "미션 사진") + '<p class="hint">' + esc(e.name + (filled(e.pl) ? ", " + e.pl : "")) + '</p>' +
         '<button type="button" class="chip" data-shpick="' + e.p + '.' + e.i + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + (on ? '넣음' : '발표에 넣기') + '</button></li>';
     }).join("") + '</ul>';
   }
@@ -1863,10 +1834,11 @@ function viewAdmin(){
   /* 3일차 짝 */
   var gmap = {}; (admin.groups || []).forEach(function(g){ gmap[g.key] = g; });
   var base = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
-  h += '<section aria-labelledby="h-pair"><h2 id="h-pair">3일차 짝 정하기</h2><div class="panel">';
+  h += '<section aria-labelledby="h-pair"><h2 id="h-pair">3일차 조 편성</h2><div class="panel">' + (hasPair() ? '<p class="hint">조 편성은 파일에 정해 두었습니다. 학생이 조 노트북을 열면 자동으로 이 짝이 들어갑니다.</p>' : '');
   if (MODE !== "all") h += '<p>모두가 쓰는 조 노트북 주소 <code>' + esc(base + "team.html") + '</code> <button type="button" class="textbtn" data-copy="' + esc(base + "team.html") + '">주소 복사</button></p>';
   E_UNITS.forEach(function(et, i){
     var cur = (gmap[gOf(et)] || {}).jeju || "", url = base + "team.html?jo=" + (i + 1);
+    if (DAY3_PAIR[et]){ h += '<div class="pair-row"><b>' + esc(et) + '</b><span>' + esc(DAY3_PAIR[et][0] + " " + DAY3_PAIR[et][1]) + '</span>' + (MODE === "all" ? '' : '<span><code>' + esc(url) + '</code> <button type="button" class="textbtn" data-copy="' + esc(url) + '">주소 복사</button></span>') + '</div>'; return; }
     h += '<div class="pair-row"><b>' + esc(et) + '</b><select data-pair="' + i + '" aria-label="' + esc(et) + ' 짝 제주대 자리"><option value="">아직 안 정함</option>' + jUnits().map(function(t){ return '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>' +
       (MODE === "all" ? '' : '<span><code>' + esc(url) + '</code> <button type="button" class="textbtn" data-copy="' + esc(url) + '">주소 복사</button></span>') + '</div>';
   });
@@ -2078,7 +2050,7 @@ document.addEventListener("change", function(e){
 });
 document.addEventListener("click", function(e){
   var jb = e.target.closest && e.target.closest("[data-jo]");
-  if (jb && MODE === "team"){ lsDel("fieldnote:as"); startTeam(Number(jb.getAttribute("data-jo"))); return; }
+  if (jb && MODE === "team"){ if (jb.getAttribute("data-as")) lsSet("fieldnote:as", jb.getAttribute("data-as")); else lsDel("fieldnote:as"); startTeam(Number(jb.getAttribute("data-jo"))); return; }
   var jp = e.target.closest && e.target.closest("[data-jpick]");
   if (jp && MODE === "team"){ pickJeju(jp.getAttribute("data-jpick")); return; }
   if (e.target.closest && e.target.closest("[data-repick]")){ lsDel("fieldnote:as"); startTeam(0); return; }
