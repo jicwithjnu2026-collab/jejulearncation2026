@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3일차 조 노트북 전체 보기</title>
+<meta name="description" content="제주대학교와 한양대학교 ERICA 성과 교류 런케이션 2박 3일 동안 쓰는 개인 필드노트입니다.">
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: brand (AIC poster tone: sky paper, one yellow) · redesign: full · scope: app
+ * paper: oklch(98.6% 0.006 210) · accent: oklch(91% 0.16 100) · display: Pretendard · body: Pretendard (owner asked for a different Korean face)
+ * nav: top bar, day links underlined · signature: the highlighter, used only on each screen's title and the answers that matter (result type, team name, the shared problem)
+ * states: empty, saving, saved, offline, photo loading, photo error, group not linked · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, sections are ruled notebook blocks rather than boxed cards; the board on the 발표 tab is the one composed object */
+/* Hallmark · dropped #gp (per-place photo inputs) · the tour moved to quick clue capture at the owner's request */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1120px; --gutter: 40px; --gap-columns: 32px;
+  --z-sticky-nav: 300;
+  --color-paper: oklch(98.6% 0.006 210);
+  --color-paper-2: oklch(97.6% 0.05 100);
+  --color-paper-3: oklch(96% 0.022 215);
+  --color-ink: oklch(22% 0.006 250);
+  --color-ink-2: oklch(34% 0.01 250);
+  --color-muted: oklch(47% 0.012 250);
+  --color-rule: oklch(86% 0.012 230);
+  --color-rule-strong: oklch(22% 0.006 250);
+  --color-accent: oklch(91% 0.16 100);
+  --color-accent-ink: oklch(22% 0.006 250);
+  --color-accent-hover: oklch(87% 0.17 98);
+  --color-grass: oklch(85% 0.09 130);
+  --color-focus: oklch(47% 0.15 240);
+  --color-error: oklch(52% 0.19 27);
+  --color-on-ink: oklch(98.6% 0.006 210);
+  --color-on-strong: oklch(99% 0.008 250);
+  --color-heart: oklch(60% 0.2 18);
+  --color-heart-dark: oklch(72% 0.17 18);
+  --c-jeju: oklch(84% 0.11 62); --c-jeju-line: oklch(68% 0.14 55); --c-jeju-ink: oklch(40% 0.1 50); --c-jeju-paper: oklch(97% 0.03 70);
+  --c-erica: oklch(55% 0.14 250); --c-erica-ink: oklch(45% 0.14 250); --c-erica-paper: oklch(96.5% 0.022 245);
+  --color-matte: #fbfdfd;
+  --font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 12px; --radius-field: 8px; --radius-pill: 999px; --rule-hair: 1px;
+  --tracking-display: -0.02em;
+  --control-h: 40px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-ink); min-height: 100vh; display: flex; flex-direction: column; }
+::selection { background: color-mix(in oklab, var(--color-accent) 60%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 700; font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.2; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: var(--text-display); max-width: 24ch; }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-title); line-height: 1.35; }
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, textarea, select { font: inherit; color: inherit; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+.wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 상단 바 */
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-3); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar .wrap { display: flex; align-items: center; gap: var(--space-md); min-height: 60px; flex-wrap: wrap; padding-block: var(--space-xs); }
+.mark-link { font-weight: 700; font-size: var(--text-md); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.mark-link:hover { text-decoration: underline; }
+.daynav { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; }
+.daynav a { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-sm); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; color: var(--color-ink-2); box-shadow: inset 0 -3px 0 transparent; transition: box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.daynav a:hover { color: var(--color-ink); box-shadow: inset 0 -3px 0 var(--color-rule); }
+.daynav a:active { color: var(--color-muted); }
+.daynav a[aria-current="page"] { color: var(--color-ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--color-ink); }
+.status { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); min-height: 1lh; }
+.status.err { color: var(--color-error); }
+
+/* 머리 */
+.head { padding-block: var(--space-xl) var(--space-lg); display: grid; gap: var(--space-xs); }
+.head .over { font-size: var(--text-sm); color: var(--color-muted); }
+.mark { background: linear-gradient(transparent 56%, var(--color-accent) 56%, var(--color-accent) 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.head .theme-line { font-size: var(--text-md); color: var(--color-ink-2); }
+
+main.wrap { flex: 1; padding-bottom: var(--space-2xl); display: grid; gap: var(--space-xl); align-content: start; }
+section { display: grid; gap: var(--space-md); min-width: 0; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.count { font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.hint { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* 표면 */
+.panel { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); display: grid; gap: var(--space-sm); }
+.panel.sky { background: var(--color-paper-3); }
+.card { border-top: 2px solid var(--color-ink); display: grid; align-content: start; }
+.card > .ch { padding: var(--space-sm) 0 var(--space-xs); display: flex; align-items: baseline; gap: var(--space-sm); font-size: var(--text-lg); font-weight: 700; }
+.card > .cb { padding: 0 0 var(--space-lg); display: grid; gap: var(--space-xs); }
+.idx { display: inline-block; min-width: 1.2em; color: var(--color-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stack { display: grid; gap: var(--space-sm); }
+.grid3 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+
+/* 입력 */
+label, .lbl { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink); }
+.cb label, .cb .stack > .lbl { margin-top: var(--space-2xs); }
+select { width: 100%; height: var(--control-h); border: var(--rule-hair) solid var(--color-rule-strong); border-radius: var(--radius-field); padding: 0 var(--space-sm); font-size: var(--text-md); background: var(--color-paper); cursor: pointer; }
+select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+input[type=text], input[type=password], textarea { width: 100%; border: var(--rule-hair) solid var(--color-rule-strong); border-radius: var(--radius-field); padding: var(--space-xs) var(--space-sm); font-size: var(--text-md); background: var(--color-paper); transition: background-color var(--dur-micro) var(--ease-out); }
+input[type=text], input[type=password] { height: var(--control-h); }
+textarea { min-height: 88px; resize: vertical; line-height: 1.55; }
+textarea.hl { background: var(--color-paper-2); }
+input[type=text]:hover, textarea:hover { background: color-mix(in oklab, var(--color-paper-3) 60%, var(--color-paper)); }
+input[type=text]:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -1px; }
+input:disabled, textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-md); font-weight: 700; cursor: pointer; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.quiet { background: transparent; font-weight: 500; }
+.btn.quiet:hover { background: color-mix(in oklab, var(--color-ink) 8%, transparent); }
+.btn.quiet:active { background: color-mix(in oklab, var(--color-ink) 14%, transparent); }
+.textbtn { border: 0; background: none; padding: 0 var(--space-2xs); min-height: 44px; font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.textbtn:hover { color: var(--color-ink); }
+.textbtn:active { color: var(--color-muted); }
+.chip { min-height: var(--control-h); padding: var(--space-2xs) var(--space-md); border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-card); background: var(--color-paper); font-size: var(--text-sm); font-weight: 700; cursor: pointer; line-height: 1.3; transition: background-color var(--dur-micro) var(--ease-out); }
+.chip:hover { background: var(--color-paper-3); }
+.chip:active { background: var(--color-paper-2); }
+.chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-on-ink); }
+.lens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+
+/* 내 정보 */
+.who { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.who .name { font-size: var(--text-lg); font-weight: 700; }
+
+/* 경로 레일: 이 노트의 시그니처 */
+.days { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.day { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-md) 0 var(--space-lg); border-top: 2px solid var(--color-ink); }
+.day .when { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.day .when b { color: var(--color-ink); font-size: var(--text-md); }
+.rail { display: grid; gap: 0; }
+.rail li { position: relative; padding: 0 0 var(--space-xs) var(--space-lg); font-size: var(--text-sm); line-height: 1.45; }
+.rail li::before { content: ""; position: absolute; left: 4px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--color-ink); background: var(--color-paper); }
+.rail li::after { content: ""; position: absolute; left: 8px; top: calc(0.45em + 11px); bottom: -0.1em; width: 1px; background: var(--color-ink); }
+.rail li:first-child::before, .rail li:last-child::before { background: var(--color-accent); }
+.rail li:last-child { padding-bottom: 0; }
+.rail li:last-child::after { display: none; }
+.day .act { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); margin-top: auto; }
+
+/* 회고 목록 */
+.retro-list { display: grid; border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.retro-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-md); min-height: 56px; padding: var(--space-xs) var(--space-2xs); border-bottom: var(--rule-hair) solid var(--color-rule); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.retro-list a:hover { background: var(--color-paper-3); }
+.retro-list a:active { background: var(--color-paper-2); }
+.retro-list .t { font-weight: 700; }
+.retro-list .d { font-size: var(--text-sm); color: var(--color-muted); }
+.prog { font-size: var(--text-sm); color: var(--color-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prog.on { font-weight: 700; color: var(--color-ink); }
+
+/* 일정 */
+details.sched { border-top: var(--rule-hair) solid var(--color-rule-strong); }
+details.sched > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; cursor: pointer; font-weight: 700; }
+details.sched > summary::-webkit-details-marker { display: none; }
+details.sched > summary::after { content: "열기"; font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+details.sched[open] > summary::after { content: "접기"; }
+.tt { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.tt th, .tt td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-xs) var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tt th { width: 96px; font-weight: 500; color: var(--color-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tt td b { display: block; font-weight: 700; }
+.tt td span { color: var(--color-ink-2); }
+
+/* 발표 팀 */
+.teams { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); align-items: start; }
+details.team { border: var(--rule-hair) solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; }
+details.team > summary { list-style: none; display: flex; align-items: center; gap: var(--space-sm); min-height: 52px; padding: 0 var(--space-md); cursor: pointer; font-weight: 700; transition: background-color var(--dur-micro) var(--ease-out); }
+details.team > summary:hover { background: var(--color-paper-3); }
+details.team > summary::-webkit-details-marker { display: none; }
+details.team[open] > summary { background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); }
+details.team > summary .nm { flex: 1; min-width: 0; }
+details.team > .cb { padding: var(--space-md); display: grid; gap: var(--space-xs); }
+.badge { flex: none; font-size: var(--text-xs); font-weight: 700; padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-field); border: var(--rule-hair) solid currentColor; }
+.badge.on { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+
+/* 3일차 탭 */
+.part { grid-column: 1 / -1; margin: var(--space-md) 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.part:first-child { margin-top: 0; }
+.lec-p { display: grid; gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.lec-p:first-child { border-top: 0; padding-top: 0; }
+.tabs { overflow-x: auto; scrollbar-width: none; display: flex; gap: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-strong); }
+.tab { flex: none; white-space: nowrap; min-height: 44px; border: 0; background: transparent; font-size: var(--text-md); font-weight: 500; color: var(--color-ink-2); cursor: pointer; padding: 0; box-shadow: inset 0 -3px 0 transparent; transition: box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.tab:hover { color: var(--color-ink); box-shadow: inset 0 -3px 0 var(--color-rule); }
+.tab:active { color: var(--color-muted); }
+.tab[aria-selected="true"] { color: var(--color-ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--color-ink); }
+.tabhead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); }
+.mat { border: 1px solid var(--color-rule); border-radius: var(--radius-field); background: var(--color-paper-2); padding: var(--space-xs) var(--space-sm); display: grid; gap: var(--space-3xs); }
+.mat .tag { font-size: var(--text-xs); color: var(--color-muted); font-weight: 700; }
+.mat p { font-size: var(--text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.soon { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-lg); font-weight: 700; }
+
+/* 사진 */
+.ph-empty { min-height: 104px; border: var(--rule-hair) dashed var(--color-ink); border-radius: var(--radius-field); background: var(--color-paper-3); display: flex; align-items: center; justify-content: center; gap: var(--space-xs); font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.ph-empty:hover { background: color-mix(in oklab, var(--color-paper-3) 70%, var(--color-ink) 6%); }
+.ph-empty:active { background: var(--color-paper-2); }
+.vh:focus-visible + .ph-empty, .vh:focus-visible + .ph .ph-btn { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.ph { display: grid; gap: var(--space-xs); }
+.ph img { width: 100%; max-height: 340px; object-fit: cover; border-radius: var(--radius-field); background: var(--color-paper-3); }
+.ph-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+
+/* 하트 */
+.heart { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: calc(var(--space-xs) * -1); border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.heart svg path { fill: transparent; transition: fill var(--dur-micro) var(--ease-out); }
+.heart:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+.heart:active { transform: scale(0.92); }
+.heart[aria-pressed="true"] { color: var(--color-heart); }
+.heart[aria-pressed="true"] svg path { fill: currentColor; }
+
+/* 기록 읽기 */
+.rec h3 { font-size: var(--text-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule-strong); }
+.rec h3:first-child { border-top: 0; padding-top: 0; }
+.rec h4 { font-size: var(--text-sm); font-weight: 700; margin-top: var(--space-xs); }
+.rec h5 { font-size: var(--text-sm); margin: var(--space-2xs) 0 0; color: var(--color-ink-2); }
+.qa { display: grid; gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); border-radius: var(--radius-field); }
+.qa .q { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); }
+.qa p { font-size: var(--text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+.rph { min-height: 56px; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); color: var(--color-muted); background: var(--color-paper-3); border-radius: var(--radius-field); }
+.rph.on { background: none; }
+.rph img { width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius-field); }
+.when-s { flex: none; font-size: var(--text-xs); color: inherit; opacity: 0.75; font-variant-numeric: tabular-nums; }
+
+/* 관리자 */
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.teams.one { grid-template-columns: minmax(0, 1fr) !important; }
+.tscroll { overflow-x: auto; border: var(--rule-hair) solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper); }
+table.mx { border-collapse: collapse; font-size: var(--text-sm); min-width: 100%; }
+table.mx th, table.mx td { padding: var(--space-xs) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.mx thead th { background: var(--color-paper-3); font-weight: 700; }
+table.mx th[scope=row] { text-align: left; font-weight: 700; position: sticky; left: 0; background: var(--color-paper); }
+table.mx td.mutual { background: var(--color-paper-2); }
+table.mx .z { color: var(--color-rule); }
+.mm { display: block; font-size: var(--text-xs); font-weight: 700; }
+.who-list { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); }
+
+/* 궁합 테스트 */
+/* 제주대는 연한 주황, 에리카는 파랑 */
+fieldset.tbq { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-xs); min-width: 0; }
+fieldset.tbq + fieldset.tbq { margin-top: var(--space-md); }
+fieldset.tbq legend { font-weight: 700; padding: 0; margin-bottom: var(--space-xs); display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; }
+.same { font-size: var(--text-xs); font-weight: 700; padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-field); background: var(--color-accent); }
+.dn { font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+.tbrows { display: grid; gap: var(--space-2xs); }
+.tbrow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-field); background: var(--color-paper); transition: background-color var(--dur-micro) var(--ease-out); }
+.tbrow.on { background: var(--color-paper-2); border-color: var(--color-rule-strong); }
+.tbrow.col { flex-direction: column; align-items: stretch; }
+.tbt { font-size: var(--text-sm); line-height: 1.4; min-width: 0; }
+.tbmk { display: flex; flex-wrap: wrap; gap: var(--space-2xs); flex: none; }
+.tbrow:not(.col) .tbmk { justify-content: flex-end; max-width: 55%; }
+.mk { min-height: 32px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); border: 1.5px dashed var(--color-rule-strong); background: transparent; font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); cursor: pointer; white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; transition: background-color var(--dur-micro) var(--ease-out); }
+.mk:hover { background: color-mix(in oklab, var(--color-ink) 6%, transparent); }
+.mk.mj { border-color: var(--c-jeju-line); color: var(--c-jeju-ink); }
+.mk.me { border-color: var(--c-erica); color: var(--c-erica-ink); }
+.mk.mj[aria-pressed="true"], .mk.mj.on { background: var(--c-jeju); border-style: solid; border-color: var(--c-jeju-line); color: var(--color-ink); }
+.mk.me[aria-pressed="true"], .mk.me.on { background: var(--c-erica); border-style: solid; color: var(--color-on-strong); }
+.mk.sm { display: inline-flex; align-items: center; min-height: 22px; padding: 0 var(--space-xs); cursor: default; vertical-align: middle; }
+@media (max-width: 40rem) { .mk { min-height: 36px; } }
+.rcard { display: grid; gap: var(--space-sm); }
+.rover { font-size: var(--text-sm); color: var(--color-muted); }
+.rname { font-size: var(--text-3xl); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.1; }
+.rline { color: var(--color-ink-2); }
+.rbadges { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.rsec { display: grid; gap: var(--space-2xs); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.rt { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); }
+.rcombo b { font-weight: 700; }
+.rmem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-2xs); }
+.rmem li { display: grid; gap: 0; padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rmem span { font-size: var(--text-xs); color: var(--color-muted); }
+.rmem small { font-size: var(--text-xs); color: var(--color-ink-2); }
+.rask { font-weight: 700; }
+
+/* 3일차 조 페이지 */
+.fixed { min-height: var(--control-h); display: flex; align-items: center; padding: 0 var(--space-sm); border-radius: var(--radius-field); background: var(--color-paper-3); font-weight: 700; }
+.hwb { display: grid; gap: var(--space-xs); padding: var(--space-md); border: var(--rule-hair) solid var(--c-erica); border-radius: var(--radius-field); background: var(--c-erica-paper); }
+.hwb.sj { border-color: var(--c-jeju-line); background: var(--c-jeju-paper); }
+.hwb + .hwb { margin-top: var(--space-sm); }
+.hwb > .lbl { color: var(--c-erica-ink); }
+.hwb.sj > .lbl { color: var(--c-jeju-ink); }
+.qbar { position: sticky; top: calc(var(--bar-h, 60px) + 4px); z-index: 5; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(78%, 1fr); gap: var(--space-xs); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2xs); margin: 0 calc(var(--space-2xs) * -1); background: var(--color-paper); }
+.qc { scroll-snap-align: start; display: grid; gap: var(--space-3xs); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-field); border: var(--rule-hair) solid var(--color-rule-strong); background: var(--color-paper-2); }
+.qc.q-e { border-color: var(--c-erica); background: var(--c-erica-paper); }
+.qc.q-j { border-color: var(--c-jeju-line); background: var(--c-jeju-paper); }
+.ql { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); }
+.q-e .ql { color: var(--c-erica-ink); } .q-j .ql { color: var(--c-jeju-ink); }
+.qq { font-weight: 700; line-height: 1.4; }
+.qn { font-size: var(--text-xs); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.tagrow { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.chip.tagc { font-weight: 500; }
+.chip.tagc.t-e[aria-pressed="true"] { background: var(--c-erica); border-color: var(--c-erica); color: var(--color-on-strong); }
+.chip.tagc.t-j[aria-pressed="true"] { background: var(--c-jeju); border-color: var(--c-jeju-line); color: var(--color-ink); }
+.gph-wait { min-height: 80px; display: flex; align-items: center; justify-content: center; font-size: var(--text-sm); color: var(--color-muted); background: var(--color-paper-3); border-radius: var(--radius-field); }
+.qgroup { display: grid; gap: var(--space-2xs); padding-top: var(--space-sm); }
+.qgroup + .qgroup { margin-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.clues { display: grid; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.clues li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-xs); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-field); }
+.clues li:not(:has(.cth)) { grid-template-columns: minmax(0, 1fr); }
+.cth img, .cth .gph-wait { width: 88px; height: 88px; object-fit: cover; border-radius: var(--radius-field); min-height: 0; font-size: var(--text-xs); }
+.ctx { display: grid; gap: var(--space-3xs); font-size: var(--text-sm); }
+.cq { font-weight: 700; }
+.cq::before { content: "“"; } .cq::after { content: "”"; }
+.trio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+@media (min-width: 40rem) { .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } .qbar { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } .days.one { grid-template-columns: minmax(0, 1fr); max-width: 420px; } }
+@media (min-width: 60rem) { .days.one { grid-template-columns: minmax(0, 1fr); } .two.wide { grid-template-columns: minmax(0, 1fr); } }
+
+/* 투어 단서 */
+.places { display: grid; gap: 0; }
+li.place { display: grid; gap: var(--space-2xs); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+li.place:first-child { border-top: 0; padding-top: 0; }
+.pl-h { display: flex; align-items: center; gap: var(--space-xs); }
+.pl-q { font-size: var(--text-lg); font-weight: 700; }
+li.place .pq { padding-bottom: 0; }
+details.place { border-top: var(--rule-hair) solid var(--color-rule); }
+details.place > summary { list-style: none; display: flex; align-items: center; gap: var(--space-sm); min-height: 48px; cursor: pointer; }
+details.place > summary::-webkit-details-marker { display: none; }
+details.place > summary b { flex: 1; min-width: 0; }
+.pn { color: var(--color-muted); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.2em; }
+.pq { display: grid; gap: var(--space-2xs); padding: 0 0 var(--space-sm) var(--space-lg); list-style: disc; }
+details.place > .btn { margin: 0 0 var(--space-sm) var(--space-lg); }
+.clues-in { display: grid; gap: var(--space-sm); }
+.clue { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.clue-ph img, .clue-ph .gph-wait { width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-field); min-height: 0; font-size: var(--text-xs); }
+.clue-phact { display: flex; flex-wrap: wrap; }
+.clue-phact .textbtn { min-height: 32px; font-size: var(--text-xs); }
+.ph-empty.sm { min-height: 96px; width: 96px; }
+.clue-body { display: grid; gap: var(--space-2xs); min-width: 0; }
+.clue-body label { margin-top: 0; font-size: var(--text-xs); color: var(--color-muted); }
+.clue-del { margin-left: auto; }
+.solve { display: grid; gap: var(--space-xs); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.solve-h { display: flex; align-items: baseline; gap: var(--space-xs); }
+.solve-bridge { display: grid; gap: var(--space-xs); padding: var(--space-md); border-radius: var(--radius-field); background: var(--color-paper-2); }
+
+/* 미션과 도장판 */
+.board { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.board th, .board td { padding: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: center; }
+.board thead th { font-weight: 700; color: var(--color-ink-2); line-height: 1.3; min-width: 4.5em; }
+.board th[scope=row] { text-align: left; white-space: nowrap; }
+.st { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 30px; border: 1.5px dashed var(--color-rule-strong); border-radius: var(--radius-field); font-size: var(--text-xs); font-weight: 700; }
+.st.on { border-style: solid; border-color: var(--color-ink); background: var(--color-accent); color: var(--color-accent-ink); transform: rotate(-4deg); }
+.st.sm { width: auto; height: 22px; padding: 0 var(--space-xs); }
+.mis { display: grid; gap: var(--space-xs); padding: var(--space-md) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.mis-h { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-lg); }
+.mis-ask { color: var(--color-ink-2); }
+.ctx .hint { font-size: var(--text-xs); }
+.t-board .tscroll { border: 0; background: none; }
+
+.pair2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+.pair2 .hwb + .hwb { margin-top: 0; }
+@media (min-width: 40rem) { .pair2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qq.big { font-size: var(--text-xl); font-weight: 700; line-height: 1.4; }
+.src { display: grid; gap: var(--space-3xs); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+
+/* 발표 보기: 한 장짜리 조 보드. 칸 박스 대신 가는 선으로 나누고, 형광펜은 우리 조의 숙제에만 */
+.sh-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.pm-on { display: none; }
+.sh-up .cb { gap: var(--space-sm); }
+.up-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: var(--space-md); }
+.up-grid li { display: grid; gap: var(--space-2xs); align-content: start; }
+.up-grid img, .up-grid .gph-wait { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-field); }
+.up-grid .ph-empty { aspect-ratio: 4 / 3; height: auto; }
+.up-grid.pick .hint { font-size: var(--text-xs); }
+.sh-take { display: grid; gap: var(--space-3xs); padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); font-weight: 700; }
+.sh-take .sh-dt { font-size: var(--text-xs); font-weight: 700; }
+.pick { display: flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-field); cursor: pointer; }
+.clash { border: var(--rule-hair) solid var(--color-error); color: var(--color-error); border-radius: var(--radius-field); padding: var(--space-xs) var(--space-sm); margin-bottom: var(--space-sm); }
+.ab-pick .btn.on { background: var(--color-ink); color: var(--color-paper); }
+.ab-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pk { display: grid; gap: 0; }
+.pk-h { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); margin: var(--space-sm) 0 var(--space-2xs); }
+.pk-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); }
+.pk-nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pk-row .btn { min-width: 3.25rem; justify-content: center; }
+.jo-pick { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+.pick:has(input:checked) { border-color: var(--color-ink); background: var(--color-paper-2); }
+.pair-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+@media (min-width: 40rem) { .pair-row { grid-template-columns: 8em minmax(0, 14em) minmax(0, 1fr); align-items: center; } }
+.pair-row code { font-size: var(--text-xs); overflow-wrap: anywhere; }
+.sh-dl { margin: 0; display: grid; }
+.sh-dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.sh-dl dt { font-size: var(--text-sm); font-weight: 700; color: var(--color-muted); }
+.sh-dl dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sh-dl.stack-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+@media (max-width: 40rem) { .sh-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); } }
+.ft { font-size: var(--text-xs); font-weight: 700; padding: 0 var(--space-xs); border-radius: var(--radius-field); background: var(--color-paper-2); }
+.ft.q-e { background: var(--c-erica-paper); color: var(--c-erica-ink); } .ft.q-j { background: var(--c-jeju-paper); color: var(--c-jeju-ink); }
+.tn.me { color: var(--c-erica-ink); } .tn.mj { color: var(--c-jeju-ink); }
+
+.dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); word-break: keep-all; overflow-wrap: anywhere; }
+.tile { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-lg); background: var(--color-matte); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); min-width: 0; }
+.tl { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); }
+.sh-k { font-size: var(--text-xs); font-weight: 700; color: var(--color-muted); }
+.sh-p { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.55; white-space: pre-wrap; }
+.sh-none { color: var(--color-muted); font-weight: 500; font-size: var(--text-md); }
+.t-head { gap: var(--space-sm) var(--space-xl); padding-block: var(--space-md); }
+.sh-id, .sh-blk { display: grid; gap: var(--space-3xs); align-content: start; min-width: 0; }
+.sh-pair { display: flex; gap: var(--space-2xs); }
+.sh-name { font-size: var(--text-xl); line-height: 1.2; }
+.sh-mem { display: flex; flex-wrap: wrap; gap: 0 var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
+.sh-type { font-size: var(--text-lg); font-weight: 700; line-height: 1.3; }
+.sh-big { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 700; line-height: 1.3; letter-spacing: var(--tracking-display); }
+.sh-q { font-size: var(--text-xl); font-weight: 700; line-height: 1.35; }
+.sh-dl { margin: 0; display: grid; }
+.sh-dl > div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.sh-dl dt { font-size: var(--text-sm); font-weight: 700; color: var(--color-muted); }
+.sh-dl dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sh-dt { font-weight: 700; color: var(--color-muted); margin-right: var(--space-2xs); }
+.sh-tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.sh-tbl th, .sh-tbl td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.sh-tbl thead th, .sh-tbl thead td { color: var(--color-ink); font-weight: 700; border-top: 0; }
+.sh-tbl tbody th { color: var(--color-muted); font-weight: 700; width: 9em; }
+.sh-dl .key dd { font-weight: 700; }
+.t-wide .tscroll { border: 0; border-radius: 0; background: none; }
+.cmp { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: var(--space-2xs); }
+.cmp legend { padding: 0; font-weight: 700; margin-bottom: var(--space-2xs); }
+.sh-dl.how dd { font-weight: 700; }
+.sh-dl.stack-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+@media (max-width: 40rem) { .sh-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); } .tile { padding: var(--space-md); } }
+.sh-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); max-width: 26rem; }
+.sh-photos.n1 { grid-template-columns: minmax(0, 1fr); max-width: 18rem; }
+.sh-photos figure { margin: 0; display: grid; gap: var(--space-3xs); min-width: 0; }
+.sh-photos img, .sh-photos .gph-wait { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: var(--radius-field); }
+.sh-photos figcaption { font-size: var(--text-xs); color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 48rem) {
+  .dash { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .t-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); }
+  .t-wide { grid-column: span 8; order: 1; } .t-side { grid-column: span 4; order: 2; }
+  .t-hw { grid-column: span 6; order: 3; } .t-co { grid-column: span 4; order: 4; }
+  .t-hw .sh-dl > div, .t-co .sh-dl > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-3xs); }
+}
+
+/* 발표 모드: 전체 화면 한 장, 스크롤 없음 */
+body.present .bar, body.present .tabs, body.present .head, body.present aside, body.present footer.band, body.present #pane-show .tabhead, body.present .d3retro, body.present .sh-up, body.present .sh-pr, body.present .demo, body.present .sh-bar .hint, body.present .sh-bar .textbtn { display: none !important; }
+body.present .pm-on { display: inline; } body.present .pm-off { display: none; }
+body.present main.wrap { max-width: none; padding: var(--space-md); }
+body.present .sh-bar { position: fixed; top: var(--space-xs); right: var(--space-xs); z-index: var(--z-sticky-nav); opacity: 0.35; transition: opacity var(--dur-short) var(--ease-out); }
+body.present .sh-bar:hover, body.present .sh-bar:focus-within { opacity: 1; }
+body.present .sh-bar .btn { min-height: 32px; padding-inline: var(--space-sm); font-size: var(--text-xs); }
+:root:has(body.present) { font-size: clamp(15px, 0.95vw, 20px); }
+@media (min-width: 48rem) {
+  body.present .dash { min-height: calc(100dvh - 2 * var(--space-md)); align-content: center; gap: var(--space-sm); }
+  body.present .tile { padding: var(--space-md) var(--space-lg); gap: var(--space-xs); }
+  body.present .t-head { padding-right: 8rem; }
+  body.present .sh-big { font-size: clamp(1.5rem, 2.2vw, 2.3rem); }
+  body.present .sh-q { font-size: var(--text-lg); }
+  body.present .sh-dl > div { padding: var(--space-2xs) 0; }
+  body.present .sh-tbl th, body.present .sh-tbl td { padding-block: var(--space-2xs); }
+  body.present .sh-photos img, body.present .sh-photos .gph-wait { aspect-ratio: 16 / 10; }
+  body.present .t-hw .sh-q, body.present .t-co .sh-q { font-size: var(--text-md); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  body.present .sh-dl dd, body.present .t-head .sh-p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+
+@media (min-width: 48rem) and (max-height: 820px) {
+  body.present main.wrap { padding: var(--space-sm); }
+  body.present .dash { min-height: calc(100dvh - 2 * var(--space-sm)); gap: var(--space-xs); }
+  body.present .tile { padding: var(--space-sm) var(--space-md); }
+}
+
+.board .bd-tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.board .bd-tbl th, .board .bd-tbl td { text-align: left; padding: var(--space-2xs) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
+.board .bd-tbl tr.on { background: var(--color-accent); }
+.bd-ok { font-weight: 700; color: var(--color-grass-ink, var(--color-ink)); } .bd-mid { font-weight: 700; } .bd-zero { color: var(--color-muted); }
+.bd-chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: var(--space-md) 0; }
+.bd-h { margin: var(--space-lg) 0 var(--space-xs); font-size: var(--text-md); }
+.bd-list { display: grid; gap: var(--space-2xs); padding-left: 1.2em; }
+footer.band { height: var(--space-md); background: var(--color-grass); border-top: var(--rule-hair) solid var(--color-ink); }
+
+@media (min-width: 40rem) {
+  .row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 60rem) {
+  .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .two > aside { position: sticky; top: 84px; }
+  .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  h1 { font-size: var(--text-3xl); }
+}
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --control-h: 44px; }
+  .bar .wrap { gap: var(--space-xs); }
+  .daynav { order: 3; width: 100%; }
+  .status { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+<a class="mark-link" href="#home" aria-label="제주 필드노트 홈">제주 필드노트</a>
+<nav id="daynav" class="daynav" aria-label="일차" hidden><a href="#day1" data-day="1">1일차</a><a href="#day2" data-day="2">2일차</a><a href="#day3" data-day="3">3일차</a></nav>
+<p id="save" class="status" role="status" aria-live="polite"></p>
+</div></header>
+<div id="app"></div>
+<footer class="band"></footer>
+<noscript><p class="wrap">이 노트는 자바스크립트가 켜져 있어야 쓸 수 있어요.</p></noscript>
+
+<script>
+/* ===== 운영 내용: 일정이 바뀌면 여기만 고치면 됩니다 ===== */
+var PROGRAM = "제주대학교 × 한양대학교 ERICA 카카오 임팩트 챌린지 성과 교류";
+var DAYS = [
+  { id:"day1", n:1, date:"12.21 (월)", theme:"지역 탐구", title:"로컬 문화에서 문제 발견하기",
+    route:["김포공항","제주공항","해녀의부엌 종달점","성산 플레이스캠프","JIC 알럼나이 프로그램"],
+    tt:[["~07:30","집결","김포공항 집결"],["07:30~08:30","탑승 수속","수하물 위탁 및 탑승"],["08:30~10:00","제주 이동","김포 → 제주"],["10:00~12:00","도착 및 이동","제주공항 → 해녀의부엌 종달점"],
+        ["12:00~14:00","[체험] 해녀의부엌","'해녀이야기' 2시간 체험, 점심식사 포함",1],["14:00~15:00","숙소 이동·체크인","성산 플레이스캠프"],["15:00~16:00","웰컴 OT","2박 3일 일정·안전수칙 안내"],
+        ["16:00~17:00","[특강] JIC 알럼나이 사례공유","헤삭이탐라 지역문제 발견 및 해결 사례",1],["17:00~18:00","[활동] 탐탐판놀이","헤삭이탐라 프로그램 활용 워크숍",1],["18:00~19:30","저녁식사","도보권 인근 식당"],["19:30~20:00","1일차 회고","인사이트 공유, 2일차 안내"]] },
+  { id:"day2", n:2, date:"12.22 (화)", theme:"교류 및 확장", title:"성장공유회에서 배우고 나누기",
+    route:["성산 플레이스캠프","카카오 스페이스 닷원","호텔 휘슬락 제주"],
+    tt:[["09:00~10:00","조식 및 OT","집결 및 조식, 2일차 일정 안내"],["10:00~11:00","카카오 이동","플레이스캠프 → 카카오 본사"],["11:00~11:30","[현장] 카카오 투어","카카오 본사 투어"],["11:30~12:30","점심식사","카카오 스페이스 닷원 식당"],
+        ["12:30~13:00","성장공유회 입장","멀티홀 좌석 착석, AIC 발표자 리허설"],["13:00~17:00","[참관] 성장공유회","제주대 팀 발표 참관, AIC 사례 공유",1],["17:00~17:40","이동·체크인","호텔 휘슬락 제주"],["17:40~18:40","저녁식사","숙소 인근 식당"],["18:40~19:00","2일차 회고","2일차 회고 및 3일차 일정 안내"]] },
+  { id:"day3", n:3, date:"12.23 (수)", theme:"공동 실천", title:"원도심을 함께 걷고 아이디어 만들기",
+    route:["호텔 휘슬락 제주","제주소통협력센터 (OT 및 팀빌딩)","원도심 라운딩 투어","제주소통협력센터 (워크숍)","제주공항","김포공항"],
+    tt:[["07:00~09:00","조식·체크아웃","조식, 짐 버스 적재"],["09:00~09:30","이동","호텔 휘슬락 제주 → 제주소통협력센터"],["09:30~10:00","OT 및 팀빌딩","ERICA + 제주대 혼합 팀 구성"],["10:00~10:30","[특강] 사례 공유","투어 안내, 원도심·LPP·주도적마을 사례 소개"],
+        ["10:30~12:00","[탐방] 원도심 라운딩 투어","LPP 빈티지 팝업 포함 청년·로컬브랜드 공간 3~4곳 방문"],["12:00~13:00","점심 교류","제주소통협력센터, 도시락 네트워킹 점심"],
+        ["13:00~15:00","[활동] 조별 워크숍","혼합 팀 워크숍"],["15:00~15:30","[활동] 조별 발표","조별 발표 및 피어 리뷰"],["15:30~16:00","마무리 회고","런케이션 회고, 만족도 설문"],["16:00~17:00","이동 및 탑승 수속","제주소통협력센터 → 제주공항"],["17:00~18:30","항공 이동 및 해산","제주 → 김포, 개별 귀가"]] }
+];
+/* 데일리 회고: 날마다 질문이 달라요. id는 저장 칸이라 바꾸지 않습니다 */
+var SCENE_HINT = "어떤 장면이었는지, 왜 이 장면을 골랐는지 적어 주세요.";
+var RETRO = [
+  { id:"scene", photo:true,
+    q:{ 1:"오늘의 한 장면", 2:"오늘의 한 장면", 3:"3일 동안 가장 기억에 남는 장면" },
+    hint:{ 1:SCENE_HINT, 2:SCENE_HINT, 3:SCENE_HINT } },
+  { id:"saw",
+    q:{ 1:"프로젝트를 마치고 제주에 와서 새롭게 보인 것", 2:"제주대 팀 발표에서 우리 프로젝트와 닮았다고 느낀 점", 3:"다른 지역 팀과 지역 문제를 이야기하며 달라진 생각" },
+    hint:{ 1:"안산에서 프로젝트를 할 때는 몰랐는데, 오늘 활동을 하며 다르게 보인 점을 적어 주세요.", 2:"문제를 찾은 과정이나 부딪힌 어려움처럼 우리도 겪었던 일이 있었다면 적어 주세요.", 3:"처음 생각과 바뀐 점이나 새로 알게 된 점을 적어 주세요." } },
+  { id:"take",
+    q:{ 1:"우리가 한 프로젝트를 돌아보며 아쉬운 점이나 다시 해 보고 싶은 것", 2:"제주대 팀 발표를 듣고 우리와 다르다고 느낀 점", 3:"우리 지역으로 돌아가 이어 가고 싶은 것" },
+    hint:{ 1:"오늘 본 방식과 견주어 보면 더 떠오르기 쉽습니다.", 2:"같은 문제를 다르게 푼 방식이나, 지역이 달라서 생긴 차이를 적어 주세요.", 3:"우리 프로젝트에서 해 보고 싶은 일, 오늘 만난 팀과 이어 가고 싶은 것 모두 괜찮습니다." } }
+];
+function rq(f, n){ return f.q[n] || f.q[1]; }
+var D1_ACTS = [
+  { id:"haenyeo", name:"해녀의부엌 '해녀이야기'" },
+  { id:"lecture", name:"헤삭이탐라 특강과 탐탐판놀이 워크숍" }
+];
+var D3_TABS = [
+  { id:"tb", name:"팀빌딩", time:"09:30~10:00" },
+  { id:"res", name:"우리 조 결과", time:"09:30~10:00" },
+  { id:"lec", name:"특강", time:"10:00~10:30" },
+  { id:"tour", name:"라운딩 투어", time:"10:30~12:00" },
+  { id:"ws", name:"워크숍", time:"13:00~14:00" },
+  { id:"show", name:"발표 보기", time:"14:00~14:30" }
+];
+var CLUE_MAX = 40;
+/* 3일차 특강 메모: 각자 적고 조원끼리 같이 봐요. 워크숍 2단계에서 다시 보입니다 */
+var LEC_QS = [
+  { id:"hard", q:"원도심이 겪어 온 어려움", hint:"사람과 가게가 왜 빠져나갔는지, 지금은 어떤지 들은 대로 적어 주세요." },
+  { id:"how", q:"엘피피나 주도적마을이 풀어 온 방식", hint:"무엇부터 시작했고, 누구와 함께했는지 적어 주세요." },
+  { id:"see", q:"투어에서 직접 보거나 물어보고 싶은 것", hint:"위 질문 카드와 이어지는 것이면 더 좋습니다." }
+];
+/* 거점별 워크북 질문 (일로와 운영안). 단계마다 거점, 핵심 질문, 기록할 것 */
+var TOUR_PLACES = [
+  { step:"보기", place:"엘피피, 한짓골, 문화의거리", q:"이 동네가 안고 있는 문제는 무엇일까?",
+    qs:["비어 있는 공간을 찾고, 사람이 줄어든 이유를 적어 주세요.","안산 원도심과 같은 점, 다른 점을 비교해 보세요.","주민이나 상인 입장에서 다시 보면 어떻게 보이는지도 생각해 봐요."] },
+  { step:"듣기", place:"우생당, 풍류, 빈티지숍", q:"누가, 왜 이곳에서 시작했을까?",
+    qs:["운영자분께 이곳을 고른 이유를 여쭤봐 주세요.","처음 겪은 어려움과 그때 버틴 방법을 들어 보세요.","상인, 주민과 어떻게 함께 일하는지도 물어보면 좋습니다."] },
+  { step:"잇기", place:"13:00 조별 워크숍", q:"내 프로젝트에 무엇을 가져갈까?",
+    qs:["오늘 본 시도 중 하나를 골라 우리 프로젝트에 적용할 안을 씁니다.","제주와 안산이 같은 장면을 어떻게 다르게 봤는지 나눕니다.","이후에도 같이 이야기하고 싶은 주제를 정리해 둡니다."] }
+];
+/* 원도심 탐방 코스 (일로와 운영안, A조 기준). 미션의 장소 칸에서 고릅니다. */
+var TOUR_SPOTS = [
+  { group:"들어가 보는 곳", list:[["우생당","서점·편집숍"],["먼슬리제주","카페·베이커리"],["엘피피 베이스캠프","빈티지 팝업"],["아일랜드팩토리 풍류","카페"],["에브리바디빈티지","빈티지숍"],["오렌지건","빈티지숍"]] },
+  { group:"걸으며 보는 곳", list:[["한짓골 거리",""],["키미디·아라온도도예","카페·도예 공방"],["우무 동문시장점","카페"],["픽업","카페"],["초리","식당"],["푸아루","카페"],["예술공간 이아","문화공간"],["툭","편집숍"],["삼도2동 문화의거리","공방·스튜디오 거리"]] }
+];
+var SPOT_ETC = "그 밖의 곳";
+/* 지역 문제를 푸는 방식에서 막힐 수 있는 네 지점 (결과 탭, 워크숍, 발표 보기) */
+var GAPS = [
+  { name:"제대로 짚었을까?", desc:"우리가 발견한 문제가 당사자에게도 중요한지, 원인을 제대로 짚었는지", ex:"우리가 생각한 원인과 주민들이 느끼는 원인이 같은지 아직 모르겠다." },
+  { name:"실제로 도움이 됐을까?", desc:"우리가 해 본 방법이 문제를 겪는 사람에게 실제로 도움이 됐는지", ex:"안내판을 세웠지만 사람들의 행동이 달라졌는지는 확인하지 못했다." },
+  { name:"어떻게 함께할 수 있을까?", desc:"주민이나 상인과 관계를 맺고 같이 문제를 푸는 방법", ex:"상인들 이야기는 들었지만 함께 무언가를 해 보는 데까지는 가지 못했다." },
+  { name:"어떻게 계속 이어 갈까?", desc:"우리 활동이 끝난 뒤에도 지역에서 이어지려면 무엇이 필요한지", ex:"프로그램은 열었지만 다음에 누가 이어 갈지는 정하지 못했다." },
+  { name:"그 밖의 질문", desc:"네 가지에 꼭 맞지 않는 질문", ex:"" }
+];
+var REGION = { e:"안산", j:"제주" };
+var SHOW_PHOTO_MAX = 4;
+/* 라운딩 투어 미션: 각자 자기 폰으로 남기고, 조원끼리 같이 봐요. 이름과 안내 문구는 여기서 고쳐요 */
+var MISSION_MAX = 20;
+var MISSIONS = [
+  { id:"t", name:"투어 기록", ask:"", line:"본 것과 들은 것" }
+];
+/* 성장공유회 발표 팀: 발표 순서가 확정되면 순서대로 바꿔 주세요 */
+var TEAMS = ["분노의 제주","리턴포귤","제주가카","망사리지마","비행청년","손주세요","가치귤래","혼디모영","잇:제주","최강이김즈"];
+/* 발표 부: at은 그 부가 시작하는 팀 순서(0부터) */
+var TEAM_PARTS = [{ at:0, name:"1부 '제주를 지키다'" }, { at:5, name:"2부 '제주를 연결하다'" }];
+/* 3일차 팀빌딩: 우리 조 궁합 테스트 */
+/* 프로젝트 문항은 제주대 팀, ERICA 팀이 하나씩 골라요. 1번(발견)과 3번(해결 방식)으로 조 유형이 정해지고, 나머지는 같으면 닮은 점이 돼요 */
+var TB_PROJ = [
+  { id:"find", q:"문제를 처음 발견한 곳", type:true, opts:["사람 이야기","현장 관찰","데이터·자료","우리 경험"] },
+  /* 2번은 수정 예정 */
+  { id:"kind", q:"우리가 붙잡은 문제는 어떤 문제였나", same:"비슷한 점", opts:["떠나는 문제 (사람, 가게, 일자리가 빠져나감)","모이지 않는 문제 (있는데 안 찾고 안 씀)","모르는 문제 (정보나 가치가 안 알려짐)","불편한 문제 (생활 속 불편, 안전)","잊히는 문제 (문화와 기억이 사라짐)"] },
+  { id:"how", q:"해결 방식", type:true, opts:["만들기 (서비스·프로토타입)","알리기 (캠페인·콘텐츠)","바꾸기 (정책 제안)","잇기 (사람·공간 연결)"] },
+  { id:"stuck", q:"아직 답을 못 찾은 지점", same:"같이 막힌 지점", opts:["제대로 짚었을까?","실제로 도움이 됐을까?","어떻게 함께할 수 있을까?","어떻게 계속 이어 갈까?"] }
+];
+/* 조 유형: [발견 같음+해법 같음, 발견 같음+해법 다름, 발견 다름+해법 같음, 둘 다 다름] */
+var TB_TYPES = [
+  { name:"우리는 사쿠란보", line:"문제를 찾은 곳도, 푼 방식도 똑같습니다. 처음 만났는데 원래 한 팀이었던 것처럼 손발이 맞는 조예요.", ask:"두 팀이 처음부터 한 팀이었다면 다음엔 뭘 해 봤을까?" },
+  { name:"평행우주", line:"출발점은 같은데 답이 다릅니다. 상대 팀의 답을 우리 동네에 그대로 가져오면 어떻게 될지 상상해 보세요.", ask:"상대 해법을 우리 지역에 옮기면 첫 단계는 뭘까?" },
+  { name:"스킬 동기화", line:"문제를 찾은 길은 달랐지만 같은 방법으로 풀었습니다. 그 방법을 어디에 어떻게 썼는지 비교하면 바로 적용할 수 있는 팁이 나와요.", ask:"같은 방식인데 상대는 어떻게 다르게 썼을까?" },
+  { name:"세계관 충돌", line:"문제를 찾은 곳도, 푼 방식도 다릅니다. 오늘 '왜 그렇게 했어?'를 제일 많이 묻게 될 조예요.", ask:"상대 방식으로 우리 문제를 다시 풀면 뭐가 달라질까?" }
+];
+/* 성격 문항: 4명이 각자 답해요. 선택지 순서대로 탐정, 불도저, 이야기꾼, 실험가 */
+var TB_CHARS = [
+  { id:"det", name:"탐정", line:"파고드는 사람" },
+  { id:"bull", name:"불도저", line:"밀고 나가는 사람" },
+  { id:"story", name:"이야기꾼", line:"사람을 잇는 사람" },
+  { id:"lab", name:"실험가", line:"엉뚱하게 만들어 보는 사람" }
+];
+var TB_PERS = [
+  { id:"p1", q:"처음 가 본 동네에서 나는", opts:["골목부터 구석구석 본다","가고 싶은 곳을 정해 바로 간다","가게 사장님한테 말을 건다","사진 찍으면서 뭘 만들지 상상한다"] },
+  { id:"p2", q:"회의가 막히면", opts:["자료를 다시 찾아본다","일단 하나 정해서 해보자고 한다","한 명씩 생각을 물어본다","엉뚱한 아이디어를 던진다"] },
+  { id:"p3", q:"프로젝트에서 제일 신났던 순간", opts:["몰랐던 걸 알게 됐을 때","실제로 실행했을 때","사람들이 반응해 줬을 때","처음 만든 게 굴러갈 때"] },
+  { id:"p4", q:"계획이 틀어지면", opts:["왜 틀어졌는지부터 본다","바로 플랜 B로 간다","팀원들 기분부터 챙긴다","오히려 좋아, 새로 해보자"] }
+];
+var TB_SOLO = {
+  det:"현장 탐정단: 일단 듣고 파고들어서 뭔가 찾아내는 조",
+  bull:"불도저 원정대: 정하면 바로 밀고 나가는 조",
+  story:"이야기꾼 사랑방: 사람을 만나면 판이 커지는 조",
+  lab:"실험실: 엉뚱한 걸 일단 만들어 보는 조",
+  all:"한 명씩 다 있는 조: 네 캐릭터가 한 명씩이라 역할 나누기가 제일 쉬운 조"
+};
+var TB_PAIR = {
+  "det+bull":"찾으면 바로 밀어붙이는 조", "det+story":"듣고 또 듣다가 답을 찾는 조", "det+lab":"파고든 다음 엉뚱하게 뒤집는 조",
+  "bull+story":"사람 모아서 바로 실행하는 조", "bull+lab":"만들고 부수고 또 만드는 조", "story+lab":"사람 이야기로 새로운 걸 만드는 조"
+};
+var TB_MISSING = {
+  det:"왜?를 한 번 더 묻는 사람이 없어요. 투어에서는 일부러 질문을 하나씩 더 해 보세요.",
+  bull:"정하는 사람이 없어요. 오늘은 마감 지킴이를 먼저 정해 두세요.",
+  story:"사람에게 말 거는 역할이 비어 있어요. 투어에서 운영자분께 질문은 돌아가면서 해 보세요.",
+  lab:"엉뚱한 아이디어 담당이 비어 있어요. 워크숍에서 말도 안 되는 안을 하나씩은 꼭 내 보세요."
+};
+
+/* ERICA 팀: 로그인할 때 드롭다운으로 골라요 */
+var ERICA_TEAMS = ["안산핫썸머","안샷","ANTON","어텐션"];
+/* 3일차 조: 팀마다 지금 앞줄에 앉은 두 명이 1, 뒷줄 두 명이 2 (안샷1, 안샷2). 모두 8개 조 */
+var HALVES = ["1","2"];
+var DAY3_JEJU = ["비행청년","리턴포귤","손주세요"]; /* 3일차에 함께하는 제주대 팀 */
+/* 3일차 조 편성: ERICA 자리마다 함께할 제주대 팀과 사람. 비워 두면 운영진이 관리자 화면에서 짝을 정해요 */
+var DAY3_PAIR = {
+  "안샷1":["비행청년","이치언"], "안샷2":["리턴포귤","윤조현"],
+  "ANTON1":["손주세요","김별, 양서연"], "ANTON2":["리턴포귤","강지혜"],
+  "안산핫썸머1":["비행청년","최성재"], "안산핫썸머2":["리턴포귤","고유진"],
+  "어텐션1":["비행청년","김은규"], "어텐션2":["리턴포귤","김승현"]
+};
+function hasPair(){ for (var k in DAY3_PAIR) return true; return false; }
+function unitsOf(list){ var out = []; list.forEach(function(t){ HALVES.forEach(function(x){ out.push(t + x); }); }); return out; }
+var E_UNITS = unitsOf(ERICA_TEAMS);
+function jTeams(){ return DAY3_JEJU.length ? DAY3_JEJU : TEAMS; }
+function jUnits(){ return hasPair() ? jTeams() : unitsOf(jTeams()); }
+function baseTeam(u){ return String(u || "").replace(/ ?[12AB]$/, ""); }
+/* 구글 시트 저장 주소: Apps Script 웹 앱을 배포하고 받은 주소(https://script.google.com/macros/s/.../exec)를 넣어 주세요 */
+var API_URL = "https://script.google.com/macros/s/AKfycby5Ah-lamuR9SVxlaTtm5zllrc4d3tedHdLMD9qlAgDDkfiqBIe_bKOaja1Sf7v-AO5/exec";
+/* book: 학생 워크북(index.html), team: 3일차 조 노트북(team.html), all: 한 파일에서 3일차까지(제주대도 같은 주소로 로그인). 빌드할 때 바뀌어요 */
+var MODE = "board";
+var JO = 0, JO_TEAM = "";
+/* ===== 여기까지 ===== */
+
+var LS_LAST = "fieldnote:last", LS_PREFIX = "fieldnote:user:";
+var SLOTS = ["d1-haenyeo","d1-lecture","d1-tamtam","d3-s1","d3-s2","d3-s3","r1","r2","r3"];
+var PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+var photos = {};
+var state = null, key = null, pushing = false, pushAgain = false, saveTimer = null, pushTimer = null, remoteOk = true;
+var teamOpen = false, teamNotes = [], teamKey = null, photoCache = {};
+var admin = null, adminPw = "", adminFilter = "";
+var remote = !!API_URL;
+
+/* ----- 구글 시트 서버 ----- */
+function api(action, payload, keepalive){
+  if (!remote) return Promise.reject(new Error("no server"));
+  var body = JSON.stringify(Object.assign({ action:action }, payload || {}));
+  return fetch(API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:body, keepalive:!!keepalive && body.length < 60000, redirect:"follow" })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (!j || !j.ok) throw new Error((j && j.error) || "server"); return j; });
+}
+function heartsOf(d){ var out = []; TEAMS.forEach(function(t, i){ var v = d.d2.teams["t" + i]; if (v && v.heart) out.push(t); }); return out; }
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+/* 이름 비교: 띄어쓰기는 무시해요 ("김 민지" = "김민지") */
+function norm(name){ return String(name).replace(/\s+/g, "").toLowerCase(); }
+function keyOf(name){
+  var bytes = new TextEncoder().encode(norm(name)), h = "n";
+  for (var i = 0; i < bytes.length; i++) h += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+  return h;
+}
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); return true; } catch(e){}
+  /* 저장 공간이 꽉 찼으면, 서버에 이미 올라간 사진 사본부터 비우고 한 번 더 저장해요 */
+  try {
+    Object.keys(localStorage).forEach(function(x){
+      var m = x.match(/^fieldnote:photo:([^:]+):(.+)$/);
+      if (m){ var o = null; try { o = JSON.parse(localStorage.getItem(x)); } catch(e2){} if (o && Number(localStorage.getItem("fieldnote:phok:" + m[1] + ":" + m[2])) === Number(o.ts)) localStorage.removeItem(x); return; }
+      var g = x.match(/^fieldnote:gphoto:(.+):([^:]+)$/);
+      if (g && g[1] !== (typeof grp !== "undefined" && grp.key)) localStorage.removeItem(x);
+    });
+    localStorage.setItem(k, v); return true;
+  } catch(e3){ return false; }
+}
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function tbBlank(){ return { name:"", erica:"", jeju:"", members:[{ name:"", school:"erica" },{ name:"", school:"erica" },{ name:"", school:"jeju" },{ name:"", school:"jeju" }], proj:{}, pers:{ m0:{}, m1:{}, m2:{}, m3:{} }, shown:false }; }
+function shapeTB(o){
+  var b = tbBlank();
+  if (!o || typeof o !== "object") return b;
+  if (typeof o.name === "string") b.name = o.name.slice(0, 40);
+  if (TEAMS.indexOf(baseTeam(o.jeju)) >= 0) b.jeju = o.jeju;
+  if (ERICA_TEAMS.indexOf(baseTeam(o.erica)) >= 0) b.erica = o.erica;
+  if (Array.isArray(o.members)) b.members.forEach(function(m, i){ var v = o.members[i]; if (v && typeof v.name === "string") m.name = v.name.slice(0, 20); });
+  var okIdx = function(v, n){ v = Number(v); return v === Math.floor(v) && v >= 0 && v < n ? v : -1; };
+  if (o.proj && typeof o.proj === "object") TB_PROJ.forEach(function(q){ ["j","e"].forEach(function(sd){ var v = okIdx(o.proj[q.id + "_" + sd], q.opts.length); if (v >= 0) b.proj[q.id + "_" + sd] = v; }); });
+  if (o.pers && typeof o.pers === "object") [0,1,2,3].forEach(function(i){ var m = o.pers["m" + i]; if (m && typeof m === "object") TB_PERS.forEach(function(q){ var v = okIdx(m[q.id], q.opts.length); if (v >= 0) b.pers["m" + i][q.id] = v; }); });
+  b.shown = o.shown === true;
+  return b;
+}
+function blank(name, team){ return { name:name, team:team || "", updatedAt:0, d1:{ acts:{} }, d2:{ problem:"", teams:{}, one:"" }, d3:{}, retro:{ r1:{}, r2:{}, r3:{} }, photos:{} }; }
+function shape(o, name){
+  var b = blank(name, "");
+  if (!o || typeof o !== "object") return b;
+  b.name = typeof o.name === "string" && o.name ? o.name : name;
+  b.team = typeof o.team === "string" ? o.team : "";
+  b.updatedAt = Number(o.updatedAt) || 0;
+  var d1 = o.d1 || {}, d2 = o.d2 || {}, rt = o.retro || {};
+  ["r1","r2","r3"].forEach(function(r){ var v = rt[r]; if (v && typeof v === "object") RETRO.forEach(function(f){ if (typeof v[f.id] === "string") b.retro[r][f.id] = v[f.id]; }); });
+  if (o.photos && typeof o.photos === "object") SLOTS.forEach(function(sl){ var t = Number(o.photos[sl]); if (t > 0) b.photos[sl] = t; });
+  if (d1.acts && typeof d1.acts === "object") D1_ACTS.forEach(function(a){ var v = d1.acts[a.id]; if (v && typeof v === "object") b.d1.acts[a.id] = { saw:String(v.saw || ""), ins:String(v.ins || ""), rev:String(v.rev || "") }; });
+  ["problem","one"].forEach(function(f){ if (typeof d2[f] === "string") b.d2[f] = d2[f]; });
+  if (d2.teams && typeof d2.teams === "object") TEAMS.forEach(function(_, i){ var v = d2.teams["t" + i]; if (v && typeof v === "object") b.d2.teams["t" + i] = { prob:String(v.prob || ""), lens:String(v.lens || ""), take:String(v.take || ""), heart:v.heart === true }; });
+  return b;
+}
+function getPath(p){ var o = state, parts = p.split("."); for (var i = 0; i < parts.length; i++){ if (o == null) return ""; o = o[parts[i]]; } return o == null ? "" : o; }
+function setPath(p, v){ var o = state, parts = p.split("."); for (var i = 0; i < parts.length - 1; i++){ if (o[parts[i]] == null || typeof o[parts[i]] !== "object") o[parts[i]] = {}; o = o[parts[i]]; } o[parts[parts.length - 1]] = v; }
+
+/* ----- 저장 ----- */
+function toast(msg, err){ var el = document.getElementById("save"); el.textContent = msg; el.classList.toggle("err", !!err); }
+function hhmm(){ var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+function touch(){ state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 700); }
+function persist(){
+  if (!state) return;
+  var ok = lsSet(LS_PREFIX + key, JSON.stringify(state));
+  clearTimeout(pushTimer); pushTimer = setTimeout(pushRemote, 1500);
+  if (!ok && !remote) toast("이 브라우저에서는 저장이 막혀 있어요", true);
+  else toast(remote && !remoteOk ? "이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요" : "자동 저장됨 " + hhmm(), remote && !remoteOk);
+}
+function pushRemote(keepalive){
+  clearTimeout(pushTimer); pushTimer = null;
+  if (!remote || !state) return;
+  if (freshKey && freshKey === key){ pushFailed = true; return; } /* 이름 확인이 끝난 뒤에 올려요 */
+  if (pushing){ pushAgain = true; return; }
+  pushing = true;
+  var body = JSON.parse(JSON.stringify(state));
+  api("set", { key:key, data:body, hearts:heartsOf(state) }, keepalive)
+    .then(function(){ pushFailed = false; if (!remoteOk){ remoteOk = true; toast("자동 저장됨 " + hhmm()); } })
+    .catch(function(){ pushFailed = true; remoteOk = false; toast("이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요", true); })
+    .then(function(){ pushing = false; if (pushAgain){ pushAgain = false; pushRemote(); } });
+}
+/* 서버에 못 올린 기록은 30초마다, 다시 연결되면 바로 다시 올려요 */
+var pushFailed = false;
+setInterval(function(){ if (pushFailed && !pushing && state && !document.hidden) pushRemote(); }, 30000);
+window.addEventListener("online", function(){ if (pushFailed && state) pushRemote(); if (grp.key && Object.keys(grp.pend).length) gpush(); });
+/* 두 기록을 합쳐요: 한쪽에만 적힌 칸은 지우지 않고 살려 둡니다 */
+var MERGE_SKIP = { name:1, team:1, updatedAt:1 };
+function fillEmpty(dst, src, top){
+  Object.keys(src || {}).forEach(function(k){
+    if (top && MERGE_SKIP[k]) return;
+    var a = dst[k], b = src[k];
+    if (b && typeof b === "object" && !Array.isArray(b)){ if (!a || typeof a !== "object") dst[k] = {}; fillEmpty(dst[k], b, false); }
+    else if ((a === undefined || a === null || a === "" || a === 0) && b !== undefined && b !== null && b !== "" && b !== 0 && b !== false) dst[k] = b;
+  });
+}
+/* 같은 이름 다른 사람 막기: 이 기기에서 처음 쓰는 이름인데, 서버에 다른 학교(또는 운영진) 팀 기록이 있으면 들어가지 않아요 */
+var freshKey = null, loginNote = "";
+function noteBox(){ return loginNote ? '<p class="clash" role="alert">' + esc(loginNote) + '</p>' : ''; }
+function schoolOf(t){ t = baseTeam(t); return ERICA_TEAMS.indexOf(t) >= 0 ? "e" : TEAMS.indexOf(t) >= 0 ? "j" : t ? "g" : ""; }
+function nameClash(a, b){ var x = schoolOf(a), y = schoolOf(b); return !!x && !!y && x !== y; }
+function pullRemote(){
+  if (!remote || !state) return;
+  var k = key;
+  api("get", { key:k }).then(function(j){
+    if (k !== key || !state) return;
+    if (freshKey === k && j.data && nameClash(j.data.team, state.team)){
+      var nm = state.name, tm = baseTeam(j.data.team);
+      clearTimeout(saveTimer); clearTimeout(pushTimer); saveTimer = pushTimer = null;
+      lsDel(LS_PREFIX + k); lsDel(LS_LAST); freshKey = null;
+      state = null; key = null; photos = {};
+      if (MODE === "team") lsDel("fieldnote:as");
+      render();
+      loginNote = "'" + nm + "' 이름으로 이미 " + tm + " 팀 기록이 있어요. 본인이 아니면 이름 뒤에 숫자나 학교를 붙여 다시 들어와 주세요. (예: " + nm + "2)";
+      toast(loginNote, true); render();
+      return;
+    }
+    freshKey = null;
+    if (j.data){
+      var r = shape(j.data, state.name), rp = r.photos, changed = false;
+      if (r.updatedAt > state.updatedAt){
+        var before = JSON.stringify(r);
+        fillEmpty(r, state, true);
+        if (JSON.stringify(r) !== before) changed = true;
+        state = r;
+        /* 기기에만 있는 사진은 지우지 않고 기록에 다시 붙여요 (서버에 못 올라간 사진일 수 있어요) */
+        Object.keys(photos).forEach(function(sl){
+          if (state.photos[sl]) return;
+          state.photos[sl] = photos[sl].ts; changed = true;
+        });
+        lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); toast("이전 기록을 불러왔어요");
+        if (changed) touch();
+      }
+      else {
+        var mine = JSON.stringify(state);
+        fillEmpty(state, r, true);
+        if (JSON.stringify(state) !== mine){ lsSet(LS_PREFIX + key, JSON.stringify(state)); render(); touch(); }
+        else if (state.updatedAt > r.updatedAt) pushRemote();
+      }
+      syncPhotos(); photoSweep();
+    } else { if (state.updatedAt || hasText(state)) pushRemote(); photoSweep(); }
+  }).catch(function(){ if (freshKey === k) freshKey = null; });
+}
+function hasText(o){ return Object.keys(o || {}).some(function(k){ var v = o[k]; return v && typeof v === "object" ? hasText(v) : (typeof v === "string" && k !== "name" && k !== "team" && v.trim() !== ""); }); }
+function login(name, team){
+  name = String(name).trim().replace(/\s+/g, " ").slice(0, 20);
+  if (!name) return false;
+  key = keyOf(name);
+  var raw = lsGet(LS_PREFIX + key), found = null;
+  if (raw){ try { found = JSON.parse(raw); } catch(e){} }
+  state = shape(found, name);
+  state.name = name;
+  team = String(team || "").trim().slice(0, 30);
+  /* 이 기기에 기록이 없을 때는 시각을 올리지 않아요. 올리면 빈 기록이 서버 기록을 덮어씁니다 */
+  if (team && team !== state.team){ state.team = team; if (found) state.updatedAt = Date.now(); }
+  lsSet(LS_LAST, name);
+  lsSet(LS_PREFIX + key, JSON.stringify(state));
+  freshKey = found ? null : key; loginNote = "";
+  loadPhotos();
+  Object.keys(photos).forEach(function(sl){ if (!state.photos[sl]) state.photos[sl] = photos[sl].ts; });
+  pullRemote();
+  return !!found;
+}
+function flush(keepalive){ if (!state) return; clearTimeout(saveTimer); saveTimer = null; lsSet(LS_PREFIX + key, JSON.stringify(state)); pushRemote(keepalive); }
+function logout(){ flush(); if (MODE !== "team") greset(); state = null; key = null; photos = {}; teamOpen = false; teamNotes = []; teamKey = null; lsDel(LS_LAST); }
+
+/* ----- 사진 ----- */
+function photoKey(sl){ return "fieldnote:photo:" + key + ":" + sl; }
+function loadPhotos(){
+  photos = {};
+  SLOTS.forEach(function(sl){ var raw = lsGet(photoKey(sl)); if (!raw) return; try { var o = JSON.parse(raw); if (o && PHOTO_RE.test(o.url || "")) photos[sl] = { ts:Number(o.ts) || 0, url:o.url }; } catch(e){} });
+}
+function compress(file){
+  return new Promise(function(res, rej){
+    var u = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      URL.revokeObjectURL(u);
+      var w = img.naturalWidth, h = img.naturalHeight, max = 1280, out = "";
+      if (!w || !h){ rej(); return; }
+      for (var i = 0; i < 6; i++){
+        var sc = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+        var g = c.getContext("2d"); g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--color-matte").trim() || g.fillStyle; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", 0.72);
+        if (out.length <= 230000) break;
+        max = Math.round(max * 0.8);
+      }
+      if (out.length <= 230000 && PHOTO_RE.test(out)) res(out); else rej();
+    };
+    img.onerror = function(){ URL.revokeObjectURL(u); rej(); };
+    img.src = u;
+  });
+}
+/* 사진 올리기 대기열: 서버가 받았다고 답할 때까지 30초마다 다시 올려요. 사진은 기기에 먼저 저장돼 있어요 */
+var PHQ = "fieldnote:phq", phqBusy = false, phqWarned = false;
+function phqGet(){ try { return JSON.parse(lsGet(PHQ) || "[]") || []; } catch(e){ return []; } }
+function phqDrop(x){ lsSet(PHQ, JSON.stringify(phqGet().filter(function(y){ return !(y.k === x.k && y.s === x.s && y.t === x.t); }))); }
+function phqAdd(k, sl, ts, lsk){
+  var q = phqGet().filter(function(x){ return !(x.k === k && x.s === sl); });
+  q.push({ k:k, s:sl, t:ts, l:lsk }); lsSet(PHQ, JSON.stringify(q)); phqRun();
+}
+function phqRun(){
+  if (phqBusy || !remote) return;
+  var q = phqGet(); if (!q.length) return;
+  var x = q[0], o = null; try { o = JSON.parse(lsGet(x.l) || "null"); } catch(e){}
+  if (!o || !PHOTO_RE.test(o.url || "") || Number(o.ts) !== x.t){ phqDrop(x); setTimeout(phqRun, 0); return; }
+  phqBusy = true;
+  api("photoSet", { key:x.k, slot:x.s, ts:x.t, url:o.url }).then(function(){
+    phqDrop(x); lsSet("fieldnote:phok:" + x.k + ":" + x.s, String(x.t)); phqBusy = false;
+    if (!phqGet().length && phqWarned){ phqWarned = false; toast("사진을 모두 서버에 올렸어요"); }
+    setTimeout(phqRun, 800);
+  }).catch(function(){
+    phqBusy = false;
+    if (!phqWarned){ phqWarned = true; toast("사진을 아직 서버에 못 올렸어요. 이 기기에 남아 있고, 연결되면 알아서 다시 올려요", true); }
+  });
+}
+setInterval(function(){ if (!document.hidden) phqRun(); }, 30000);
+window.addEventListener("online", function(){ phqRun(); });
+document.addEventListener("visibilitychange", function(){ if (!document.hidden) phqRun(); });
+function pushPhoto(sl){
+  var p = photos[sl];
+  if (!remote || !p || !key) return;
+  if (lsGet(photoKey(sl))) { phqAdd(key, sl, p.ts, photoKey(sl)); return; }
+  api("photoSet", { key:key, slot:sl, ts:p.ts, url:p.url }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 다시 넣어 주세요", true); });
+}
+/* 예전에 올리지 못한 채 이 기기에만 남은 사진을 찾아 대기열에 넣어요 */
+function photoSweep(){
+  if (!remote || !state || !key) return;
+  var ch = false;
+  Object.keys(photos).forEach(function(sl){
+    var p = photos[sl];
+    if (Number(lsGet("fieldnote:phok:" + key + ":" + sl)) === p.ts) return;
+    if (!state.photos[sl] || state.photos[sl] < p.ts){ state.photos[sl] = p.ts; ch = true; }
+    phqAdd(key, sl, p.ts, photoKey(sl));
+  });
+  if (ch) touch();
+}
+function syncPhotos(){
+  if (!remote || !state) return;
+  var k = key;
+  Object.keys(state.photos || {}).forEach(function(sl){
+    if (photos[sl] && photos[sl].ts >= state.photos[sl]) return;
+    api("photoGet", { key:k, slot:sl }).then(function(d){
+      if (k !== key || !PHOTO_RE.test(d.url || "")) return;
+      photos[sl] = { ts:Number(d.ts) || 0, url:d.url };
+      lsSet(photoKey(sl), JSON.stringify(photos[sl])); lsSet("fieldnote:phok:" + k + ":" + sl, String(photos[sl].ts));
+      render();
+    }).catch(function(){});
+  });
+}
+function addPhoto(sl, file){
+  toast("사진 넣는 중");
+  compress(file).then(function(url){
+    if (!state) return;
+    var p = { ts:Date.now(), url:url }, ok = lsSet(photoKey(sl), JSON.stringify(p));
+    if (!ok && !remote){ toast("기기 저장 공간이 부족해 사진을 저장하지 못했어요", true); return; }
+    photos[sl] = p; state.photos[sl] = p.ts;
+    render(); touch(); pushPhoto(sl);
+  }).catch(function(){ toast("이 사진은 넣을 수 없어요. 다른 사진으로 해 주세요", true); });
+}
+function delPhoto(sl){
+  delete photos[sl]; delete state.photos[sl]; lsDel(photoKey(sl));
+  if (remote) api("photoDel", { key:key, slot:sl }).catch(function(){});
+  render(); touch();
+}
+function photoBox(sl, label){
+  var id = "ph-" + sl, p = photos[sl];
+  var input = '<input class="vh" type="file" accept="image/*" id="' + id + '" data-photo="' + sl + '">';
+  if (p && PHOTO_RE.test(p.url)) return input + '<div class="ph"><img src="' + p.url + '" alt="' + esc(label) + ' 사진"><div class="ph-acts"><label class="btn quiet ph-btn" for="' + id + '">사진 바꾸기</label><button type="button" class="btn quiet" data-delphoto="' + sl + '">삭제</button></div></div>';
+  var loading = state.photos && state.photos[sl];
+  return input + '<label class="ph-empty" for="' + id + '"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>' + (loading ? "사진 불러오는 중" : "사진 추가") + '</label>';
+}
+
+/* ----- 진행 현황 ----- */
+function filled(v){ return typeof v === "string" && v.trim() !== ""; }
+function d1Done(){ var n = 0; D1_ACTS.forEach(function(a){ var v = state.d1.acts[a.id]; if ((v && (filled(v.saw) || filled(v.ins) || filled(v.rev))) || photos["d1-" + a.id]) n++; }); return n; }
+function retroDone(n){ var c = 0, v = state.retro["r" + n] || {}; RETRO.forEach(function(f){ if (filled(v[f.id]) || (f.photo && photos["r" + n])) c++; }); return c; }
+function d3Done(){
+  var n = 0;
+  if (["tb.name","tb.jeju","p.find_e","p.find_j"].some(function(p){ return G(p) !== ""; })) n++;
+  if (["hw.e.q","hw.j.q","cm.point"].some(function(p){ return filled(G(p)); })) n++;
+  if (grp.key && key && entriesOf(grp.f, myPid()).length) n++;
+  if (["ws.e.take","ws.j.take","ws.c.together"].some(function(p){ return filled(G(p)); })) n++;
+  return n;
+}
+function d2Done(){ var n = 0; TEAMS.forEach(function(_, i){ var v = state.d2.teams["t" + i]; if (v && (filled(v.prob) || filled(v.take))) n++; }); return n; }
+
+/* ----- 화면 ----- */
+function head(over, title, line){
+  return '<header class="head wrap">' + (over ? '<p class="over">' + esc(over) + '</p>' : '') + '<h1><span class="mark">' + title + '</span></h1>' + (line ? '<p class="theme-line">' + esc(line) + '</p>' : '') + '</header>';
+}
+function ta(path, ph, cls, label, id){
+  return '<label for="' + id + '">' + esc(label) + '</label><textarea id="' + id + '" data-path="' + path + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(getPath(path)) + '</textarea>';
+}
+function dayProgress(d){
+  if (!state) return null;
+  var n = d.id === "day1" ? d1Done() : d.id === "day2" ? d2Done() : d3Done();
+  var t = d.id === "day1" ? D1_ACTS.length : d.id === "day2" ? TEAMS.length : 4;
+  return { n:n, t:t };
+}
+function rail(d){
+  var h = '<ol class="rail" aria-label="' + d.n + '일차 경로">';
+  d.route.forEach(function(r){ h += '<li>' + esc(r) + '</li>'; });
+  return h + '</ol>';
+}
+/* ERICA, 제주대 목록에 없는 팀: 운영진이나 교직원이 직접 적은 이름 */
+var TEAM_ETC = "__etc";
+function isGuestTeam(t){ return filled(t) && ERICA_TEAMS.indexOf(t) < 0 && TEAMS.indexOf(t) < 0; }
+function isGuest(){ return !!state && isGuestTeam(state.team); }
+function teamOpts(cur, login){
+  var ok = ERICA_TEAMS.indexOf(cur) >= 0 || TEAMS.indexOf(cur) >= 0 || isGuestTeam(cur);
+  var h = '<option value=""' + (ok ? '' : ' selected') + '>팀을 골라 주세요</option><optgroup label="ERICA">';
+  ERICA_TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
+  h += '</optgroup>';
+  /* 개인 워크북(book)에서는 제주대 팀을 보이지 않아요. 제주대는 3일차 조 노트북으로 들어옵니다 */
+  if (MODE !== "book" || TEAMS.indexOf(cur) >= 0){
+    h += '<optgroup label="제주대학교 (3일차)">';
+    TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
+    h += '</optgroup>';
+  }
+  h += '<optgroup label="운영진, 교직원">';
+  if (isGuestTeam(cur)) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+  if (login) h += '<option value="' + TEAM_ETC + '">직접 입력</option>';
+  return h + '</optgroup>';
+}
+function viewHome(){
+  var h = head(PROGRAM, '제주 필드노트', "") + '<main class="wrap">';
+  h += '<section aria-labelledby="h-me"><h2 id="h-me">내 정보</h2><div class="panel">';
+  if (!state){
+    h += noteBox() + '<form id="login" class="stack" novalidate><div class="row2"><div class="stack"><label for="f-name">이름</label><input type="text" id="f-name" name="name" maxlength="20" autocomplete="name" value="' + esc(lsGet(LS_LAST) || "") + '"></div>' +
+      '<div class="stack"><label for="f-team">팀</label><select id="f-team" name="team">' + teamOpts("", true) + '</select>' +
+      '<div class="stack" id="f-etc-wrap" hidden><label for="f-etc">팀 이름</label><input type="text" id="f-etc" maxlength="20" autocomplete="off" aria-describedby="f-etc-h"><p class="hint" id="f-etc-h">운영진, 교직원처럼 소속을 적어 주세요.</p></div></div></div>' +
+      '<div><button class="btn" type="submit">시작하기</button></div><p class="hint">전에 쓴 이름을 그대로 입력하면 그때 기록을 이어서 쓸 수 있습니다.</p></form>';
+  } else {
+    h += '<div class="who"><span class="name">' + esc(state.name) + '</span><button class="textbtn" type="button" id="logout">다른 이름으로 접속</button></div>' +
+      '<div class="stack"><label for="f-team2">팀</label><select id="f-team2" name="team" data-path="team">' + teamOpts(state.team) + '</select></div>';
+  }
+  h += '</div></section>';
+
+  var shownDays = isJeju() ? [DAYS[2]] : DAYS;
+  h += '<section aria-labelledby="h-days"><h2 id="h-days">' + (isJeju() ? '3일차 일정' : '3일 일정') + '</h2><div class="days' + (isJeju() ? ' one' : '') + '">';
+  shownDays.forEach(function(d){
+    var p = dayProgress(d);
+    h += '<article class="day"><p class="when"><b>' + d.n + '일차</b><span>' + esc(d.date) + '</span></p><h3>' + esc(d.theme) + '</h3>' + rail(d) +
+      '<div class="act"><span class="prog' + (p && p.n ? ' on' : '') + '">' + (p ? '기록 ' + p.n + '/' + p.t : '') + '</span>' +
+      '<a class="btn quiet daylink-card" href="#' + d.id + '">기록하기</a></div></article>';
+  });
+  h += '</div></section>';
+
+  h += '<section aria-labelledby="h-retro"><h2 id="h-retro">데일리 회고</h2><div class="retro-list">';
+  shownDays.forEach(function(d){
+    var n = state ? retroDone(d.n) : 0;
+    h += '<a class="daylink" href="#retro' + d.n + '"><span class="idx">' + d.n + '</span><span><span class="t">' + d.n + '일차 회고</span> <span class="d">' + esc(d.date) + '</span></span>' +
+      '<span class="prog' + (n ? ' on' : '') + '">' + (state ? n + '/' + RETRO.length : '') + '</span></a>';
+  });
+  h += '</div>' + (state ? '' : '<p class="hint">이름을 입력하면 기록과 회고를 쓸 수 있습니다.</p>') + '</section></main>';
+  return h;
+}
+function schedule(d){
+  var h = '<aside><details class="sched" data-sched><summary>' + d.n + '일차 시간표</summary>' + rail(d) + '<table class="tt"><caption class="vh">' + d.n + '일차 시간표</caption><tbody>';
+  d.tt.forEach(function(r){ h += '<tr><th scope="row">' + esc(r[0]) + '</th><td><b>' + esc(r[1]) + '</b><span>' + esc(r[2]) + '</span></td></tr>'; });
+  return h + '</tbody></table></details></aside>';
+}
+function retroLink(n){
+  var c = retroDone(n);
+  return '<div class="retro-list"><a class="daylink" href="#retro' + n + '"><span class="idx">' + n + '</span><span class="t">' + n + '일차 회고 쓰러 가기</span><span class="prog' + (c ? ' on' : '') + '">' + c + '/' + RETRO.length + '</span></a></div>';
+}
+function dayHead(d){ return head(d.n + '일차 ' + d.date, esc(d.title), d.theme); }
+function viewDay1(){
+  var d = DAYS[0], h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-xl)">';
+  h += '<section aria-labelledby="h-act"><div class="sec-h"><h2 id="h-act">활동 기록</h2><span class="count">' + d1Done() + '/' + D1_ACTS.length + '</span></div>';
+  D1_ACTS.forEach(function(a, i){
+    h += '<article class="card"><h3 class="ch"><span class="idx">' + (i + 1) + '</span>' + esc(a.name) + '</h3><div class="cb">' +
+      photoBox("d1-" + a.id, a.name) +
+      ta("d1.acts." + a.id + ".saw", "", "", "본 것과 들은 것", "a" + i + "s") +
+      ta("d1.acts." + a.id + ".ins", "", "hl", "우리 프로젝트에 비춰 본 인사이트", "a" + i + "i") +
+      ta("d1.acts." + a.id + ".rev", "", "", "활동 후기", "a" + i + "r") + '</div></article>';
+  });
+  h += '</section><section>' + retroLink(1) + '</section></div>' + schedule(d) + '</div></main>';
+  return h;
+}
+function teamBadge(i){
+  var v = state.d2.teams["t" + i] || {};
+  if (v.lens === "ours") return '<span class="badge on" data-tb="' + i + '">우리 팀 문제</span>';
+  if (v.lens === "region") return '<span class="badge on" data-tb="' + i + '">지역 차이</span>';
+  return '<span class="badge" data-tb="' + i + '">' + (filled(v.prob) || filled(v.take) ? "작성 중" : "작성 전") + '</span>';
+}
+var HEART_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.3 4.5 6.9 4.5c2.1 0 3.5 1.2 5.1 3 1.6-1.8 3-3 5.1-3 3.6 0 5.6 3.5 4.3 6.8-1.9 4.6-9.4 9.2-9.4 9.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function heartBtn(i){
+  var v = state.d2.teams["t" + i] || {};
+  return '<button type="button" class="heart" data-heart="' + i + '" aria-pressed="' + (v.heart === true) + '" aria-label="' + esc(TEAMS[i]) + ' 하트">' + HEART_SVG + '</button>';
+}
+function heartCount(){ var n = heartsOf(state).length; return n ? '지금 ' + n + '팀에 하트를 눌렀습니다.' : ''; }
+function viewDay2(){
+  var d = DAYS[1], h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-xl)">';
+  h += '<section aria-labelledby="h-prob"><h2 id="h-prob" class="vh">우리 팀 문제</h2><div class="panel">' + ta("d2.problem", "", "", "우리 팀이 안산에서 다루는 문제", "problem") + '</div></section>';
+  h += '<section aria-labelledby="h-teams"><div class="sec-h"><h2 id="h-teams">성장공유회 발표별 메모</h2><span class="count" id="d2count">' + d2Done() + '/' + TEAMS.length + '팀</span></div>' +
+    '<p class="hint">발표를 들으며 칸을 채우고, 내일 함께 팀을 이루고 싶은 프로젝트에 하트를 눌러 주세요. 팀 수 제한은 없습니다. <span id="heartcount">' + heartCount() + '</span></p><div class="teams">';
+  TEAMS.forEach(function(t, i){
+    var p = "d2.teams.t" + i, v = state.d2.teams["t" + i] || {};
+    TEAM_PARTS.forEach(function(pt){ if (pt.at === i) h += '<p class="part">' + esc(pt.name) + '</p>'; });
+    h += '<details class="team"' + (openTeams[i] ? " open" : "") + ' data-team="' + i + '"><summary><span class="idx">' + (i + 1) + '</span><span class="nm">' + esc(t) + '</span>' + teamBadge(i) + heartBtn(i) + '</summary><div class="cb">' +
+      '<label for="t' + i + 'p">이 팀이 본 문제</label><input type="text" id="t' + i + 'p" maxlength="120" autocomplete="off" data-path="' + p + '.prob" value="' + esc(v.prob || "") + '">' +
+      '<span class="lbl" id="t' + i + 'l">어떤 렌즈로 볼까요?</span><div class="lens" role="group" aria-labelledby="t' + i + 'l">' +
+      '<button type="button" class="chip" data-lens="ours" data-i="' + i + '" aria-pressed="' + (v.lens === "ours") + '">우리 팀 문제에 엮기</button>' +
+      '<button type="button" class="chip" data-lens="region" data-i="' + i + '" aria-pressed="' + (v.lens === "region") + '">제주와 안산 지역 차이</button></div>' +
+      ta(p + ".take", "", "hl", "메모", "t" + i + "t") + '</div></details>';
+  });
+  h += '</div></section><section aria-labelledby="h-one"><h2 id="h-one" class="vh">오늘의 한 가지</h2><div class="panel sky">' + ta("d2.one", "", "", "발표 중 우리 팀에 가장 도움 될 한 가지", "one") + '</div></section>';
+  h += '<section>' + retroLink(2) + '</section></div>' + schedule(d) + '</div></main>';
+  return h;
+}
+var d3tab = "tb";
+function field(path, q, one, id, hl){
+  if (one) return '<label for="' + id + '">' + esc(q) + '</label><input type="text" id="' + id + '" maxlength="80" autocomplete="off" data-path="' + path + '" value="' + esc(getPath(path)) + '">';
+  return ta(path, "", hl ? "hl" : "", q, id);
+}
+function viewBookDay3(){
+  var d = DAYS[2], mine = ERICA_TEAMS.indexOf(state.team) >= 0;
+  var h = dayHead(d) + '<main class="wrap"><div class="two"><div class="stack" style="gap:var(--space-lg)"><section class="panel stack" aria-labelledby="h-jo"><h2 id="h-jo">우리 조 노트북</h2>';
+  if (mine) h += '<p>3일차는 ERICA 두 명과 제주대 두 명이 한 조가 되어 조 노트북을 함께 씁니다. ' + esc(state.team) + ' 팀은 앞줄 두 명이 A, 뒷줄 두 명이 B입니다. 내 자리를 눌러 주세요.</p>' +
+    '<div class="ab-pick">' + HALVES.map(function(x){ var u = state.team + x; return '<a class="btn" href="' + teamUrl(u) + '">' + esc(u) + '</a>'; }).join("") + '</div>';
+  else h += '<p>3일차 조 노트북에서 함께할 조를 고를 수 있습니다.</p><div><a class="btn" href="team.html">조 노트북 열기</a></div>';
+  return h + '</section><section class="d3retro">' + retroLink(3) + '</section></div>' + schedule(d) + '</div></main>';
+}
+var REPICK = ' <button type="button" class="textbtn" data-repick>다른 팀이나 자리 고르기</button>';
+/* 범용 조 노트북 입구: 팀 이름 옆 A, B를 눌러 들어와요 */
+function viewPick(){
+  var row = function(t, jeju){ return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + HALVES.map(function(x){ var u = t + x;
+    return jeju ? '<button type="button" class="btn quiet" data-jpick="' + esc(u) + '">' + x + '</button>' : '<button type="button" class="btn quiet" data-jo="' + (E_UNITS.indexOf(u) + 1) + '">' + x + '</button>'; }).join("") + '</span></div>'; };
+  var h = head(PROGRAM, '우리 조 노트북', "") + '<main class="wrap"><section aria-labelledby="h-pk"><h2 id="h-pk">우리 팀과 자리를 골라 주세요</h2><div class="panel stack">' +
+    '<p class="hint">ERICA는 팀 이름 옆 1(지금 앞줄), 2(지금 뒷줄)를, 제주대는 자기 이름을 눌러 주세요. 운영진과 교직원은 함께할 조를 눌러 주세요.</p>' +
+    '<div class="pk"><h3 class="pk-h">ERICA</h3>' + ERICA_TEAMS.map(function(t){ return row(t, false); }).join("") + '</div>' +
+    '<div class="pk"><h3 class="pk-h jj">제주대학교</h3>' + (hasPair() ? jTeams().map(function(t){
+      return '<div class="pk-row"><span class="pk-nm">' + esc(t) + '</span><span class="ab-pick">' + E_UNITS.filter(function(u){ return DAY3_PAIR[u] && DAY3_PAIR[u][0] === t; }).map(function(u){
+        return '<button type="button" class="btn quiet" data-jo="' + joOf(u) + '" data-as="' + esc(t) + '">' + esc(DAY3_PAIR[u][1]) + '</button>'; }).join("") + '</span></div>'; }).join("")
+      : jTeams().map(function(t){ return row(t, true); }).join("")) + '</div></div></section></main>';
+  return h;
+}
+function viewWho(){
+  var et = JO_TEAM, jt = G("tb.jeju"), cur = state ? state.name : (lsGet(LS_LAST) || "");
+  var h = head(PROGRAM, '우리 조 노트북', esc(et) + ' × ' + esc(jt)) + '<main class="wrap"><section aria-labelledby="h-who"><h2 id="h-who">나는 누구인가요</h2><div class="panel">' +
+    noteBox() + '<form id="whoform" class="stack" novalidate><label for="w-name">이름</label><input type="text" id="w-name" maxlength="20" autocomplete="name" value="' + esc(cur) + '">' +
+    '<fieldset class="tbq"><legend>우리 팀</legend><div class="pair">' + [et, jt].map(function(t, n){ var as = lsGet("fieldnote:as"); return '<label class="pick"><input type="radio" name="w-team" value="' + esc(t) + '"' + ((as ? as === t : state && state.team === baseTeam(t)) ? ' checked' : '') + '> ' + esc(t) + ' <span class="hint">' + (n ? "제주대" : "ERICA") + '</span></label>'; }).join("") +
+    '<label class="pick"><input type="radio" name="w-team" value="' + TEAM_ETC + '"' + (state && isGuestTeam(state.team) ? ' checked' : '') + '> 운영진, 교직원</label></div>' +
+    '<label for="w-etc">팀 이름 <span class="hint">운영진, 교직원만</span></label><input type="text" id="w-etc" maxlength="20" autocomplete="off" value="' + esc(state && isGuestTeam(state.team) ? state.team : "") + '"></fieldset>' +
+    '<div><button class="btn" type="submit">들어가기</button></div><p class="hint">ERICA 학생은 필드노트에 쓰던 이름을 그대로 넣어 주세요. 그러면 전에 쓴 기록을 여기서도 꺼내 볼 수 있습니다.' + REPICK + '</p></form></div></section></main>';
+  return h;
+}
+function viewTeamGate(msg){ return head(PROGRAM, '우리 조 노트북', "") + '<main class="wrap"><section><div class="panel stack"><p>' + msg + '</p></div></section></main>'; }
+function viewDay3(){
+  if (MODE === "book") return viewBookDay3();
+  var d = DAYS[2], h = dayHead(d) + '<main class="wrap"><div class="two' + (d3tab === "show" ? ' wide' : '') + '"><div class="stack" style="gap:var(--space-lg)">';
+  if (d3tab === "mates" && !teamOpen) d3tab = "tb";
+  /* 운영진, 교직원은 8개 조를 오가며 볼 수 있어요 */
+  if (MODE === "team" && isGuest()) h += '<nav class="panel stack" aria-label="다른 조 보기"><span class="lbl">운영진, 교직원은 다른 조로 바로 옮겨 볼 수 있습니다</span><div class="ab-pick">' +
+    E_UNITS.map(function(u, i){ return '<button type="button" class="btn quiet' + (i + 1 === JO ? ' on' : '') + '" data-jo="' + (i + 1) + '"' + (i + 1 === JO ? ' aria-current="true"' : '') + '>' + esc(u) + '</button>'; }).join("") + '</div></nav>';
+  h += '<div class="tabs" role="tablist" aria-label="3일차 활동">';
+  tabList().forEach(function(t){ var on = t.id === d3tab; h += '<button type="button" class="tab" role="tab" id="tab-' + t.id + '" aria-controls="pane-' + t.id + '" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-d3tab="' + t.id + '">' + esc(t.name) + '</button>'; });
+  h += '</div>';
+  var tail = '<section class="d3retro">' + retroLink(3) + (MODE === "team" && state ? '<p class="hint">' + esc(state.name) + '(으)로 ' + esc(JO_TEAM) + ' 조에서 쓰는 중입니다. <button class="textbtn" type="button" id="logout">다른 이름으로 접속</button>' + REPICK + '</p>' : '') + '</section></div>' + (d3tab === "show" ? '' : schedule(d)) + '</div></main>';
+  if (d3tab === "mates") return h + viewMates() + tail;
+  var t = D3_TABS.filter(function(x){ return x.id === d3tab; })[0];
+  h += '<section role="tabpanel" id="pane-' + t.id + '" aria-labelledby="tab-' + t.id + '"><div class="tabhead"><h2>' + esc(t.id === "tb" ? "우리 조 궁합 테스트" : t.name) + '</h2><span class="count">' + esc(t.time) + '</span></div>';
+  if (!grp.key) return h + viewLink() + '</section>' + tail;
+  h += t.id === "tb" ? viewTB() : t.id === "res" ? viewRes() : t.id === "lec" ? viewLec() : t.id === "tour" ? viewTour() : t.id === "ws" ? viewWS() : viewShowTab();
+  return h + '</section>' + tail;
+}
+function viewRetro(n){
+  var d = DAYS[n - 1];
+  var h = head(n + '일차 ' + d.date, n + '일차 회고', "") + '<main class="wrap"><section><div class="grid3">';
+  RETRO.forEach(function(f){
+    var q = rq(f, n), id = "r" + n + f.id, hn = f.hint && f.hint[n];
+    h += '<article class="card"><h2 class="ch">' + esc(q) + '</h2><div class="cb">' + (f.photo ? photoBox("r" + n, q) : '') +
+      '<label class="vh" for="' + id + '">' + esc(q) + '</label>' + (hn ? '<p class="hint" id="' + id + 'h">' + esc(hn) + '</p>' : '') +
+      '<textarea id="' + id + '"' + (hn ? ' aria-describedby="' + id + 'h"' : '') + ' data-path="retro.r' + n + '.' + f.id + '">' + esc(getPath("retro.r" + n + "." + f.id)) + '</textarea></div></article>';
+  });
+  h += '</div></section><section><div class="retro-list"><a class="daylink" href="#day' + n + '"><span class="idx">' + n + '</span><span class="t">' + n + '일차 일정과 기록 보기</span><span class="prog">' + esc(d.theme) + '</span></a></div></section></main>';
+  return h;
+}
+
+/* ----- 3일차 팀빌딩: 우리 조 궁합 테스트 ----- */
+function tbMemberName(tb, i){ var m = tb.members[i]; return filled(m.name) ? m.name : (m.school === "jeju" ? "제주대" : "ERICA") + (i % 2 + 1); }
+function tbCharOf(tb, i){
+  var ans = tb.pers["m" + i], c = [0,0,0,0], n = 0;
+  TB_PERS.forEach(function(q){ var v = ans[q.id]; if (v >= 0){ c[v]++; n++; } });
+  if (!n) return -1;
+  var max = Math.max.apply(null, c), tied = [];
+  c.forEach(function(x, k){ if (x === max) tied.push(k); });
+  if (tied.length > 1 && ans.p3 >= 0 && tied.indexOf(ans.p3) >= 0) return ans.p3;
+  return tied[0];
+}
+function tbMissing(tb){
+  var miss = [];
+  TB_PROJ.forEach(function(q, qi){ if (!(tb.proj[q.id + "_j"] >= 0) || !(tb.proj[q.id + "_e"] >= 0)) miss.push("프로젝트 " + (qi + 1) + "번"); });
+  return miss;
+}
+function tbResult(tb){
+  var P = tb.proj;
+  if (!(P.find_j >= 0 && P.find_e >= 0 && P.how_j >= 0 && P.how_e >= 0)) return null;
+  var ty = TB_TYPES[(P.find_j === P.find_e ? 0 : 2) + (P.how_j === P.how_e ? 0 : 1)];
+  var badges = [];
+  TB_PROJ.forEach(function(q){ if (!q.type && P[q.id + "_j"] >= 0 && P[q.id + "_j"] === P[q.id + "_e"]) badges.push(q.same + ": " + q.opts[P[q.id + "_j"]].replace(/ \(.*\)$/, "")); });
+  var mem = [], cnt = [0,0,0,0];
+  [0,1,2,3].forEach(function(i){ var c = tbCharOf(tb, i); if (c >= 0){ cnt[c]++; mem.push({ name:tbMemberName(tb, i), ch:TB_CHARS[c] }); } });
+  var combo = "";
+  if (mem.length){
+    var max = Math.max.apply(null, cnt), tops = [];
+    cnt.forEach(function(x, k){ if (x === max) tops.push(k); });
+    if (max === 1) combo = mem.length === 4 ? TB_SOLO.all : "고루 섞인 조: 캐릭터가 겹치지 않아 서로 배울 점이 많은 조";
+    else if (tops.length === 1) combo = TB_SOLO[TB_CHARS[tops[0]].id];
+    else combo = TB_CHARS[tops[0]].name + " 둘, " + TB_CHARS[tops[1]].name + " 둘: " + TB_PAIR[TB_CHARS[tops[0]].id + "+" + TB_CHARS[tops[1]].id];
+  }
+  var missing = mem.length === 4 ? TB_CHARS.filter(function(c, k){ return !cnt[k]; }).map(function(c){ return TB_MISSING[c.id]; }) : [];
+  return { type:ty, badges:badges, members:mem, combo:combo, missing:missing };
+}
+/* ----- 3일차 조 페이지: 조원 4명이 같은 기록을 봐요 ----- */
+/* 조 기록은 칸마다 따로 저장하고, 나중에 고친 칸이 이겨요. 투어 중에는 몇 초마다 새로 불러와요 */
+var grp = { key:"", f:{}, pend:{}, pushT:null, pushing:false, again:false, dirty:false, finding:false, pulled:false };
+var gph = {}, gphBusy = {};
+function isJeju(){ return !!state && TEAMS.indexOf(state.team) >= 0; }
+function gOf(t){ return keyOf("조 " + t); }
+function gLS(){ return "fieldnote:group:" + grp.key; }
+function G(p){ var x = grp.f[p]; return x && x.v != null ? x.v : ""; }
+function gnum(p){ var v = G(p); return typeof v === "number" ? v : -1; }
+function gsave(){ if (grp.key) lsSet(gLS(), JSON.stringify({ f:grp.f, pend:grp.pend })); }
+function gload(){
+  grp.f = {}; grp.pend = {};
+  var raw = lsGet(gLS());
+  if (raw){ try { var o = JSON.parse(raw); if (o && typeof o.f === "object") grp.f = o.f; if (o && typeof o.pend === "object") grp.pend = o.pend; } catch(e){} }
+}
+function gset(p, v){
+  if (!grp.key) return;
+  var x = { v:v, t:Date.now(), by:state ? state.name : "" };
+  grp.f[p] = x; grp.pend[p] = x; gsave();
+  clearTimeout(grp.pushT); grp.pushT = setTimeout(gpush, 800);
+  if (!remote) toast("자동 저장됨 " + hhmm());
+}
+function gmerge(rf){
+  var ch = [];
+  Object.keys(rf || {}).forEach(function(p){
+    var r = rf[p];
+    if (!r || typeof r !== "object" || grp.pend[p]) return;
+    var l = grp.f[p];
+    if (!l || (Number(r.t) || 0) > (Number(l.t) || 0)){ grp.f[p] = r; ch.push(p); }
+  });
+  if (ch.length){ gsave(); grefresh(ch); }
+}
+function gpush(){
+  clearTimeout(grp.pushT); grp.pushT = null;
+  if (!remote || !grp.key) return;
+  if (grp.pushing){ grp.again = true; return; }
+  if (!Object.keys(grp.pend).length) return;
+  grp.pushing = true;
+  var k = grp.key, sent = JSON.parse(JSON.stringify(grp.pend));
+  api("gSet", { key:k, changes:sent })
+    .then(function(j){
+      if (k !== grp.key) return;
+      Object.keys(sent).forEach(function(p){ if (grp.pend[p] && grp.pend[p].t === sent[p].t) delete grp.pend[p]; });
+      gsave(); gmerge(j.fields); toast("조 기록 저장됨 " + hhmm());
+    })
+    .catch(function(){ toast("이 기기에만 저장됨 " + hhmm() + ", 연결되면 다시 올려요", true); })
+    .then(function(){ grp.pushing = false; if (grp.again){ grp.again = false; gpush(); } });
+}
+function gpull(){
+  if (!remote || !grp.key) return Promise.resolve();
+  var k = grp.key;
+  return api("gGet", { key:k }).then(function(j){
+    if (k !== grp.key) return;
+    var first = !grp.pulled; grp.pulled = true;
+    gmerge(j.fields);
+    if (first && MODE === "team") keepScroll();
+    if (Object.keys(grp.pend).length) gpush();
+  }).catch(function(){});
+}
+function glink(k){
+  if (grp.key === k) return Promise.resolve();
+  grp.key = k; gload();
+  return remote ? gpull() : Promise.resolve();
+}
+function gseed(){
+  if (!grp.key || !state) return;
+  if (freshKey && freshKey === key){ setTimeout(function(){ gseed(); if (route() === "day3") safeRender(); }, 1200); return; } /* 이름 확인이 끝난 뒤에 조에 이름을 올려요 */
+  var me = myPid();
+  if (G("u." + me + ".nm") !== state.name) gset("u." + me + ".nm", state.name);
+  if (G("u." + me + ".sc") !== (isJeju() ? "j" : "e")) gset("u." + me + ".sc", isJeju() ? "j" : "e");
+  if (isGuest()) return;
+  /* 조 이름표(tb.erica, tb.jeju)는 "안샷 A"처럼 자리까지 붙어 있어요. 팀이 같으면 건드리지 않습니다 */
+  var sd = isJeju() ? "jeju" : "erica", slots = isJeju() ? ["tb.m2","tb.m3"] : ["tb.m0","tb.m1"];
+  if (baseTeam(G("tb." + sd)) !== state.team) gset("tb." + sd, state.team);
+  if (slots.every(function(k){ return G(k) !== state.name; })){ var free = slots.filter(function(k){ return !filled(G(k)); })[0]; if (free) gset(free, state.name); }
+}
+function ginit(){
+  if (!state || MODE === "team" || MODE === "book") return;
+  if (isGuest()){ var gm = lsGet("fieldnote:gof:" + key); if (gm && !grp.key) glink(gm).then(function(){ if (route() === "day3") safeRender(); }); return; }
+  if (!isJeju()){ glink(gOf(state.team)).then(function(){ gseed(); if (route() === "day3") safeRender(); }); return; }
+  var mine = lsGet("fieldnote:gof:" + key);
+  if (mine && !grp.key) glink(mine).then(function(){ if (route() === "day3") safeRender(); });
+  if (!remote || grp.finding) return;
+  grp.finding = true;
+  api("gFind", { jeju:state.team }).then(function(j){
+    if (j.key && /^n[0-9a-f]+$/.test(j.key) && j.key !== grp.key){
+      lsSet("fieldnote:gof:" + key, j.key);
+      glink(j.key).then(function(){ gseed(); if (route() === "day3") safeRender(); });
+    }
+  }).catch(function(){}).then(function(){ grp.finding = false; });
+}
+function greset(){ grp.key = ""; grp.f = {}; grp.pend = {}; }
+function typing(){ var a = document.activeElement; return !!a && !!a.matches && a.matches("input[type=text], textarea") && document.getElementById("app").contains(a); }
+function safeRender(){ if (typing()){ grp.dirty = true; return; } keepScroll(); }
+function grefresh(ch){
+  if (route() !== "day3" && route() !== "admin") return;
+  if (typing()){
+    var a = document.activeElement;
+    document.querySelectorAll("[data-g]").forEach(function(el){ var p = el.getAttribute("data-g"); if (el !== a && ch.indexOf(p) >= 0 && "value" in el) el.value = G(p); });
+    grp.dirty = true; return;
+  }
+  keepScroll();
+}
+setInterval(function(){
+  if (!state || document.hidden || route() !== "day3") return;
+  if (grp.key) gpull(); else if (isJeju()) ginit();
+}, 8000);
+setInterval(function(){ if (MODE === "team" && !state && grp.key && !document.hidden) gpull(); }, 8000);
+
+/* 조 사진 */
+function gphCacheKey(gk, sl){ return "fieldnote:gphoto:" + gk + ":" + sl; }
+function gphGet(gk, sl){
+  var c = gph[gk + "|" + sl];
+  if (c) return c;
+  var raw = lsGet(gphCacheKey(gk, sl));
+  if (raw){ try { var o = JSON.parse(raw); if (o && PHOTO_RE.test(o.url || "")){ gph[gk + "|" + sl] = o; return o; } } catch(e){} }
+  return null;
+}
+function gphImg(gk, sl, ts, alt){
+  if (!ts) return "";
+  var c = gphGet(gk, sl);
+  if (c && c.ts >= ts) return '<img src="' + c.url + '" alt="' + esc(alt) + '">';
+  return '<span class="gph-wait" data-gk="' + esc(gk) + '" data-gs="' + sl + '" data-gt="' + ts + '" data-ga="' + esc(alt) + '">사진 불러오는 중</span>';
+}
+function gloadPhotos(root){
+  if (!remote || !root) return;
+  root.querySelectorAll("[data-gs]").forEach(function(el){
+    var gk = el.getAttribute("data-gk"), sl = el.getAttribute("data-gs"), ts = Number(el.getAttribute("data-gt")) || 0, id = gk + "|" + sl;
+    if (gphBusy[id]) return;
+    gphBusy[id] = true;
+    api("photoGet", { key:gk, slot:sl }).then(function(d){
+      if (!PHOTO_RE.test(d.url || "")) throw 0;
+      var o = { ts:Number(d.ts) || ts, url:d.url };
+      gph[id] = o;
+      if (gk === grp.key) lsSet(gphCacheKey(gk, sl), JSON.stringify(o));
+      document.querySelectorAll('[data-gs="' + sl + '"][data-gk="' + gk + '"]').forEach(function(w){ w.outerHTML = '<img src="' + o.url + '" alt="' + esc(w.getAttribute("data-ga") || "") + '">'; });
+    }).catch(function(){ el.textContent = "사진을 불러오지 못했어요"; }).then(function(){ gphBusy[id] = false; });
+  });
+}
+function gAddPhoto(i, file){ gPutPhoto("u" + myPid() + "-" + i, "u." + myPid() + "." + i + ".ph", file); }
+function gPutPhoto(sl, path, file){
+  var gk = grp.key;
+  toast("사진 넣는 중");
+  compress(file).then(function(url){
+    if (gk !== grp.key) return;
+    var o = { ts:Date.now(), url:url };
+    gph[gk + "|" + sl] = o; lsSet(gphCacheKey(gk, sl), JSON.stringify(o));
+    gset(path, o.ts);
+    keepScroll();
+    if (remote){ if (lsGet(gphCacheKey(gk, sl))) phqAdd(gk, sl, o.ts, gphCacheKey(gk, sl)); else api("photoSet", { key:gk, slot:sl, ts:o.ts, url:url }).catch(function(){ toast("사진을 서버에 올리지 못했어요. 다시 넣어 주세요", true); }); }
+  }).catch(function(){ toast("이 사진은 넣을 수 없어요. 다른 사진으로 해 주세요", true); });
+}
+function gDelPhoto(i){ gDropPhoto("u" + myPid() + "-" + i, "u." + myPid() + "." + i + ".ph"); }
+function gDropPhoto(sl, path){
+  delete gph[grp.key + "|" + sl]; lsDel(gphCacheKey(grp.key, sl));
+  gset(path, 0);
+  if (remote) api("photoDel", { key:grp.key, slot:sl }).catch(function(){});
+  keepScroll();
+}
+
+/* 조 기록을 궁합 테스트 모양으로 */
+function tbFromGet(get){
+  var tb = tbBlank(), num = function(p){ var v = get(p); return typeof v === "number" ? v : -1; };
+  tb.name = String(get("tb.name") || ""); tb.erica = String(get("tb.erica") || ""); tb.jeju = String(get("tb.jeju") || "");
+  [0,1,2,3].forEach(function(i){ tb.members[i].name = String(get("tb.m" + i) || ""); });
+  TB_PROJ.forEach(function(q){ ["j","e"].forEach(function(sd){ var v = num("p." + q.id + "_" + sd); if (v >= 0) tb.proj[q.id + "_" + sd] = v; }); });
+  TB_PERS.forEach(function(q){ [0,1,2,3].forEach(function(i){ var v = num("s." + q.id + ".m" + i); if (v >= 0) tb.pers["m" + i][q.id] = v; }); });
+  tb.shown = get("tb.shown") === 1;
+  return tb;
+}
+function tbNow(){ return tbFromGet(G); }
+function josaRo(w){ var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; if (c < 0 || c > 11171) return "로"; var t = c % 28; return (t === 0 || t === 8) ? "로" : "으로"; }
+function josaGa(w){ var c = String(w).charCodeAt(String(w).length - 1) - 0xAC00; return (c >= 0 && c <= 11171 && c % 28) ? "이" : "가"; }
+function gapIdx(sd, get){ get = get || G; var v = String(get("hw." + sd + ".kind")); if (/^[0-4]$/.test(v)) return Number(v); var st = tbFromGet(get).proj["stuck_" + sd]; return st >= 0 && st < 4 ? st : -1; }
+function gapOf(sd, get){ var n = gapIdx(sd, get); return n >= 0 ? GAPS[n] : null; }
+function joOf(u){ return E_UNITS.indexOf(u) + 1; }
+function teamUrl(u){ return "team.html?jo=" + joOf(u); }
+function parseJo(){
+  var m = /[?&]jo=([1-9])/.exec(location.search) || /^#jo([1-9])$/.exec(location.hash);
+  var n = m ? Number(m[1]) : Number(lsGet("fieldnote:jo")) || 0;
+  if (n >= 1 && n <= E_UNITS.length){ lsSet("fieldnote:jo", String(n)); return n; }
+  return 0;
+}
+function startTeam(n){
+  JO = n; JO_TEAM = n ? E_UNITS[n - 1] : "";
+  if (n) lsSet("fieldnote:jo", String(n)); else lsDel("fieldnote:jo");
+  greset(); grp.pulled = false;
+  if (JO) glink(gOf(JO_TEAM)).then(function(){ assumePair(); if (memberOK()) gseed(); render(); });
+  render();
+}
+/* 서버 주소(API_URL)가 비어 있을 때는 짝이 정해졌다고 보고 바로 열어요. 서버를 연결하면 운영진이 정한 짝을 따릅니다 */
+function assumePair(){
+  if (!JO) return;
+  var pr = DAY3_PAIR[JO_TEAM];
+  if (pr){
+    if (G("tb.jeju") === pr[0] && G("tb.erica") === JO_TEAM) return;
+    var tt = Date.now();
+    [["tb.erica", JO_TEAM], ["tb.jeju", pr[0]]].forEach(function(kv){ var x = { v:kv[1], t:tt, by:"운영진" }; grp.f[kv[0]] = x; grp.pend[kv[0]] = x; });
+    gsave(); return;
+  }
+  if (remote || filled(G("tb.jeju"))) return;
+  var t = Date.now();
+  ["erica","jeju"].forEach(function(k, n){ var x = { v:n ? jUnits()[(JO - 1) % jUnits().length] : JO_TEAM, t:t, by:"운영진" }; grp.f["tb." + k] = x; grp.pend["tb." + k] = x; });
+  gsave();
+}
+function memberOK(){ return !!state && (state.team === baseTeam(JO_TEAM) || (filled(G("tb.jeju")) && state.team === baseTeam(G("tb.jeju"))) || isGuestTeam(state.team)); }
+/* 제주대 자리를 누르면 운영진이 정한 짝을 찾아 그 조로 들어가요 */
+function pickJeju(u){
+  lsSet("fieldnote:as", u);
+  if (!remote){ startTeam(jUnits().indexOf(u) % E_UNITS.length + 1); return; }
+  toast("우리 조를 찾는 중");
+  api("gFind", { jeju:u }).then(function(j){
+    var n = 0; E_UNITS.forEach(function(e, i){ if (j.key && gOf(e) === j.key) n = i + 1; });
+    if (!n){ toast(u + " 자리의 조가 아직 정해지지 않았어요. 운영진이 정한 뒤 다시 눌러 주세요", true); return; }
+    toast(""); startTeam(n);
+  }).catch(function(){ toast("서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요", true); });
+}
+function wayLine(sd, get){
+  var P = tbFromGet(get || G).proj, f = P["find_" + sd], w = P["how_" + sd];
+  if (!(f >= 0 && w >= 0)) return "";
+  var fq = TB_PROJ.filter(function(q){ return q.id === "find"; })[0], hq = TB_PROJ.filter(function(q){ return q.id === "how"; })[0];
+  var a = fq.opts[f].replace(/ \(.*\)$/, ""), b = hq.opts[w].replace(/ \(.*\)$/, "");
+  return a + josaRo(a) + " 지역 문제를 찾고, " + b + josaRo(b) + " 풀었습니다.";
+}
+function sideName(sd, get){ get = get || G; return sd === "e" ? (get("tb.erica") || "ERICA") : (get("tb.jeju") || "제주대"); }
+/* 미션 기록: 사람마다 따로 쌓여요 (u.<사람>.<번호>.…) */
+function fval(f, p){ var x = f[p]; return x && x.v != null ? x.v : ""; }
+function pidOf(k){ var h = 5381; for (var i = 0; i < k.length; i++) h = ((h * 33) ^ k.charCodeAt(i)) >>> 0; return h.toString(36); }
+function myPid(){ return pidOf(key || ""); }
+function people(f){
+  var out = [];
+  Object.keys(f).forEach(function(k){ var m = k.match(/^u\.([a-z0-9]+)\.nm$/); if (m && filled(String(f[k].v || ""))) out.push({ id:m[1], name:String(f[k].v), jeju:fval(f, "u." + m[1] + ".sc") === "j" }); });
+  return out.sort(function(a, b){ return a.jeju === b.jeju ? a.name.localeCompare(b.name, "ko") : (a.jeju ? 1 : -1); });
+}
+function entriesOf(f, p, withGone){
+  var n = Math.min(MISSION_MAX, Number(fval(f, "u." + p + ".n")) || 0), out = [];
+  for (var i = 1; i <= n; i++){
+    var b = "u." + p + "." + i + ".", gone = fval(f, b + "x") === 1;
+    if (gone && !withGone) continue;
+    out.push({ p:p, i:i, gone:gone, k:String(fval(f, b + "k")), tx:String(fval(f, b + "tx")), pl:String(fval(f, b + "pl")), inn:String(fval(f, b + "in")), ph:Number(fval(f, b + "ph")) || 0 });
+  }
+  return out;
+}
+function entryDone(e){ return filled(e.tx) || filled(e.inn) || e.ph > 0; }
+function allEntries(f){ var out = []; people(f).forEach(function(pp){ entriesOf(f, pp.id).forEach(function(e){ if (entryDone(e)){ e.name = pp.name; e.jeju = pp.jeju; out.push(e); } }); }); return out; }
+function bingo(f){
+  var ps = people(f), g = ps.map(function(pp){ var es = entriesOf(f, pp.id).filter(entryDone); return MISSIONS.map(function(m){ return es.some(function(e){ return e.k === m.id; }); }); });
+  var lines = 0, stamps = 0;
+  g.forEach(function(r){ r.forEach(function(x){ if (x) stamps++; }); if (r.every(Boolean)) lines++; });
+  if (ps.length >= 2) MISSIONS.forEach(function(_, c){ if (g.every(function(r){ return r[c]; })) lines++; });
+  if (ps.length === MISSIONS.length){ if (g.every(function(r, i){ return r[i]; })) lines++; if (g.every(function(r, i){ return r[MISSIONS.length - 1 - i]; })) lines++; }
+  return { ps:ps, g:g, lines:lines, stamps:stamps };
+}
+function gin(p, label, id, one, max){
+  if (one) return '<label for="' + id + '">' + esc(label) + '</label><input type="text" id="' + id + '" maxlength="' + (max || 80) + '" autocomplete="off" data-g="' + p + '" value="' + esc(G(p)) + '">';
+  return '<label for="' + id + '">' + esc(label) + '</label><textarea id="' + id + '"' + (max ? ' maxlength="' + max + '"' : '') + ' data-g="' + p + '">' + esc(G(p)) + '</textarea>';
+}
+
+/* 아직 조가 안 이어진 제주대 학생 */
+function viewLink(){
+  var h = '<div class="panel stack"><p><b>아직 우리 조가 연결되지 않았어요.</b></p>' + (isGuest() ? '<p class="hint">함께할 조의 ERICA 팀을 고르면 그 조 화면으로 들어갑니다.</p><label for="lk-erica">함께할 조</label>' :
+    '<p class="hint">ERICA 짝꿍 팀 기기에서 팀빌딩 탭의 제주대 팀을 ' + esc(state.team) + '(으)로 고르면 자동으로 이어집니다. 바로 잇고 싶으면 짝꿍 ERICA 팀을 골라 주세요.</p><label for="lk-erica">짝꿍 ERICA 팀</label>') + '<select id="lk-erica"><option value="">팀 고르기</option>';
+  ERICA_TEAMS.forEach(function(t){ h += '<option value="' + esc(t) + '">' + esc(t) + '</option>'; });
+  return h + '</select><div><button type="button" class="btn" data-glink>우리 조 열기</button></div></div>';
+}
+
+/* 탭 1. 팀빌딩 */
+function viewTB(){
+  var tb = tbNow(), h = "", me = isJeju() ? "j" : "e";
+  var inp = function(i, label){ return '<div class="stack">' + gin("tb.m" + i, label, "tb-m" + i, true, 20) + '</div>'; };
+  var side = function(sd){
+    var cur = sd === "e" ? tb.erica : tb.jeju, list = sd === "e" ? E_UNITS : jUnits();
+    if (sd === me || filled(cur)) return '<div class="stack"><span class="lbl">' + (sd === "e" ? "ERICA" : "제주대") + '</span><p class="fixed">' + esc(cur || state.team) + '</p></div>';
+    var x = '<div class="stack"><label for="tb-' + sd + '">' + (sd === "e" ? "ERICA" : "제주대") + '</label><select id="tb-' + sd + '" data-g="tb.' + (sd === "e" ? "erica" : "jeju") + '"><option value="">팀 고르기</option>';
+    list.forEach(function(t){ x += '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; });
+    return x + '</select></div>';
+  };
+  h += '<p class="hint">시작하기 전에 팀마다 1분씩 프로젝트를 말로 소개해 주세요. 어느 지역에서 누구의 문제를 다뤘고, 무엇을 해 봤는지 이야기하면 됩니다.</p>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 조</h3><div class="cb">' +
+    gin("tb.name", "새 팀명", "tb-name", true, 40) +
+    '<p class="hint">두 팀 이름을 섞거나 제주어와 안산의 단어를 하나씩 붙여 보세요. 결과를 본 뒤에 정해도 괜찮습니다.</p>' +
+    '<div class="pair">' + side("e") + side("j") + '</div>' +
+    '<div class="pair">' + inp(0, "ERICA 멤버 1") + inp(1, "ERICA 멤버 2") + '</div>' +
+    '<div class="pair">' + inp(2, "제주대 멤버 1") + inp(3, "제주대 멤버 2") + '</div>' +
+    '<div class="pair"><div class="stack">' + gin("tb.pe", (tb.erica || "ERICA") + " 프로젝트 한 줄", "tb-pe", true, 80) + '</div><div class="stack">' + gin("tb.pj", (tb.jeju || "제주대") + " 프로젝트 한 줄", "tb-pj", true, 80) + '</div></div>' +
+    '<p class="hint">예) 고잔동 상가 골목의 빈 점포 문제를 상인 인터뷰와 골목 지도로 풀어 보는 중</p></div></article>';
+  var jl = tb.jeju || "제주대", el = tb.erica || "ERICA";
+  h += '<article class="card"><h3 class="ch"><span class="idx">2</span>우리 프로젝트는</h3><div class="cb">' +
+    '<p class="hint">선택지마다 <span class="mk mj on sm">' + esc(jl) + '</span> <span class="mk me on sm">' + esc(el) + '</span> 표시가 있습니다. 팀마다 하나씩 눌러 주세요. 두 팀이 같은 답을 골라도 괜찮아요.</p>';
+  TB_PROJ.forEach(function(q, qi){
+    var j = tb.proj[q.id + "_j"], e = tb.proj[q.id + "_e"], same = j >= 0 && j === e;
+    h += '<fieldset class="tbq"><legend>' + (qi + 1) + '. ' + esc(q.q) + (same ? ' <span class="same">같아요</span>' : '') + '</legend><div class="tbrows">';
+    q.opts.forEach(function(o, k){
+      var oj = j === k, oe = e === k;
+      h += '<div class="tbrow' + (oj || oe ? ' on' : '') + '"><span class="tbt">' + esc(o) + '</span><span class="tbmk">' +
+        '<button type="button" class="mk mj" data-tbp="' + q.id + '|j|' + k + '" aria-pressed="' + oj + '" aria-label="' + esc(jl + ": " + o) + '">' + esc(jl) + '</button>' +
+        '<button type="button" class="mk me" data-tbp="' + q.id + '|e|' + k + '" aria-pressed="' + oe + '" aria-label="' + esc(el + ": " + o) + '">' + esc(el) + '</button></span></div>';
+    });
+    h += '</div></fieldset>';
+  });
+  h += '</div></article>';
+  var miss = tbMissing(tb), r = tbResult(tb);
+  h += '<div class="panel stack">' + (miss.length ? '<p class="hint">아직 남은 문항: ' + esc(miss.join(", ")) + '</p>' : '<p class="hint">모든 문항을 골랐습니다. 다 같이 보면서 결과를 열어 주세요.</p>') +
+    (r && miss.length ? '<p class="hint">1번과 3번만으로도 결과를 볼 수 있습니다.</p>' : '') +
+    '<div><button type="button" class="btn" data-tbshow' + (r ? '' : ' disabled') + '>결과 보기</button></div></div>';
+  return h;
+}
+function resultCard(tb, r){
+  var h = '<div class="rcard"><p class="rover">' + esc(tb.name || "우리 조") + '의 유형은</p><p class="rname"><span class="mark">' + esc(r.type.name) + '</span></p><p class="rline">' + esc(r.type.line) + '</p>';
+  if (r.badges.length) h += '<div class="rbadges">' + r.badges.map(function(b){ return '<span class="badge on">' + esc(b) + '</span>'; }).join("") + '</div>';
+  if (r.combo){
+    var ci = r.combo.indexOf(": ");
+    h += '<div class="rsec"><span class="rt">조 캐릭터</span><p class="rcombo">' + (ci > 0 ? '<b>' + esc(r.combo.slice(0, ci)) + '</b> ' + esc(r.combo.slice(ci + 2)) : esc(r.combo)) + '</p><ul class="rmem">' +
+      r.members.map(function(m){ return '<li><span>' + esc(m.name) + '</span><b>' + esc(m.ch.name) + '</b><small>' + esc(m.ch.line) + '</small></li>'; }).join("") + '</ul></div>';
+  }
+  if (r.missing.length) h += '<div class="rsec"><span class="rt">균형 한마디</span>' + r.missing.map(function(x){ return '<p>' + esc(x) + '</p>'; }).join("") + '</div>';
+  return h + '<div class="rsec"><span class="rt">오늘 해볼 질문</span><p class="rask">' + esc(r.type.ask) + '</p></div></div>';
+}
+
+/* 탭 2. 우리 조 결과 + 남은 숙제 + 공통점 */
+function viewRes(){
+  var tb = tbNow(), r = tbResult(tb), h = "";
+  h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 조 유형</h3><div class="cb" id="tb-result">';
+  if (tb.shown && r) h += resultCard(tb, r) + '<div><button type="button" class="textbtn" data-d3tab="tb">문항으로 돌아가 고치기</button></div>';
+  else h += '<p class="hint">팀빌딩 탭에서 문항을 고르고 결과 보기를 누르면 여기에 결과가 나타납니다.</p><div><button type="button" class="btn quiet" data-d3tab="tb">팀빌딩 탭으로</button></div>';
+  h += '</div></article>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">2</span>우리 방식에서 아직 못 찾은 답</h3><div class="cb">' +
+    '<p class="hint">팀마다 한 줄씩만 적어 주세요. 워크숍에서 처방을 받을 질문이 됩니다.</p>';
+  ["e","j"].forEach(function(sd){
+    var way = wayLine(sd);
+    h += '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '"><span class="lbl">' + esc(sideName(sd)) + '</span>' +
+      (way ? '<p class="hint">' + esc(sideName(sd) + " 팀은 " + way) + '</p>' : '') +
+      gin("hw." + sd + ".q", "아직 답을 못 찾은 것 한 줄", "hw-" + sd + "-q", true, 80) + '</div>';
+  });
+  h += '</div></article>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>우리 두 팀의 공통점 <span class="dn">선택</span></h3><div class="cb">' +
+    '<p class="hint">시간이 남으면 적어 주세요. 모자라면 투어를 마치고 점심 먹으면서 이야기해 봐도 괜찮습니다.</p>';
+  if (r && r.badges.length) h += '<div class="rbadges"><span class="hint">힌트</span>' + r.badges.map(function(b){ return '<span class="badge on">' + esc(b) + '</span>'; }).join("") + '</div>';
+  h += gin("cm.point", "우리의 공통점", "cm-p") + '</div></article>';
+  h += '<div class="panel stack"><p><b>투어 나가기 전에</b></p><p class="hint">원도심 투어에서는 1, 2일차 필드노트처럼 들으면서 라운딩 투어 탭에 간단히 적어 주세요. 한 곳에서 한 줄, 사진 한 장이면 충분합니다. 조원이 남긴 기록은 워크숍에서 서로 볼 수 있습니다.</p>' +
+    '<div class="ab-pick"><button type="button" class="btn" data-d3tab="lec">특강으로</button><button type="button" class="btn quiet" data-d3tab="tour">라운딩 투어로</button></div></div>';
+  return h;
+}
+
+/* 탭 3. 특강 메모 */
+function lecOthers(f, me){
+  var out = [];
+  people(f).forEach(function(pp){
+    if (pp.id === me) return;
+    var rows = LEC_QS.map(function(q){ var v = String(fval(f, "lec." + pp.id + "." + q.id) || ""); return filled(v) ? '<div class="qa"><span class="q">' + esc(q.q) + '</span><p>' + esc(v) + '</p></div>' : ''; }).join("");
+    if (rows) out.push('<div class="lec-p"><b class="tn ' + (pp.jeju ? "mj" : "me") + '">' + esc(pp.name) + '</b>' + rows + '</div>');
+  });
+  return out;
+}
+function viewLec(){
+  var me = myPid(), h = qBar(), others = lecOthers(grp.f, me);
+  h += '<section class="card" aria-labelledby="h-lec"><h3 class="ch" id="h-lec"><span class="idx">1</span>내 특강 메모</h3><div class="cb">' +
+    '<p class="hint">원도심과 엘피피, 주도적마을 이야기를 들으며 각자 적어 주세요. 한두 줄이어도 괜찮습니다. 여기 적은 것은 워크숍 2단계에서 다시 보입니다.</p>';
+  LEC_QS.forEach(function(q){ h += gin("lec." + me + "." + q.id, q.q, "lec-" + q.id, false, 200).replace('<textarea', '<p class="hint" id="lec-' + q.id + 'h">' + esc(q.hint) + '</p><textarea aria-describedby="lec-' + q.id + 'h"'); });
+  h += '</div></section>';
+  h += '<section class="card" aria-labelledby="h-lec2"><h3 class="ch" id="h-lec2"><span class="idx">2</span>조원들이 적은 것 <span class="dn">' + others.length + '명</span></h3><div class="cb">' +
+    (others.length ? others.join("") : '<p class="hint">아직 다른 조원이 적은 게 없어요.</p>') +
+    '<p class="hint">투어를 나가기 전에 서로 적은 것을 한 번 훑어보고, 오늘 꼭 확인할 것을 하나 정해 두면 좋습니다.</p></div></section>';
+  h += '<div><button type="button" class="btn" data-d3tab="tour">라운딩 투어로</button></div>';
+  return h;
+}
+
+/* 질문 카드 3장: 투어에서 계속 보여요 */
+function qList(get){
+  get = get || G;
+  return [
+    { id:"e", label:sideName("e", get) + josaGa(sideName("e", get)) + " 못 찾은 답", q:get("hw.e.q"), sub:(gapOf("e", get) || {}).name || "", pr:get("tb.pe") },
+    { id:"j", label:sideName("j", get) + josaGa(sideName("j", get)) + " 못 찾은 답", q:get("hw.j.q"), sub:(gapOf("j", get) || {}).name || "", pr:get("tb.pj") },
+    { id:"c", label:"우리의 공통점", q:get("cm.point"), sub:get("cm.want") }
+  ];
+}
+function qBar(){
+  return '<div class="qbar" role="list">' + qList().map(function(q){
+    return '<div class="qc q-' + q.id + '" role="listitem"><span class="ql">' + esc(q.label) + '</span><p class="qq">' + (filled(q.q) ? esc(q.q) : '<span class="hint">아직 비어 있습니다. 우리 조 결과 탭에서 적어 주세요.</span>') + '</p>' + (filled(q.sub) && q.id !== "c" ? '<span class="hint">' + esc(q.sub) + '</span>' : '') + (filled(q.pr) ? '<span class="hint">프로젝트: ' + esc(q.pr) + '</span>' : '') + '</div>';
+  }).join("") + '</div>';
+}
+function entrySlot(e){ return "u" + e.p + "-" + e.i; }
+function entryRead(e, gk){
+  return '<li>' + (e.ph ? '<div class="cth">' + gphImg(gk, entrySlot(e), e.ph, e.pl || "미션 사진") + '</div>' : '') +
+    '<div class="ctx"><b class="tn ' + (e.jeju ? "mj" : "me") + '">' + esc(e.name || "") + '</b>' + (filled(e.pl) ? '<span class="hint">' + esc(e.pl) + '</span>' : '') + (filled(e.tx) ? '<p>' + esc(e.tx) + '</p>' : '') + (filled(e.inn) ? '<p class="hint">우리 프로젝트에 비춰 보면: ' + esc(e.inn) + '</p>' : '') + '</div></li>';
+}
+function boardHTML(f, bg){
+  bg = bg || bingo(f);
+  if (!bg.ps.length) return '<p class="hint">아직 도장판에 올라온 사람이 없어요.</p>';
+  var h = '<div class="tscroll"><table class="board"><caption class="vh">조 도장판: 사람별 미션 완료 여부</caption><thead><tr><th scope="col">이름</th>' + MISSIONS.map(function(m){ return '<th scope="col">' + esc(m.name) + '</th>'; }).join("") + '</tr></thead><tbody>';
+  bg.ps.forEach(function(pp, r){
+    h += '<tr><th scope="row"><b class="tn ' + (pp.jeju ? "mj" : "me") + '">' + esc(pp.name) + '</b></th>' + bg.g[r].map(function(on){ return '<td><span class="st' + (on ? ' on">찍음' : '"><span class="vh">아직</span>') + '</span></td>'; }).join("") + '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+
+function spotSelect(id, path, cur){
+  var known = false, opt = function(v, t){ if (v === cur) known = true; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; };
+  var h = '<select id="' + id + '" data-g="' + path + '">' + opt("", "고르기");
+  TOUR_SPOTS.forEach(function(g){ h += '<optgroup label="' + esc(g.group) + '">' + g.list.map(function(x){ return opt(x[0], x[1] ? x[0] + " (" + x[1] + ")" : x[0]); }).join("") + '</optgroup>'; });
+  h += opt(SPOT_ETC, SPOT_ETC);
+  if (!known && filled(cur)) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+  return h + '</select>';
+}
+
+/* 탭 3. 라운딩 투어: 각자 미션 4개, 조 도장판 16칸 */
+function viewTour(){
+  var me = myPid(), mine = entriesOf(grp.f, me, true), h = qBar(), live = mine.filter(function(e){ return !e.gone; });
+  h += '<section class="card" aria-labelledby="h-mine"><h3 class="ch" id="h-mine"><span class="idx">1</span>내 투어 기록</h3><div class="cb"><p class="hint">1, 2일차 필드노트처럼 투어를 들으며 간단히 적어 주세요. 들른 곳마다 한 줄이면 충분하고, 사진을 남기면 발표 화면에 넣을 수 있습니다. <button type="button" class="textbtn" data-gpull>새로 불러오기</button></p>';
+  if (live.length) h += '<ol class="clues-in">' + live.map(function(e){
+    var b = "u." + me + "." + e.i + ".";
+    return '<li class="clue"><div class="clue-ph"><input class="vh" type="file" accept="image/*" id="ep' + e.i + '" data-gphoto="' + e.i + '">' +
+      (e.ph ? gphImg(grp.key, entrySlot(e), e.ph, "투어 사진") + '<div class="clue-phact"><label class="textbtn" for="ep' + e.i + '">바꾸기</label><button type="button" class="textbtn" data-gdelphoto="' + e.i + '">사진 빼기</button></div>' : '<label class="ph-empty sm" for="ep' + e.i + '">사진</label>') + '</div>' +
+      '<div class="clue-body"><label for="e' + e.i + 'pl">장소</label>' + spotSelect("e" + e.i + "pl", b + "pl", e.pl) +
+      gin(b + "tx", "본 것과 들은 것", "e" + e.i + "tx", true, 140) + gin(b + "in", "우리 프로젝트에 비춰 본 것 (선택)", "e" + e.i + "in", true, 140) +
+      '<div><button type="button" class="textbtn" data-delme="' + e.i + '">지우기</button></div></div></li>';
+  }).join("") + '</ol>';
+  if (mine.length < MISSION_MAX) h += '<div><button type="button" class="btn' + (live.length ? ' quiet' : '') + '" data-addm="t">' + (live.length ? '한 곳 더 적기' : '기록 시작하기') + '</button></div>';
+  var gone = mine.filter(function(e){ return e.gone; });
+  if (gone.length) h += '<p class="hint">지운 기록 ' + gone.length + '개 ' + gone.map(function(e){ return '<button type="button" class="textbtn" data-restoreme="' + e.i + '">' + esc(e.tx || "기록 " + e.i) + ' 되살리기</button>'; }).join(" ") + '</p>';
+  h += '</div></section>';
+  var others = allEntries(grp.f).filter(function(e){ return e.p !== me; });
+  h += '<section class="card" aria-labelledby="h-others"><h3 class="ch" id="h-others"><span class="idx">2</span>조원들이 남긴 것 <span class="dn">' + others.length + '개</span></h3><div class="cb">';
+  h += others.length ? '<ul class="clues">' + others.map(function(e){ return entryRead(e, grp.key); }).join("") + '</ul>' : '<p class="hint">아직 다른 조원이 남긴 게 없어요.</p>';
+  h += '</div></section><div><button type="button" class="btn quiet" data-d3tab="ws">워크숍으로</button></div>';
+  return h;
+}
+
+/* 탭 4. 워크숍 */
+function missionList(f, gk, ids){
+  var all = allEntries(f), h = "";
+  MISSIONS.filter(function(m){ return ids.indexOf(m.id) >= 0; }).forEach(function(m){
+    var es = all.filter(function(e){ return e.k === m.id; });
+    h += '<div class="qgroup"><span class="ql">' + esc(m.name) + ' ' + es.length + '개</span>' + (es.length ? '<ul class="clues">' + es.map(function(e){ return entryRead(e, gk); }).join("") + '</ul>' : '<p class="hint">이 미션은 아직 아무도 안 남겼어요.</p>') + '</div>';
+  });
+  return h;
+}
+function myDay2(){
+  if (!state || isJeju()) return "";
+  var ji = TEAMS.indexOf(baseTeam(G("tb.jeju"))), v = ji >= 0 ? state.d2.teams["t" + ji] : null, q = function(k, x){ return filled(x) ? '<div class="qa"><span class="q">' + esc(k) + '</span><p>' + esc(x) + '</p></div>' : ''; };
+  var inner = q("우리 팀 문제", state.d2.problem) + (v ? q(G("tb.jeju") + " 발표에서 본 문제", v.prob) + q("그때 남긴 메모", v.take) : "") + q("발표 중 우리 팀에 가장 도움 될 한 가지", state.d2.one);
+  return inner ? '<details class="team"><summary><span class="nm">2일차에 내가 적은 것 다시 보기</span></summary><div class="cb">' + inner + '</div></details>' : "";
+}
+function lecFold(){
+  var all = lecOthers(grp.f, "");
+  return all.length ? '<details class="team"><summary><span class="nm">특강 메모 다시 보기</span></summary><div class="cb">' + all.join("") + '</div></details>' : '';
+}
+function viewWS(){
+  var h = "", box = function(sd, inner){ return '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '">' + inner + '</div>'; };
+  var other = function(sd){ return sd === "e" ? "j" : "e"; };
+  var proj = function(sd){ var v = G(sd === "e" ? "tb.pe" : "tb.pj"); return filled(v) ? esc(v) : '<span class="hint">팀빌딩에서 프로젝트 한 줄을 아직 안 적었어요.</span>'; };
+  var tour = allEntries(grp.f);
+  h += '<p class="hint">워크숍은 60분 안에 마칩니다. 짧게 적어도 괜찮습니다. 발표 화면에는 여기서 적은 내용이 그대로 나옵니다.</p>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">1</span>우리 동네 소개하기 <span class="dn">5분</span></h3><div class="cb">' +
+    '<p class="hint">팀빌딩에서 적은 프로젝트 한 줄을 보며 우리 팀이 발견한 문제를 서로 짧게 설명해 주세요. 따로 적지 않아도 됩니다.</p><div class="pair2">' +
+    ["e","j"].map(function(sd){ return box(sd, '<span class="lbl">' + esc(sideName(sd)) + '</span><p class="qq">' + proj(sd) + '</p>'); }).join("") + '</div>' +
+    '<details class="team"><summary><span class="nm">조원들이 남긴 투어 기록 보기</span><span class="dn">' + tour.length + '개</span></summary><div class="cb">' + (tour.length ? '<ul class="clues">' + tour.map(function(e){ return entryRead(e, grp.key); }).join("") + '</ul>' : '<p class="hint">아직 남긴 기록이 없어요.</p>') + '</div></details>' + lecFold() + '</div></article>';
+  var cols = [["o","오늘 걸은 원도심"],["e",sideName("e") + " 현장 (" + REGION.e + ")"],["j",sideName("j") + " 현장 (" + REGION.j + ")"]], rows = [["hard","어떤 어려움을 겪나"],["solve","어떻게 풀고 있나"],["with","누구와 함께하나"]];
+  h += '<article class="card"><h3 class="ch"><span class="idx">2</span>세 현장 나란히 놓기 <span class="dn">20분</span></h3><div class="cb">' +
+    '<p class="hint">오늘 걸은 원도심과 두 팀의 프로젝트 현장을 나란히 놓고 칸을 채워 주세요. 투어 기록과 특강 메모를 펼쳐 놓고 이야기하면 빨라요.</p>';
+  rows.forEach(function(rw){
+    h += '<fieldset class="cmp"><legend>' + esc(rw[1]) + '</legend><div class="trio">' + cols.map(function(cl){ return '<div class="stack">' + gin("ws.t." + rw[0] + "." + cl[0], cl[1], "wt-" + rw[0] + "-" + cl[0], true, 60) + '</div>'; }).join("") + '</div></fieldset>';
+  });
+  h += gin("ws.one", "세 현장을 보며 발견한 공통점이나 차이 한 문장", "ws-one", true, 140) +
+    '<p class="hint">겉은 같은데 원인이 다르거나, 문제는 다른데 푸는 방법이 비슷한 것도 좋은 발견입니다.</p></div></article>';
+  h += '<article class="card"><h3 class="ch"><span class="idx">3</span>서로의 지역에 처방하기 <span class="dn">20분</span></h3><div class="cb">' +
+    '<p class="hint">팀빌딩에서 적은 한 줄을 놓고, 특강이나 원도심 투어에서 이어 볼 만한 것이 있는지 같이 찾아 주세요. 그걸 바탕으로 상대 팀이 처방을 줍니다. 팀마다 10분씩입니다.</p><div class="pair2">' +
+    ["e","j"].map(function(sd){
+      var b = "ws." + sd + ".", q = G("hw." + sd + ".q");
+      return box(sd, '<span class="lbl">' + esc(REGION[sd]) + ' 현장에 주는 처방</span><p class="hint">' + esc(sideName(sd)) + ' 프로젝트: ' + proj(sd) + '</p>' +
+        (filled(q) ? '<p class="qq">' + esc(q) + '</p>' : '') +
+        gin(b + "clue", "특강이나 투어에서 이어 볼 만한 것", "ws-" + sd + "-c", true, 100) +
+        gin(b + "rx", sideName(other(sd)) + " 팀이 주는 처방", "ws-" + sd + "-rx", false, 140));
+    }).join("") + '</div></div></article>';
+  h += '<div class="panel stack"><p><b>처방까지 마친 조는</b></p><p class="hint">두 지역이 앞으로 어떻게 이어질 수 있을지 자유롭게 이야기해 주세요. 따로 적지 않아도 됩니다. 발표 보기 탭에서 사진을 고르고 빠진 칸이 없는지도 함께 확인해 주세요.</p><div><button type="button" class="btn" data-d3tab="show">발표 보기</button></div></div>';
+  return h;
+}
+function showPhotos(get){
+  var out = [];
+  for (var n = 1; n <= SHOW_PHOTO_MAX; n++){ var ts = Number(get("sh." + n + ".ph")) || 0; if (ts) out.push({ n:n, ts:ts, cap:String(get("sh." + n + ".cap") || "") }); }
+  return out;
+}
+function pickedPhotos(get, f){ return allEntries(f).filter(function(e){ return e.ph && Number(get("sp." + e.p + "." + e.i)) === 1; }); }
+function viewShow(get, gk, f){
+  var tb = tbFromGet(get), r = tb.shown ? tbResult(tb) : null;
+  var none = function(t){ return '<span class="sh-none">' + esc(t) + '</span>'; };
+  var own = showPhotos(get), pics = pickedPhotos(get, f), np = own.length + pics.length;
+  var h = '<article class="dash">';
+  /* 조 소개: 이름과 멤버, 결과와 이유, 공통점 */
+  h += '<section class="tile t-head"><div class="sh-id"><p class="sh-pair"><span class="mk me on sm">' + esc(tb.erica || "ERICA") + '</span><span class="mk mj on sm">' + esc(tb.jeju || "제주대") + '</span></p>' +
+    '<h3 class="sh-name">' + esc(tb.name || "우리 조") + '</h3>' +
+    '<ul class="sh-mem">' + [0,1,2,3].filter(function(i){ return filled(get("tb.m" + i)); }).map(function(i){
+      var c = r ? r.members.filter(function(m){ return m.name === tbMemberName(tb, i); })[0] : null;
+      return '<li><b class="tn ' + (i > 1 ? "mj" : "me") + '">' + esc(tbMemberName(tb, i)) + '</b>' + (c ? ' ' + esc(c.ch.name) : '') + '</li>';
+    }).join("") + '</ul></div>' +
+    '<div class="sh-blk"><p class="sh-k">우리 조 결과</p>' + (r ? '<p class="sh-type">' + esc(r.type.name) + '</p><p class="sh-p">' + esc(r.type.line.split(". ")[0].replace(/\.?$/, ".")) + '</p>' : none("결과를 아직 열지 않았어요")) + '</div>' +
+    (filled(get("cm.point")) ? '<div class="sh-blk"><p class="sh-k">우리 두 팀의 공통점</p><p class="sh-p">' + esc(get("cm.point")) + '</p></div>' : '') + '</section>';
+  var tm = function(sd){ return '<b class="tn ' + (sd === "j" ? "mj" : "me") + '">' + esc(sideName(sd, get)) + '</b>'; };
+  var row = function(k, v){ return filled(v) ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
+  var cols = [["o","원도심"],["e",sideName("e", get) + " 현장"],["j",sideName("j", get) + " 현장"]], rows = [["hard","어떤 어려움"],["solve","푸는 방식"],["with","함께하는 사람"]];
+  /* 세 현장 */
+  h += '<section class="tile t-wide"><h4 class="tl">세 현장에서 발견한 것</h4>' +
+    '<p class="sh-q">' + (filled(get("ws.one")) ? esc(get("ws.one")) : none("아직 한 문장으로 정리하지 않았어요")) + '</p>' +
+    '<div class="tscroll"><table class="sh-tbl"><thead><tr><td></td>' + cols.map(function(cl){ return '<th scope="col">' + esc(cl[1]) + '</th>'; }).join("") + '</tr></thead><tbody>' +
+    rows.map(function(rw){ return '<tr><th scope="row">' + esc(rw[1]) + '</th>' + cols.map(function(cl){ var v = get("ws.t." + rw[0] + "." + cl[0]); return '<td>' + (filled(v) ? esc(v) : '<span class="sh-none">빈칸</span>') + '</td>'; }).join("") + '</tr>'; }).join("") +
+    '</tbody></table></div>' + (filled(get("ws.o.eye")) ? '<dl class="sh-dl">' + row("같은 장면, 다른 시선", get("ws.o.eye")) + '</dl>' : '') + '</section>';
+  /* 서로의 지역에 준 처방 */
+  ["e","j"].forEach(function(sd){
+    var b = "ws." + sd + ".", gp = gapOf(sd, get), ot = sd === "e" ? "j" : "e";
+    h += '<section class="tile t-hw"><h4 class="tl">' + tm(ot) + josaGa(sideName(ot, get)) + ' ' + esc(REGION[sd]) + '에 준 처방</h4>' +
+      (filled(get("hw." + sd + ".q")) ? '<p class="sh-p"><span class="sh-dt">못 찾은 답</span> ' + esc(get("hw." + sd + ".q")) + '</p>' : '') +
+      '<p class="sh-q">' + (filled(get(b + "rx")) ? '<span class="mark">' + esc(get(b + "rx")) + '</span>' : none("처방을 아직 안 적었어요")) + '</p><dl class="sh-dl">' +
+      row("특강과 투어에서 이어 본 것", get(b + "clue")) + '</dl></section>';
+  });
+  /* 사진: 작게 */
+  h += '<section class="tile t-side"><h4 class="tl">사진</h4>' + (np ? '<div class="sh-photos n' + Math.min(np, 4) + '">' +
+      own.map(function(o){ return '<figure>' + gphImg(gk, "sh" + o.n, o.ts, o.cap || "발표 사진") + '<figcaption>' + esc(o.cap || "") + '</figcaption></figure>'; }).join("") +
+      pics.map(function(e){ return '<figure>' + gphImg(gk, entrySlot(e), e.ph, e.pl || "미션 사진") + '<figcaption>' + esc(e.pl || e.name) + '</figcaption></figure>'; }).join("") + '</div>' : '<p>' + none("투어 사진을 고르면 여기에 나옵니다") + '</p>') + '</section>';
+  return h + '</article>';
+}
+var shOpen = null;
+document.addEventListener("toggle", function(e){ if (e.target.classList && e.target.classList.contains("sh-up")) shOpen = e.target.open; }, true);
+function viewShowPhotos(){
+  var own = showPhotos(G), picks = pickedPhotos(G, grp.f), total = own.length + picks.length, full = total >= SHOW_PHOTO_MAX, used = {};
+  own.forEach(function(o){ used[o.n] = o; });
+  var free = 0; for (var n = 1; n <= SHOW_PHOTO_MAX; n++) if (!used[n]){ free = n; break; }
+  var h = '<details class="team sh-up"' + ((shOpen === null ? !total : shOpen) ? ' open' : '') + '><summary><span class="nm">발표에 넣을 사진</span><span class="dn">' + total + ' / ' + SHOW_PHOTO_MAX + '</span></summary><div class="cb">' +
+    '<p class="hint">조원들이 투어 때 남긴 사진 중에서 ' + SHOW_PHOTO_MAX + '장까지 고를 수 있습니다. 대시보드에는 작게 나옵니다.</p><ul class="up-grid">';
+  own.forEach(function(o){
+    h += '<li><input class="vh" type="file" accept="image/*" id="shp' + o.n + '" data-shphoto="' + o.n + '">' + gphImg(grp.key, "sh" + o.n, o.ts, o.cap || "발표 사진") +
+      '<div class="clue-phact"><label class="textbtn" for="shp' + o.n + '">바꾸기</label><button type="button" class="textbtn" data-shdel="' + o.n + '">빼기</button></div>' + gin("sh." + o.n + ".cap", "사진 설명 (선택)", "shc" + o.n, true, 40) + '</li>';
+  });
+  h += '</ul>';
+  var mp = allEntries(grp.f).filter(function(e){ return e.ph; });
+  if (!mp.length) h += '<p class="hint">아직 투어 사진이 없어요. 라운딩 투어 탭에서 사진을 남기면 여기서 고를 수 있습니다.</p>';
+  if (mp.length){
+    h += '<span class="lbl">투어 사진에서 고르기</span><ul class="up-grid pick">' + mp.map(function(e){
+      var m = MISSIONS.filter(function(x){ return x.id === e.k; })[0], on = Number(G("sp." + e.p + "." + e.i)) === 1;
+      return '<li>' + gphImg(grp.key, entrySlot(e), e.ph, e.pl || "미션 사진") + '<p class="hint">' + esc(e.name + (filled(e.pl) ? ", " + e.pl : "")) + '</p>' +
+        '<button type="button" class="chip" data-shpick="' + e.p + '.' + e.i + '" aria-pressed="' + on + '"' + (!on && full ? ' disabled' : '') + '>' + (on ? '넣음' : '발표에 넣기') + '</button></li>';
+    }).join("") + '</ul>';
+  }
+  return h + '</div></details>';
+}
+function viewShowTab(){
+  return '<div class="sh-bar"><button type="button" class="btn quiet" data-present><span class="pm-off">발표 모드</span><span class="pm-on">발표 끝내기</span></button><span class="hint">전체 화면으로 띄웁니다. 나올 때는 Esc</span><button type="button" class="textbtn" data-gpull>새로 불러오기</button></div>' + viewShowPhotos() + viewShow(G, grp.key, grp.f) + viewPeer();
+}
+/* 피어리뷰: 다른 조 발표에 한 줄씩. 칸은 우리 조 기록에 pr.<ERICA 팀 번호>로 남아요 */
+function viewPeer(){
+  var mine = G("tb.erica"), h = '<details class="team sh-pr"><summary><span class="nm">다른 조 발표 피어리뷰</span></summary><div class="cb"><p class="hint">다른 조 발표를 듣고 좋았던 점이나 묻고 싶은 것을 한 줄씩 남겨 주세요. 운영진이 모아서 각 조에 전합니다.</p>';
+  E_UNITS.forEach(function(et, i){ if (et !== mine) h += gin("pr." + i, et + " 조에게", "pr" + i, true, 120); });
+  return h + '</div></details>';
+}
+
+/* ----- 3일차 팀 공유 ----- */
+function tabList(){ return teamOpen ? D3_TABS.concat([{ id:"mates", name:"우리 팀 기록", time:"" }]) : D3_TABS; }
+function refreshTeam(){
+  if (!remote || !state) return Promise.resolve();
+  var k = key;
+  return api("team", { key:k }).then(function(j){
+    if (k !== key) return;
+    var was = teamOpen;
+    teamOpen = !!j.open; teamNotes = j.notes || []; teamKey = k;
+    if (route() === "day3" && (was !== teamOpen || d3tab === "mates")) render();
+  }).catch(function(){});
+}
+function viewMates(){
+  var h = '<section role="tabpanel" id="pane-mates" aria-labelledby="tab-mates"><div class="tabhead"><h2>우리 팀 기록</h2><span class="count">' + esc(state.team) + ' ' + teamNotes.length + '명</span></div>';
+  h += '<p class="hint">같은 팀 사람들이 3일 동안 쓴 기록입니다. <button type="button" class="textbtn" data-teamreload>새로 불러오기</button></p>';
+  if (!teamNotes.length) h += '<p class="soon">아직 불러온 기록이 없어요.</p>';
+  teamNotes.forEach(function(n){
+    var d = shape(n.data, n.name);
+    h += '<details class="team"><summary><span class="nm">' + esc(n.name) + (n.key === key ? ' (나)' : '') + '</span></summary><div class="cb rec">' + recView(d, n.key) + '</div></details>';
+  });
+  return h + '</section>';
+}
+
+/* ----- 기록 읽기 화면 (팀 공유, 관리자 공용) ----- */
+function qa(q, a){ return filled(a) ? '<div class="qa"><span class="q">' + esc(q) + '</span><p>' + esc(a) + '</p></div>' : ''; }
+function rph(k, d, sl){ return d.photos && d.photos[sl] ? '<div class="rph" data-rk="' + esc(k) + '" data-rs="' + sl + '">사진 불러오는 중</div>' : ''; }
+function recView(d, k){
+  var out = "", part;
+  part = "";
+  D1_ACTS.forEach(function(a){ var v = d.d1.acts[a.id] || {}, x = rph(k, d, "d1-" + a.id) + qa("본 것과 들은 것", v.saw) + qa("인사이트", v.ins) + qa("활동 후기", v.rev); if (x) part += '<h4>' + esc(a.name) + '</h4>' + x; });
+  if (part) out += '<h3>1일차</h3>' + part;
+  part = qa("우리 팀이 안산에서 다루는 문제", d.d2.problem);
+  TEAMS.forEach(function(t, i){
+    var v = d.d2.teams["t" + i] || {};
+    var x = qa("이 팀이 본 문제", v.prob) + (v.lens ? qa("렌즈", v.lens === "ours" ? "우리 팀 문제에 엮기" : "제주와 안산 지역 차이") : "") + qa("메모", v.take);
+    if (x) part += '<h4>' + esc(t) + '</h4>' + x;
+  });
+  part += qa("오늘의 한 가지", d.d2.one);
+  if (part) out += '<h3>2일차</h3>' + part;
+  part = "";
+  [1,2,3].forEach(function(n){
+    var v = d.retro["r" + n] || {}, x = rph(k, d, "r" + n);
+    RETRO.forEach(function(f){ x += qa(rq(f, n), v[f.id]); });
+    if (x) part += '<h4>' + n + '일차 회고</h4>' + x;
+  });
+  if (part) out += '<h3>회고</h3>' + part;
+  return out || '<p class="hint">아직 쓴 기록이 없어요.</p>';
+}
+function loadRecPhotos(root){
+  if (!remote || !root) return;
+  root.querySelectorAll("[data-rk]:not([data-done])").forEach(function(el){
+    el.setAttribute("data-done", "1");
+    var k = el.getAttribute("data-rk"), sl = el.getAttribute("data-rs"), c = photoCache[k + "|" + sl];
+    var show = function(url){ el.innerHTML = '<img alt="기록 사진" src="' + url + '">'; el.classList.add("on"); };
+    if (c){ show(c); return; }
+    var p = adminPw ? { key:k, slot:sl, pw:adminPw } : { key:k, slot:sl };
+    api("photoGet", p).then(function(d){ if (!PHOTO_RE.test(d.url || "")) throw 0; photoCache[k + "|" + sl] = d.url; show(d.url); })
+      .catch(function(){ el.textContent = "사진을 불러오지 못했어요"; });
+  });
+}
+
+/* ----- 관리자 ----- */
+/* 비밀번호가 맞으면 이 기기에 기억해 두고, 다음부터는 묻지 않아요. '이 기기에서 나가기'로 지웁니다 */
+var ADMIN_LS = "fieldnote:adminpw";
+function adminLoad(pw){
+  return api("admin", { pw:pw }).then(function(j){ admin = j; adminPw = pw; board.at = Date.now(); lsSet(ADMIN_LS, pw); render(); });
+}
+function adminAuto(){
+  var pw = lsGet(ADMIN_LS);
+  if (!pw || admin || adminAuto.busy || !remote) return false;
+  adminAuto.busy = true;
+  adminLoad(pw).catch(function(){ lsDel(ADMIN_LS); render(); }).then(function(){ adminAuto.busy = false; });
+  return true;
+}
+function cnt(n){ return n ? '<b>' + n + '</b>' : '<span class="z">·</span>'; }
+function viewAdmin(){
+  var h = head("운영진 전용", "관리자", "") + '<main class="wrap">';
+  if (!remote) return h + '<p class="soon">API_URL이 비어 있어요. 구글 시트 웹 앱 주소를 먼저 넣어 주세요.</p></main>';
+  if (!admin && adminAuto()) return h + '<p class="soon">불러오는 중입니다.</p></main>';
+  if (!admin){
+    return h + '<section><form id="adminlogin" class="panel stack" novalidate><label for="f-pw">관리자 비밀번호</label><input type="password" id="f-pw" autocomplete="current-password"><div><button class="btn" type="submit">들어가기</button></div><p class="hint">비밀번호는 구글 시트 설정 탭에 적어 둔 값이에요.</p></form></section></main>';
+  }
+  var notes = admin.notes || [];
+  /* 팀 공유 */
+  h += '<section aria-labelledby="h-share"><h2 id="h-share">3일차 팀 공유</h2><div class="panel"><div class="who"><span class="name">' + (admin.teamShare ? "켜짐" : "꺼짐") + '</span>' +
+    '<button type="button" class="btn' + (admin.teamShare ? ' quiet' : '') + '" data-share="' + (admin.teamShare ? "off" : "on") + '">' + (admin.teamShare ? "공유 끄기" : "공유 켜기") + '</button>' +
+    '<button type="button" class="textbtn" data-adminreload>새로 불러오기</button> <button type="button" class="textbtn" data-adminout>이 기기에서 나가기</button></div><p class="hint">켜면 학생 3일차 화면에 우리 팀 기록 탭이 생기고, 같은 팀 사람들 기록을 볼 수 있어요. 하트는 공유되지 않아요.</p></div></section>';
+  /* 3일차 짝 */
+  var gmap = {}; (admin.groups || []).forEach(function(g){ gmap[g.key] = g; });
+  var base = location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
+  h += '<section aria-labelledby="h-pair"><h2 id="h-pair">3일차 조 편성</h2><div class="panel">' + (hasPair() ? '<p class="hint">조 편성은 파일에 정해 두었습니다. 학생이 조 노트북을 열면 자동으로 이 짝이 들어갑니다.</p>' : '');
+  if (MODE !== "all") h += '<p>모두가 쓰는 조 노트북 주소 <code>' + esc(base + "team.html") + '</code> <button type="button" class="textbtn" data-copy="' + esc(base + "team.html") + '">주소 복사</button></p>';
+  E_UNITS.forEach(function(et, i){
+    var cur = (gmap[gOf(et)] || {}).jeju || "", url = base + "team.html?jo=" + (i + 1);
+    if (DAY3_PAIR[et]){ h += '<div class="pair-row"><b>' + esc(et) + '</b><span>' + esc(DAY3_PAIR[et][0] + " " + DAY3_PAIR[et][1]) + '</span>' + (MODE === "all" ? '' : '<span><code>' + esc(url) + '</code> <button type="button" class="textbtn" data-copy="' + esc(url) + '">주소 복사</button></span>') + '</div>'; return; }
+    h += '<div class="pair-row"><b>' + esc(et) + '</b><select data-pair="' + i + '" aria-label="' + esc(et) + ' 짝 제주대 자리"><option value="">아직 안 정함</option>' + jUnits().map(function(t){ return '<option value="' + esc(t) + '"' + (t === cur ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join("") + '</select>' +
+      (MODE === "all" ? '' : '<span><code>' + esc(url) + '</code> <button type="button" class="textbtn" data-copy="' + esc(url) + '">주소 복사</button></span>') + '</div>';
+  });
+  h += '<p class="hint">' + (MODE === "all" ? '짝을 고르면 바로 저장됩니다. 제주대 학생은 같은 필드노트 주소에서 자기 팀으로 들어오면 짝꿍 ERICA 팀의 3일차 화면과 자동으로 이어집니다.' : '짝을 고르면 바로 저장됩니다. 학생들은 모두 같은 조 노트북 주소로 들어와 자기 팀 이름 옆 A나 B를 누르면, 여기서 정한 짝과 한 화면으로 이어집니다. ERICA 학생은 필드노트 3일차에서 A나 B만 누르면 됩니다.') + '</p></div></section>';
+  /* 하트 */
+  var e2j = {}, e2jNames = {}, j2e = {};
+  ERICA_TEAMS.forEach(function(et){ e2j[et] = TEAMS.map(function(){ return 0; }); e2jNames[et] = TEAMS.map(function(){ return []; }); j2e[et] = TEAMS.map(function(){ return 0; }); });
+  notes.forEach(function(n){
+    if (!e2j[n.team]) return;
+    var d = shape(n.data, n.name);
+    TEAMS.forEach(function(t, i){ var v = d.d2.teams["t" + i]; if (v && v.heart){ e2j[n.team][i]++; e2jNames[n.team][i].push(n.name); } });
+  });
+  (admin.jeju || []).forEach(function(r){
+    var ji = TEAMS.indexOf(String(r[0] || "").trim());
+    if (ji < 0) return;
+    String(r[1] || "").split(/[,，]/).forEach(function(x){ x = x.trim(); if (j2e[x]) j2e[x][ji]++; });
+  });
+  var table = function(title, cap, cell){
+    var t = '<h3>' + title + '</h3><div class="tscroll"><table class="mx"><caption class="vh">' + cap + '</caption><thead><tr><th scope="col">ERICA 팀</th>';
+    TEAMS.forEach(function(x){ t += '<th scope="col">' + esc(x) + '</th>'; });
+    t += '</tr></thead><tbody>';
+    ERICA_TEAMS.forEach(function(et){ t += '<tr><th scope="row">' + esc(et) + '</th>'; TEAMS.forEach(function(_, i){ t += cell(et, i); }); t += '</tr>'; });
+    return t + '</tbody></table></div>';
+  };
+  h += '<section aria-labelledby="h-heart"><h2 id="h-heart">하트 현황</h2>';
+  h += table("ERICA → 제주대", "ERICA 학생이 제주대 팀에 준 하트 수", function(et, i){ var nm = e2jNames[et][i].join(", "); return '<td' + (nm ? ' title="' + esc(nm) + '"' : '') + '>' + cnt(e2j[et][i]) + '</td>'; });
+  h += table("제주대 → ERICA", "제주대 학생이 ERICA 팀에 준 하트 수(시트 제주대하트 탭)", function(et, i){ return '<td>' + cnt(j2e[et][i]) + '</td>'; });
+  h += table("합계", "양쪽 하트 합계, 서로 하트는 표시", function(et, i){ var a = e2j[et][i], b = j2e[et][i]; return '<td class="' + (a && b ? 'mutual' : '') + '">' + cnt(a + b) + (a && b ? '<span class="mm">서로</span>' : '') + '</td>'; });
+  var who = "";
+  ERICA_TEAMS.forEach(function(et){ var x = ""; TEAMS.forEach(function(t, i){ if (e2jNames[et][i].length) x += '<li>' + esc(t) + ': ' + esc(e2jNames[et][i].join(", ")) + '</li>'; }); if (x) who += '<div class="mat"><span class="tag">' + esc(et) + '</span><ul class="who-list">' + x + '</ul></div>'; });
+  if (who) h += '<details class="team"><summary><span class="nm">누가 어느 팀에 하트를 눌렀는지 보기</span></summary><div class="cb">' + who + '</div></details>';
+  h += '<p class="hint">제주대 쪽 하트는 시트의 제주대하트 탭에 붙여 넣으면 여기 반영돼요. 우수 4팀이 정해지면 그 열만 보면 돼요.</p></section>';
+  /* 조별 발표 화면 */
+  var groups = admin.groups || [];
+  h += '<section aria-labelledby="h-grp"><div class="sec-h"><h2 id="h-grp">조별 발표 화면</h2><span class="count">' + groups.length + '개 조</span></div><div class="teams one">';
+  if (!groups.length) h += '<p class="hint">아직 3일차 조 기록이 없어요.</p>';
+  groups.forEach(function(g){
+    var f = g.fields || {}, get = function(p){ var x = f[p]; return x && x.v != null ? x.v : ""; };
+    var gi = E_UNITS.indexOf(g.erica), recv = groups.filter(function(o){ return o !== g; }).map(function(o){ var x = (o.fields || {})["pr." + gi]; return x && filled(x.v) ? { from:o.erica, v:x.v } : null; }).filter(Boolean);
+    h += '<details class="team"><summary><span class="nm">' + esc(get("tb.name") || "이름 없는 조") + '</span><span class="badge">' + esc([g.erica, g.jeju].filter(filled).join(" × ")) + '</span></summary><div class="cb">' + viewShow(get, g.key, f) +
+      (recv.length ? '<h3>받은 피어리뷰</h3>' + recv.map(function(r){ return qa(r.from + " 조", r.v); }).join("") : '') + '</div></details>';
+  });
+  h += '</div></section>';
+  /* 기록 */
+  h += '<section aria-labelledby="h-rec"><div class="sec-h"><h2 id="h-rec">학생별 기록</h2><span class="count">' + notes.length + '명</span></div><div class="filters" role="group" aria-label="팀 거르기">';
+  [""].concat(ERICA_TEAMS).forEach(function(et){ h += '<button type="button" class="chip" data-filter="' + esc(et) + '" aria-pressed="' + (adminFilter === et) + '">' + (et ? esc(et) : "전체") + '</button>'; });
+  h += '</div><div class="teams one">';
+  notes.filter(function(n){ return !adminFilter || n.team === adminFilter; })
+    .sort(function(a, b){ return (a.team + a.name).localeCompare(b.team + b.name, "ko"); })
+    .forEach(function(n){
+      var d = shape(n.data, n.name), at = d.updatedAt ? new Date(d.updatedAt) : null;
+      h += '<details class="team"><summary><span class="nm">' + esc(n.name) + '</span><span class="badge">' + esc(n.team || "팀 없음") + '</span>' + (at ? '<span class="when-s">' + (at.getMonth() + 1) + '.' + at.getDate() + ' ' + ("0" + at.getHours()).slice(-2) + ':' + ("0" + at.getMinutes()).slice(-2) + '</span>' : '') + '</summary><div class="cb rec">' + recView(d, n.key) + '</div></details>';
+    });
+  return h + '</div></section></main>';
+}
+
+function keepScroll(){ var y = window.scrollY; render(); window.scrollTo(0, y); }
+var openTeams = {};
+function route(){ var h = (location.hash || "").replace("#", ""); if (MODE === "team") return h === "retro3" ? "retro3" : "day3"; return ["day1","day2","day3","retro1","retro2","retro3","admin"].indexOf(h) >= 0 ? h : "home"; }
+function render(){
+  var r = route();
+  if (MODE === "board"){
+    var appb = document.getElementById("app"); document.getElementById("daynav").hidden = true;
+    if (!admin) adminAuto();
+    appb.innerHTML = viewBoard(); gloadPhotos(appb);
+    document.title = "3일차 조 노트북 전체 보기";
+    return;
+  }
+  if (MODE === "team"){
+    var app0 = document.getElementById("app"), nav0 = document.getElementById("daynav"); nav0.hidden = true;
+    if (r !== "day3") document.body.classList.remove("present");
+    app0.innerHTML = !JO ? viewPick()
+      : !filled(G("tb.jeju")) ? viewTeamGate(remote && !grp.pulled ? "불러오는 중입니다." : esc(JO_TEAM) + " 자리의 3일차 짝이 아직 정해지지 않았습니다. 운영진이 정하면 이 화면이 열립니다." + REPICK)
+      : !memberOK() ? viewWho()
+      : r === "retro3" ? viewRetro(3) : viewDay3();
+    if (r === "day3") gloadPhotos(app0);
+    document.title = "우리 조 노트북" + (JO_TEAM ? ", " + JO_TEAM : "");
+    return;
+  }
+  if (r !== "home" && r !== "admin" && !state){ location.hash = "home"; r = "home"; }
+  if (isJeju() && ["day1","day2","retro1","retro2"].indexOf(r) >= 0){ location.hash = "day3"; r = "day3"; }
+  if (r !== "day3") document.body.classList.remove("present");
+  var app = document.getElementById("app");
+  app.innerHTML = r === "admin" ? viewAdmin() : r === "day1" ? viewDay1() : r === "day2" ? viewDay2() : r === "day3" ? viewDay3() : r.indexOf("retro") === 0 ? viewRetro(Number(r.slice(5))) : viewHome();
+  var cur = r === "home" || r === "admin" ? "" : r.slice(-1), nav = document.getElementById("daynav");
+  nav.hidden = !state || r === "admin";
+  nav.querySelectorAll("a").forEach(function(a){ a.hidden = isJeju() && a.getAttribute("data-day") !== "3"; if (a.getAttribute("data-day") === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  var bar = document.querySelector(".bar"); if (bar) document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+  if (r === "day3" || r === "admin") gloadPhotos(app);
+  if (window.matchMedia && window.matchMedia("(min-width: 60rem)").matches) document.querySelectorAll("[data-sched]").forEach(function(d){ d.open = true; });
+  if (!state) toast("");
+  document.title = r === "admin" ? "제주 필드노트, 관리자" : r === "home" ? "제주 필드노트" : "제주 필드노트, " + (r.indexOf("retro") === 0 ? r.slice(5) + "일차 회고" : r.slice(3) + "일차");
+}
+
+/* ----- 이벤트 ----- */
+document.addEventListener("input", function(e){
+  var gp = e.target.getAttribute && e.target.getAttribute("data-g");
+  if (gp && state && e.target.tagName !== "SELECT"){ gset(gp, e.target.value); return; }
+  var p = e.target.getAttribute && e.target.getAttribute("data-path");
+  if (!p || !state) return;
+  setPath(p, e.target.value);
+  var m = p.match(/^d2\.teams\.t(\d+)\./);
+  if (m){ var tb = document.querySelector('[data-tb="' + m[1] + '"]'); if (tb) tb.outerHTML = teamBadge(Number(m[1])); var c = document.getElementById("d2count"); if (c) c.textContent = d2Done() + " / " + TEAMS.length + " 팀"; }
+  touch();
+});
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("button, a.daylink, a.daylink-card") : null;
+  if (!t) return;
+  if (t.id === "logout"){ logout(); render(); return; }
+  if (t.hasAttribute("data-adminout")){ lsDel(ADMIN_LS); admin = null; adminPw = ""; render(); toast("이 기기에서 관리자 화면을 닫았어요"); return; }
+  if (t.hasAttribute("data-adminreload")){ adminLoad(adminPw).then(function(){ toast("새로 불러왔어요"); }).catch(function(){ toast("불러오지 못했어요", true); }); return; }
+  if (t.hasAttribute("data-share")){
+    var on = t.getAttribute("data-share") === "on"; t.disabled = true;
+    api("adminShare", { pw:adminPw, open:on }).then(function(){ return adminLoad(adminPw); }).then(function(){ toast(on ? "팀 공유를 켰어요" : "팀 공유를 껐어요"); }).catch(function(){ t.disabled = false; toast("바꾸지 못했어요", true); });
+    return;
+  }
+  if (t.hasAttribute("data-filter")){ adminFilter = t.getAttribute("data-filter"); render(); return; }
+  if ((t.classList.contains("daylink") || t.classList.contains("daylink-card")) && !state){ e.preventDefault(); var f = document.getElementById("f-name"); if (f){ f.focus(); toast("먼저 이름을 입력해 주세요", true); } return; }
+  if (!state) return;
+  if (t.hasAttribute("data-d3tab")){ var isTab = t.getAttribute("role") === "tab"; d3tab = t.getAttribute("data-d3tab"); render(); if (isTab){ var nt = document.getElementById("tab-" + d3tab); if (nt) nt.focus(); } else window.scrollTo(0, 0); return; }
+  if (t.hasAttribute("data-delphoto")){ delPhoto(t.getAttribute("data-delphoto")); return; }
+  if (t.hasAttribute("data-heart")){
+    e.preventDefault();
+    var hi = t.getAttribute("data-heart"), hk = "t" + hi;
+    if (!state.d2.teams[hk]) state.d2.teams[hk] = { prob:"", lens:"", take:"", heart:false };
+    state.d2.teams[hk].heart = !state.d2.teams[hk].heart;
+    t.setAttribute("aria-pressed", String(state.d2.teams[hk].heart));
+    var hc = document.getElementById("heartcount"); if (hc) hc.textContent = heartCount();
+    touch(); return;
+  }
+  if (t.hasAttribute("data-tbp")){
+    var a = t.getAttribute("data-tbp").split("|"), pk = "p." + a[0] + "_" + a[1], pv = Number(a[2]);
+    gset(pk, gnum(pk) === pv ? -1 : pv); keepScroll(); return;
+  }
+  if (t.hasAttribute("data-tbs")){
+    var b2 = t.getAttribute("data-tbs").split("|"), sk = "s." + b2[0] + ".m" + b2[2], sv = Number(b2[1]);
+    gset(sk, gnum(sk) === sv ? -1 : sv); keepScroll(); return;
+  }
+  if (t.hasAttribute("data-tbshow")){ gset("tb.shown", 1); d3tab = "res"; render(); window.scrollTo(0, 0); return; }
+  if (t.hasAttribute("data-addm")){
+    var mp = myPid(), nn = (Number(G("u." + mp + ".n")) || 0) + 1;
+    if (nn > MISSION_MAX) return;
+    gseed(); gset("u." + mp + ".n", nn); gset("u." + mp + "." + nn + ".k", t.getAttribute("data-addm"));
+    render(); var nx = document.getElementById("e" + nn + "tx"); if (nx){ nx.scrollIntoView({ block:"center" }); nx.focus(); }
+    return;
+  }
+  if (t.hasAttribute("data-delme")){ gset("u." + myPid() + "." + t.getAttribute("data-delme") + ".x", 1); toast("지웠어요. 아래에서 되살릴 수 있어요"); keepScroll(); return; }
+  if (t.hasAttribute("data-restoreme")){ gset("u." + myPid() + "." + t.getAttribute("data-restoreme") + ".x", 0); keepScroll(); return; }
+  if (t.hasAttribute("data-gdelphoto")){ gDelPhoto(Number(t.getAttribute("data-gdelphoto"))); return; }
+  if (t.hasAttribute("data-shpick")){
+    var sp = t.getAttribute("data-shpick");
+    if (/^[a-z0-9]{1,12}\.[0-9]{1,3}$/.test(sp)){
+      var on = Number(G("sp." + sp)) === 1;
+      if (on || showPhotos(G).length + pickedPhotos(G, grp.f).length < SHOW_PHOTO_MAX){ gset("sp." + sp, on ? 0 : 1); keepScroll(); }
+    }
+    return;
+  }
+  if (t.hasAttribute("data-shdel")){ var sn = Number(t.getAttribute("data-shdel")); if (sn >= 1 && sn <= SHOW_PHOTO_MAX) gDropPhoto("sh" + sn, "sh." + sn + ".ph"); return; }
+  if (t.hasAttribute("data-gpull")){ toast("불러오는 중"); gpull().then(function(){ toast("새로 불러왔어요 " + hhmm()); keepScroll(); }); return; }
+  if (t.hasAttribute("data-glink")){
+    var lv = document.getElementById("lk-erica").value;
+    if (ERICA_TEAMS.indexOf(lv) < 0){ toast("짝꿍 ERICA 팀을 골라 주세요", true); return; }
+    lsSet("fieldnote:gof:" + key, gOf(lv));
+    glink(gOf(lv)).then(function(){ if (G("tb.erica") !== lv) gset("tb.erica", lv); gseed(); render(); });
+    return;
+  }
+  if (t.hasAttribute("data-present")){
+    var onp = !document.body.classList.contains("present");
+    document.body.classList.toggle("present", onp);
+    try { if (onp && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); else if (!onp && document.fullscreenElement) document.exitFullscreen().catch(function(){}); } catch(err){}
+    return;
+  }
+  if (t.hasAttribute("data-teamreload")){ toast("불러오는 중"); refreshTeam().then(function(){ toast(""); }); return; }
+  if (t.hasAttribute("data-lens")){
+    var i = t.getAttribute("data-i"), k = "t" + i, l = t.getAttribute("data-lens");
+    if (!state.d2.teams[k]) state.d2.teams[k] = { prob:"", lens:"", take:"", heart:false };
+    state.d2.teams[k].lens = state.d2.teams[k].lens === l ? "" : l;
+    document.querySelectorAll('[data-lens][data-i="' + i + '"]').forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lens") === state.d2.teams[k].lens)); });
+    var tb = document.querySelector('[data-tb="' + i + '"]'); if (tb) tb.outerHTML = teamBadge(Number(i));
+    touch();
+  }
+});
+document.addEventListener("keydown", function(e){
+  var t = e.target;
+  if (!t.getAttribute || !t.getAttribute("data-d3tab") || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  var ids = tabList().map(function(x){ return x.id; }), i = ids.indexOf(d3tab);
+  d3tab = ids[(i + (e.key === "ArrowRight" ? 1 : ids.length - 1)) % ids.length];
+  render(); var nt = document.getElementById("tab-" + d3tab); if (nt) nt.focus(); e.preventDefault();
+});
+document.addEventListener("change", function(e){
+  var gsel = e.target.getAttribute && e.target.getAttribute("data-g");
+  if (gsel && state && e.target.tagName === "SELECT"){ gset(gsel, e.target.value); keepScroll(); return; }
+  var gpi = e.target.getAttribute && e.target.getAttribute("data-gphoto");
+  if (gpi && state && grp.key){ var gf = e.target.files && e.target.files[0]; e.target.value = ""; if (gf) gAddPhoto(Number(gpi), gf); return; }
+  var spi = e.target.getAttribute && e.target.getAttribute("data-shphoto");
+  if (spi && state && grp.key){ var sf = e.target.files && e.target.files[0]; e.target.value = ""; if (sf) gPutPhoto("sh" + spi, "sh." + spi + ".ph", sf); return; }
+  var dp = e.target.getAttribute && e.target.getAttribute("data-path");
+  if (dp === "team" && state){ greset(); ginit(); render(); return; }
+  var sl = e.target.getAttribute && e.target.getAttribute("data-photo");
+  if (!sl || !state || SLOTS.indexOf(sl) < 0) return;
+  var f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) addPhoto(sl, f);
+});
+document.addEventListener("focusout", function(){ setTimeout(function(){ if (grp.dirty && !typing()){ grp.dirty = false; keepScroll(); } }, 0); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && document.body.classList.contains("present")) document.body.classList.remove("present"); });
+document.addEventListener("change", function(e){
+  var pi = e.target.getAttribute && e.target.getAttribute("data-pair");
+  if (pi == null || !admin) return;
+  var et = E_UNITS[Number(pi)], jt = e.target.value, now = Date.now();
+  if (!et || (jt && jUnits().indexOf(jt) < 0)) return;
+  toast("짝 저장 중");
+  api("gSet", { key:gOf(et), changes:{ "tb.erica":{ v:et, t:now, by:"운영진" }, "tb.jeju":{ v:jt, t:now, by:"운영진" } } })
+    .then(function(){ var g = (admin.groups || []).filter(function(x){ return x.key === gOf(et); })[0]; if (g) g.jeju = jt; else (admin.groups = admin.groups || []).push({ key:gOf(et), erica:et, jeju:jt, fields:{} }); toast(jt ? et + " 짝을 " + jt + "(으)로 저장했어요" : et + " 짝을 비웠어요"); })
+    .catch(function(){ toast("저장하지 못했어요. 다시 골라 주세요", true); });
+});
+document.addEventListener("click", function(e){
+  var jb = e.target.closest && e.target.closest("[data-jo]");
+  if (jb && MODE === "team"){ if (jb.getAttribute("data-as")) lsSet("fieldnote:as", jb.getAttribute("data-as")); else lsDel("fieldnote:as"); startTeam(Number(jb.getAttribute("data-jo"))); return; }
+  var jp = e.target.closest && e.target.closest("[data-jpick]");
+  if (jp && MODE === "team"){ pickJeju(jp.getAttribute("data-jpick")); return; }
+  if (e.target.closest && e.target.closest("[data-repick]")){ lsDel("fieldnote:as"); startTeam(0); return; }
+  var c = e.target.closest && e.target.closest("[data-copy]");
+  if (!c) return;
+  try { navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function(){ toast("주소를 복사했어요"); }, function(){ toast("복사하지 못했어요. 주소를 길게 눌러 복사해 주세요", true); }); }
+  catch(err){ toast("복사하지 못했어요. 주소를 길게 눌러 복사해 주세요", true); }
+});
+document.addEventListener("change", function(e){
+  if (e.target.id !== "f-team") return;
+  var w = document.getElementById("f-etc-wrap"), on = e.target.value === TEAM_ETC;
+  if (w){ w.hidden = !on; if (on) document.getElementById("f-etc").focus(); }
+});
+document.addEventListener("fullscreenchange", function(){ if (!document.fullscreenElement) document.body.classList.remove("present"); fitPresent(); });
+/* 발표 모드: 글이 길어 한 화면을 넘으면 화면 전체를 조금씩 줄여 한 화면에 맞춰요 (최소 60%) */
+function fitPresent(){
+  var b = document.body;
+  b.style.zoom = "";
+  if (!b.classList.contains("present")) return;
+  requestAnimationFrame(function(){
+    var h = document.documentElement.scrollHeight, v = window.innerHeight;
+    if (h > v + 2) b.style.zoom = String(Math.max(0.6, Math.floor(v / h * 100) / 100));
+  });
+}
+window.addEventListener("resize", function(){ fitPresent(); });
+new MutationObserver(function(){ fitPresent(); }).observe(document.body, { attributes:true, attributeFilter:["class"] });
+(function(){ var ap = document.getElementById("app"); if (ap) new MutationObserver(function(){ if (document.body.classList.contains("present")) fitPresent(); }).observe(ap, { childList:true }); })();
+document.addEventListener("toggle", function(e){ var d = e.target; if (!d.classList || !d.classList.contains("team")) return; if (d.hasAttribute("data-team")) openTeams[d.getAttribute("data-team")] = d.open; if (d.open){ loadRecPhotos(d); gloadPhotos(d); } }, true);
+document.addEventListener("submit", function(e){
+  if (e.target.id === "adminlogin"){
+    e.preventDefault();
+    var pw = document.getElementById("f-pw").value;
+    if (!pw){ toast("비밀번호를 입력해 주세요", true); return; }
+    toast("확인 중");
+    adminLoad(pw).then(function(){ toast(""); }).catch(function(){ toast("비밀번호가 맞지 않거나 서버에 연결하지 못했어요", true); });
+    return;
+  }
+  if (e.target.id === "whoform"){
+    e.preventDefault();
+    var wn = document.getElementById("w-name").value, wt = document.querySelector('input[name="w-team"]:checked');
+    if (!String(wn).trim()){ document.getElementById("w-name").focus(); toast("이름을 입력해 주세요", true); return; }
+    if (!wt){ toast("우리 팀을 골라 주세요", true); return; }
+    var wv = wt.value;
+    if (wv === TEAM_ETC){ wv = String(document.getElementById("w-etc").value || "").trim().slice(0, 20); if (!wv || wv === TEAM_ETC){ document.getElementById("w-etc").focus(); toast("팀 이름을 적어 주세요", true); return; } }
+    var hadW = login(wn, wv === TEAM_ETC || isGuestTeam(baseTeam(wv)) ? wv : baseTeam(wv)); gseed(); render();
+    toast(hadW ? "이전 기록을 불러왔어요" : "조 노트북을 시작해요");
+    return;
+  }
+  if (e.target.id !== "login") return;
+  e.preventDefault();
+  var name = document.getElementById("f-name").value, team = document.getElementById("f-team").value;
+  if (!String(name).trim()){ document.getElementById("f-name").focus(); toast("이름을 입력해 주세요", true); return; }
+  if (team === TEAM_ETC){
+    team = String(document.getElementById("f-etc").value || "").trim().slice(0, 20);
+    if (!team || team === TEAM_ETC){ document.getElementById("f-etc").focus(); toast("팀 이름을 적어 주세요", true); return; }
+  }
+  if (ERICA_TEAMS.indexOf(team) < 0 && TEAMS.indexOf(team) < 0 && !isGuestTeam(team)){ document.getElementById("f-team").focus(); toast("팀을 골라 주세요", true); return; }
+  var had = login(name, team);
+  greset(); ginit();
+  if (isJeju()) location.hash = "day3";
+  render(); refreshTeam();
+  toast(had ? "이전 기록을 불러왔어요" : "새 필드노트를 시작해요");
+});
+window.addEventListener("hashchange", function(){ render(); window.scrollTo(0, 0); if (MODE === "team") return; if (route() === "day3"){ refreshTeam(); if (!grp.key) ginit(); else gpull(); } });
+window.addEventListener("pagehide", function(){ if (state && (saveTimer || pushTimer)) flush(true); if (grp.pushT) gpush(); });
+document.addEventListener("visibilitychange", function(){ if (document.hidden && state && (saveTimer || pushTimer)) flush(true); });
+
+/* 글꼴은 화면을 그린 뒤에 불러와요. 글꼴 주소가 막힌 환경에서도 화면이 먼저 뜨게 */
+try { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"; document.head.appendChild(fl); } catch(e){}
+
+/* ===== 3일차 조 노트북 전체 보기 (board.html) ===== */
+var board = { sel:0, at:0 };
+function boardGroups(){
+  var gs = (admin && admin.groups) || [];
+  return E_UNITS.map(function(u){ var g = gs.filter(function(x){ return x.key === gOf(u); })[0]; return { unit:u, key:gOf(u), f:(g && g.fields) || {} }; });
+}
+function boardStat(g){
+  var get = function(p){ return fval(g.f, p); }, tb = tbFromGet(get), r = tb.shown ? tbResult(tb) : null, en = allEntries(g.f);
+  var cells = 0; ["hard","solve","with"].forEach(function(a){ ["o","e","j"].forEach(function(b){ if (filled(get("ws.t." + a + "." + b))) cells++; }); });
+  return { get:get, name:get("tb.name"), mem:[0,1,2,3].filter(function(i){ return filled(get("tb.m" + i)); }).map(function(i){ return get("tb.m" + i); }),
+    type:r ? r.type.name : "", hw:["e","j"].filter(function(sd){ return filled(get("hw." + sd + ".q")); }).length,
+    tour:en.length, tourPh:en.filter(function(e){ return e.ph; }).length, cells:cells, one:filled(get("ws.one")),
+    rx:["e","j"].filter(function(sd){ return filled(get("ws." + sd + ".rx")); }).length, pick:pickedPhotos(get, g.f).length };
+}
+function viewBoard(){
+  var h = head(PROGRAM, "3일차 조 노트북 전체 보기", "");
+  if (!admin) return h + '<main class="wrap"><section><form id="adminlogin" class="panel stack" novalidate><label for="f-pw">관리자 비밀번호</label><input type="password" id="f-pw" autocomplete="current-password"><div><button class="btn" type="submit">들어가기</button></div><p class="hint">한 번 들어가면 이 기기에서는 다시 묻지 않습니다.</p></form></section></main>';
+  var gs = boardGroups(), st = gs.map(boardStat), t = new Date(board.at || Date.now());
+  var n = function(v, max){ return '<span class="' + (v ? (max && v >= max ? "bd-ok" : "bd-mid") : "bd-zero") + '">' + v + (max ? " / " + max : "") + '</span>'; };
+  h += '<main class="wrap board"><p class="hint">30초마다 새로 불러옵니다. 마지막으로 불러온 시각 ' + String(t.getHours()).padStart(2, "0") + ':' + String(t.getMinutes()).padStart(2, "0") + ':' + String(t.getSeconds()).padStart(2, "0") + ' <button type="button" class="textbtn" data-brefresh>지금 불러오기</button></p>';
+  h += '<div class="tscroll"><table class="bd-tbl"><thead><tr><th scope="col">조</th><th scope="col">조 이름과 멤버</th><th scope="col">유형</th><th scope="col">못 찾은 답</th><th scope="col">투어 기록</th><th scope="col">세 현장 칸</th><th scope="col">한 문장</th><th scope="col">처방</th><th scope="col">발표 사진</th></tr></thead><tbody>' +
+    gs.map(function(g, i){ var x = st[i];
+      return '<tr' + (i === board.sel ? ' class="on"' : '') + '><th scope="row"><button type="button" class="textbtn" data-bsel="' + i + '">' + esc(g.unit) + '</button><span class="hint"> ' + esc((DAY3_PAIR[g.unit] || [])[1] || "") + '</span></th>' +
+        '<td>' + (x.name ? '<b>' + esc(x.name) + '</b> ' : '') + '<span class="hint">' + esc(x.mem.join(", ") || "아직 아무도 안 들어왔어요") + '</span></td>' +
+        '<td>' + (x.type ? esc(x.type) : '<span class="bd-zero">아직</span>') + '</td><td>' + n(x.hw, 2) + '</td><td>' + n(x.tour) + (x.tourPh ? '<span class="hint"> 사진 ' + x.tourPh + '</span>' : '') + '</td>' +
+        '<td>' + n(x.cells, 9) + '</td><td>' + (x.one ? '<span class="bd-ok">적음</span>' : '<span class="bd-zero">아직</span>') + '</td><td>' + n(x.rx, 2) + '</td><td>' + n(x.pick) + '</td></tr>';
+    }).join("") + '</tbody></table></div>';
+  h += '<nav class="bd-chips" aria-label="조 고르기">' + gs.map(function(g, i){ return '<button type="button" class="btn ' + (i === board.sel ? "" : "quiet") + '" data-bsel="' + i + '" aria-pressed="' + (i === board.sel) + '">' + esc(g.unit) + '</button>'; }).join("") + '</nav>';
+  var g = gs[board.sel], x = st[board.sel], get = x.get;
+  h += '<section aria-labelledby="h-bd"><h2 id="h-bd">' + esc(g.unit) + ' × ' + esc(((DAY3_PAIR[g.unit] || [])).join(" ")) + '</h2>';
+  h += '<h3 class="bd-h">발표 화면</h3>' + viewShow(get, g.key, g.f);
+  h += '<h3 class="bd-h">팀빌딩</h3><div class="pair2">' + ["e","j"].map(function(sd){
+    return '<div class="hwb ' + (sd === "j" ? "sj" : "se") + '"><span class="lbl">' + esc(sideName(sd, get)) + '</span><p>' + (filled(get(sd === "e" ? "tb.pe" : "tb.pj")) ? esc(get(sd === "e" ? "tb.pe" : "tb.pj")) : '<span class="hint">프로젝트 한 줄 없음</span>') + '</p>' +
+      (filled(get("hw." + sd + ".q")) ? '<p class="hint">못 찾은 답: ' + esc(get("hw." + sd + ".q")) + '</p>' : '') + '</div>';
+  }).join("") + '</div>' + (filled(get("cm.point")) ? '<p><span class="hint">공통점</span> ' + esc(get("cm.point")) + '</p>' : '');
+  var lec = people(g.f).map(function(pp){ var v = ["hard","how","see"].map(function(q){ return get("lec." + pp.id + "." + q); }).filter(filled); return v.length ? '<li><b>' + esc(pp.name) + '</b> ' + esc(v.join(" / ")) + '</li>' : ''; }).join("");
+  h += '<h3 class="bd-h">특강 메모</h3>' + (lec ? '<ul class="bd-list">' + lec + '</ul>' : '<p class="hint">아직 없음</p>');
+  var en = allEntries(g.f);
+  h += '<h3 class="bd-h">투어 기록 <span class="dn">' + en.length + '개</span></h3>' + (en.length ? '<ul class="clues">' + en.map(function(e){ return entryRead(e, g.key); }).join("") + '</ul>' : '<p class="hint">아직 없음</p>');
+  return h + '</section></main>';
+}
+function boardPull(){
+  if (!adminPw || boardPull.busy) return;
+  boardPull.busy = true;
+  api("admin", { pw:adminPw }).then(function(j){ admin = j; board.at = Date.now(); render(); }).catch(function(){ toast("불러오지 못했어요. 잠시 뒤 다시 시도합니다", true); }).then(function(){ boardPull.busy = false; });
+}
+document.addEventListener("click", function(e){
+  if (MODE !== "board") return;
+  var b = e.target.closest("[data-bsel]"); if (b){ board.sel = Number(b.getAttribute("data-bsel")) || 0; render(); var hh = document.getElementById("h-bd"); if (hh && b.closest(".bd-tbl")) hh.scrollIntoView({ block:"start" }); return; }
+  if (e.target.closest("[data-brefresh]")) boardPull();
+});
+setInterval(function(){ if (MODE === "board" && admin && !document.hidden) boardPull(); }, 30000);
+
+/* ----- 시작 ----- */
+(function(){
+  if (MODE === "team"){
+    var ml = document.querySelector(".mark-link"); if (ml){ ml.href = "index.html"; ml.setAttribute("aria-label", "제주 필드노트로 가기"); }
+    var lt = lsGet(LS_LAST);
+    if (lt && lsGet(LS_PREFIX + keyOf(lt))) login(lt, "");
+    if (location.hash !== "#retro3") location.hash = "day3";
+    startTeam(parseJo());
+    return;
+  }
+  if (MODE === "board"){ var mb = document.querySelector(".mark-link"); if (mb) mb.href = "index.html"; render(); return; }
+  var last = lsGet(LS_LAST);
+  if (last && lsGet(LS_PREFIX + keyOf(last))) login(last, "");
+  if (state) ginit();
+  render();
+  if (state) refreshTeam();
+})();
+</script>
+</body>
+</html>
