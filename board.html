@@ -472,6 +472,13 @@ body.present .sh-bar .btn { min-height: 32px; padding-inline: var(--space-sm); f
 .board .bd-tbl th, .board .bd-tbl td { text-align: left; padding: var(--space-2xs) var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: top; }
 .board .bd-tbl tr.on { background: var(--color-accent); }
 .bd-ok { font-weight: 700; color: var(--color-grass-ink, var(--color-ink)); } .bd-mid { font-weight: 700; } .bd-zero { color: var(--color-muted); }
+.bd-tabs { display: flex; gap: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-ink); margin-bottom: var(--space-md); }
+.bd-tab { font: inherit; font-weight: 700; background: none; border: 0; border-bottom: 3px solid transparent; padding: var(--space-xs) 0; color: var(--color-muted); cursor: pointer; }
+.bd-tab[aria-pressed="true"] { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.bd-tab:focus-visible { outline: 2px solid var(--color-focus, currentColor); outline-offset: 2px; }
+.board .sh-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-sm); }
+.bd-pos { font-weight: 700; min-width: 9em; text-align: center; }
+body.present .bd-hide { display: none !important; }
 .bd-chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: var(--space-md) 0; }
 .bd-h { margin: var(--space-lg) 0 var(--space-xs); font-size: var(--text-md); }
 .bd-list { display: grid; gap: var(--space-2xs); padding-left: 1.2em; }
@@ -2136,7 +2143,7 @@ document.addEventListener("visibilitychange", function(){ if (document.hidden &&
 try { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"; document.head.appendChild(fl); } catch(e){}
 
 /* ===== 3일차 조 노트북 전체 보기 (board.html) ===== */
-var board = { sel:0, at:0, groups:null };
+var board = { sel:0, at:0, groups:null, view:"status" };
 function boardGroups(){
   return E_UNITS.map(function(u, i){ return { unit:u, key:gOf(u), f:(board.groups && board.groups[i]) || {} }; });
 }
@@ -2153,7 +2160,18 @@ function viewBoard(){
   if (!board.groups) return h + '<main class="wrap"><p class="hint">' + (remote ? '조 노트북을 불러오는 중입니다.' : '서버 주소가 없어 불러올 수 없습니다.') + '</p></main>';
   var gs = boardGroups(), st = gs.map(boardStat), t = new Date(board.at || Date.now());
   var n = function(v, max){ return '<span class="' + (v ? (max && v >= max ? "bd-ok" : "bd-mid") : "bd-zero") + '">' + v + (max ? " / " + max : "") + '</span>'; };
-  h += '<main class="wrap board"><p class="hint">30초마다 새로 불러옵니다. 마지막으로 불러온 시각 ' + String(t.getHours()).padStart(2, "0") + ':' + String(t.getMinutes()).padStart(2, "0") + ':' + String(t.getSeconds()).padStart(2, "0") + ' <button type="button" class="textbtn" data-brefresh>지금 불러오기</button></p>';
+  h += '<main class="wrap board"><nav class="bd-tabs bd-hide" aria-label="보기 고르기">' +
+    [["status","진행 현황"],["show","발표 화면 보기"]].map(function(v){ return '<button type="button" class="bd-tab" data-bview="' + v[0] + '" aria-pressed="' + (board.view === v[0]) + '">' + v[1] + '</button>'; }).join("") + '</nav>';
+  if (board.view === "show"){
+    var gq = gs[board.sel];
+    h += '<div class="sh-bar"><button type="button" class="btn quiet" data-present><span class="pm-off">발표 모드</span><span class="pm-on">발표 끝내기</span></button>' +
+      '<button type="button" class="btn quiet" data-bstep="-1" aria-label="이전 조">이전</button><span class="bd-pos">' + (board.sel + 1) + ' / ' + gs.length + ' ' + esc(gq.unit) + '</span><button type="button" class="btn quiet" data-bstep="1" aria-label="다음 조">다음</button>' +
+      '<span class="hint">발표 모드에서는 방향키로 넘깁니다. 나올 때는 Esc</span></div>' +
+      '<nav class="bd-chips bd-hide" aria-label="조 고르기">' + gs.map(function(g, i){ return '<button type="button" class="btn ' + (i === board.sel ? "" : "quiet") + '" data-bsel="' + i + '" aria-pressed="' + (i === board.sel) + '">' + esc(g.unit) + '</button>'; }).join("") + '</nav>' +
+      viewShow(st[board.sel].get, gq.key, gq.f);
+    return h + '</main>';
+  }
+  h += '<p class="hint">30초마다 새로 불러옵니다. 마지막으로 불러온 시각 ' + String(t.getHours()).padStart(2, "0") + ':' + String(t.getMinutes()).padStart(2, "0") + ':' + String(t.getSeconds()).padStart(2, "0") + ' <button type="button" class="textbtn" data-brefresh>지금 불러오기</button></p>';
   h += '<div class="tscroll"><table class="bd-tbl"><thead><tr><th scope="col">조</th><th scope="col">조 이름과 멤버</th><th scope="col">유형</th><th scope="col">못 찾은 답</th><th scope="col">투어 기록</th><th scope="col">세 현장 칸</th><th scope="col">한 문장</th><th scope="col">처방</th><th scope="col">발표 사진</th></tr></thead><tbody>' +
     gs.map(function(g, i){ var x = st[i];
       return '<tr' + (i === board.sel ? ' class="on"' : '') + '><th scope="row"><button type="button" class="textbtn" data-bsel="' + i + '">' + esc(g.unit) + '</button><span class="hint"> ' + esc((DAY3_PAIR[g.unit] || [])[1] || "") + '</span></th>' +
@@ -2185,6 +2203,19 @@ document.addEventListener("click", function(e){
   if (MODE !== "board") return;
   var b = e.target.closest("[data-bsel]"); if (b){ board.sel = Number(b.getAttribute("data-bsel")) || 0; render(); var hh = document.getElementById("h-bd"); if (hh && b.closest(".bd-tbl")) hh.scrollIntoView({ block:"start" }); return; }
   if (e.target.closest("[data-brefresh]")) boardPull();
+  var bv = e.target.closest("[data-bview]"); if (bv){ board.view = bv.getAttribute("data-bview"); render(); return; }
+  var bs = e.target.closest("[data-bstep]"); if (bs) boardStep(Number(bs.getAttribute("data-bstep")));
+  if (e.target.closest("[data-present]")){
+    var onp = !document.body.classList.contains("present");
+    document.body.classList.toggle("present", onp);
+    try { if (onp && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){}); else if (!onp && document.fullscreenElement) document.exitFullscreen().catch(function(){}); } catch(err){}
+  }
+});
+function boardStep(d){ board.sel = (board.sel + d + E_UNITS.length) % E_UNITS.length; render(); }
+document.addEventListener("keydown", function(e){
+  if (MODE !== "board" || board.view !== "show" || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); boardStep(1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); boardStep(-1); }
 });
 setInterval(function(){ if (MODE === "board" && !document.hidden) boardPull(); }, 30000);
 
