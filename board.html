@@ -1816,7 +1816,7 @@ function loadRecPhotos(root){
 /* 비밀번호가 맞으면 이 기기에 기억해 두고, 다음부터는 묻지 않아요. '이 기기에서 나가기'로 지웁니다 */
 var ADMIN_LS = "fieldnote:adminpw";
 function adminLoad(pw){
-  return api("admin", { pw:pw }).then(function(j){ admin = j; adminPw = pw; board.at = Date.now(); lsSet(ADMIN_LS, pw); render(); });
+  return api("admin", { pw:pw }).then(function(j){ admin = j; adminPw = pw; lsSet(ADMIN_LS, pw); render(); });
 }
 function adminAuto(){
   var pw = lsGet(ADMIN_LS);
@@ -1909,7 +1909,7 @@ function render(){
   var r = route();
   if (MODE === "board"){
     var appb = document.getElementById("app"); document.getElementById("daynav").hidden = true;
-    if (!admin) adminAuto();
+    if (!board.groups) boardPull();
     appb.innerHTML = viewBoard(); gloadPhotos(appb);
     document.title = "3일차 조 노트북 전체 보기";
     return;
@@ -2136,10 +2136,9 @@ document.addEventListener("visibilitychange", function(){ if (document.hidden &&
 try { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"; document.head.appendChild(fl); } catch(e){}
 
 /* ===== 3일차 조 노트북 전체 보기 (board.html) ===== */
-var board = { sel:0, at:0 };
+var board = { sel:0, at:0, groups:null };
 function boardGroups(){
-  var gs = (admin && admin.groups) || [];
-  return E_UNITS.map(function(u){ var g = gs.filter(function(x){ return x.key === gOf(u); })[0]; return { unit:u, key:gOf(u), f:(g && g.fields) || {} }; });
+  return E_UNITS.map(function(u, i){ return { unit:u, key:gOf(u), f:(board.groups && board.groups[i]) || {} }; });
 }
 function boardStat(g){
   var get = function(p){ return fval(g.f, p); }, tb = tbFromGet(get), r = tb.shown ? tbResult(tb) : null, en = allEntries(g.f);
@@ -2151,7 +2150,7 @@ function boardStat(g){
 }
 function viewBoard(){
   var h = head(PROGRAM, "3일차 조 노트북 전체 보기", "");
-  if (!admin) return h + '<main class="wrap"><section><form id="adminlogin" class="panel stack" novalidate><label for="f-pw">관리자 비밀번호</label><input type="password" id="f-pw" autocomplete="current-password"><div><button class="btn" type="submit">들어가기</button></div><p class="hint">한 번 들어가면 이 기기에서는 다시 묻지 않습니다.</p></form></section></main>';
+  if (!board.groups) return h + '<main class="wrap"><p class="hint">' + (remote ? '조 노트북을 불러오는 중입니다.' : '서버 주소가 없어 불러올 수 없습니다.') + '</p></main>';
   var gs = boardGroups(), st = gs.map(boardStat), t = new Date(board.at || Date.now());
   var n = function(v, max){ return '<span class="' + (v ? (max && v >= max ? "bd-ok" : "bd-mid") : "bd-zero") + '">' + v + (max ? " / " + max : "") + '</span>'; };
   h += '<main class="wrap board"><p class="hint">30초마다 새로 불러옵니다. 마지막으로 불러온 시각 ' + String(t.getHours()).padStart(2, "0") + ':' + String(t.getMinutes()).padStart(2, "0") + ':' + String(t.getSeconds()).padStart(2, "0") + ' <button type="button" class="textbtn" data-brefresh>지금 불러오기</button></p>';
@@ -2177,16 +2176,17 @@ function viewBoard(){
   return h + '</section></main>';
 }
 function boardPull(){
-  if (!adminPw || boardPull.busy) return;
+  if (!remote || boardPull.busy) return;
   boardPull.busy = true;
-  api("admin", { pw:adminPw }).then(function(j){ admin = j; board.at = Date.now(); render(); }).catch(function(){ toast("불러오지 못했어요. 잠시 뒤 다시 시도합니다", true); }).then(function(){ boardPull.busy = false; });
+  Promise.all(E_UNITS.map(function(u){ return api("gGet", { key:gOf(u) }).then(function(j){ return j.fields || {}; }); }))
+    .then(function(list){ board.groups = list; board.at = Date.now(); render(); }).catch(function(){ toast("불러오지 못했어요. 잠시 뒤 다시 시도합니다", true); }).then(function(){ boardPull.busy = false; });
 }
 document.addEventListener("click", function(e){
   if (MODE !== "board") return;
   var b = e.target.closest("[data-bsel]"); if (b){ board.sel = Number(b.getAttribute("data-bsel")) || 0; render(); var hh = document.getElementById("h-bd"); if (hh && b.closest(".bd-tbl")) hh.scrollIntoView({ block:"start" }); return; }
   if (e.target.closest("[data-brefresh]")) boardPull();
 });
-setInterval(function(){ if (MODE === "board" && admin && !document.hidden) boardPull(); }, 30000);
+setInterval(function(){ if (MODE === "board" && !document.hidden) boardPull(); }, 30000);
 
 /* ----- 시작 ----- */
 (function(){
